@@ -124,3 +124,15 @@ Vấn đề: hỏi "nghĩa của từ" bằng một chùm đồng nghĩa không 
   - Asset chỉ giữ giải thích tiếng Anh (bản vi vẫn trong file duyệt): ctxsyn.json 1,47 MB (≈ 484 KB gzip), gloss.json 572 KB (≈ 173 KB gzip).
 - **Câu ví dụ bị cắt mất từ khoá** (71 từ, vd fantastic, hose, rake): sửa ở `build_vocab.py` + `vocab_example_fix.json`, chi tiết và
   phần gom cho đồ họa bài học ở `docs/BACKLOG-do-hoa-bai-hoc.md`. 68 từ trong số đó vào được Đồng nghĩa trong câu, 7 từ vào Nghĩa trong ngữ cảnh.
+
+## 9. v1.23.3: đáp án nhiễu cố định cho Điền câu (03/12)
+
+- Góp ý user: đáp án nhiễu chọn ngẫu nhiên trong bộ phần lớn lạc đề, loại được mà không cần đọc câu. Cần đặt cứng đáp án, đánh dấu
+  đáp án đúng rồi xáo thứ tự, tận dụng nguồn từ vựng TOEIC sẵn có.
+- File đề gốc (`Boost_Vocab_TOEIC_Reading_TEST*.docx`) chỉ có bài đọc + bảng từ khoá, KHÔNG có phương án (A)–(D) của ETS, nên bộ nhiễu
+  được duyệt từng câu (12 lô subagent) theo kiểu bẫy Part 5/6. Ưu tiên lấy chính từ trong bộ (76% số nhiễu), cùng chủ đề hoặc cùng tình huống,
+  đã chia đúng dạng của từ trong câu. Mỗi câu tối đa 1 bẫy họ từ / gần chữ (ensure / ensue, responsive / responsible).
+- `build_cloze.py` + `cloze_review.json` (sửa tay được) → `assets/cloze.json`: `{id: [[3 nhiễu], {nhiễu: vì sao sai}, {nhiễu: loại bẫy}]}`.
+  2.422/2.506 câu có bộ cố định; 84 câu quá ngắn hoặc thiếu ngữ cảnh nên để trống và quay về chọn ngẫu nhiên. 954 KB, tải cùng gloss/ctxsyn.
+- App: `clozeOptions` dùng bộ cố định khi có (Điền câu và Tự ra đề), xáo mỗi lần hiện. Giải thích ✗ từng nhiễu bằng tiếng Anh, gắn nhãn
+  Word-family / Look-alike / Collocation trap (bẫy nghĩa thì không gắn nhãn). Mở Điền câu sẽ tải trước `cloze.json`.

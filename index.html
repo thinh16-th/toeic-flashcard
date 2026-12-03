@@ -1990,7 +1990,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.23.2";
+    const APP_VER = "1.23.3";
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
     const VERSION_CHECK_MS = 10 * 60 * 1000;
     const NEW_BATCH = 20;                       // "Học thêm 20 thẻ mới"
@@ -2610,7 +2610,8 @@
     }
     function openPicker(mode, loaded) {
       // Gần nghĩa nhất dùng đồng nghĩa đã duyệt theo câu (assets/ctxsyn.json): tải trước khi đếm từ; lỗi mạng thì dùng cột đồng nghĩa chung
-      if (mode === "p7" && !CSYN && !loaded) { tsGlossLoad().then(() => openPicker(mode, true)); return; }
+      // Điền câu dùng đáp án nhiễu cố định đã duyệt (assets/cloze.json); lỗi mạng thì chọn ngẫu nhiên như cũ
+      if (((mode === "p7" && !CSYN) || (mode === "cloze" && !CLOZE)) && !loaded) { tsGlossLoad().then(() => openPicker(mode, true)); return; }
       if (mode === "dictation" && !("speechSynthesis" in window)) { ui.toast(L("Không chơi được Nghe và gõ", "Can't play Listen & type"), L("Trình duyệt này không đọc được văn bản. Thử Safari hoặc Chrome.", "This browser can't read text aloud. Try Safari or Chrome."), "warning"); return; }
       pick.mode = mode; pick.groups = pickGroups(mode);
       pick.sel = new Set(["due", "new"].filter((k) => pick.groups[k].length));
@@ -3110,12 +3111,13 @@
     // định nghĩa tiếng Anh theo nghĩa dùng trong câu ví dụ TOEIC (WordNet, đã duyệt từng câu; build_gloss.py):
     // GLOSS[id] = [định nghĩa đúng, [định nghĩa sai trong câu này...], giải thích vi, giải thích en, {định nghĩa sai: dùng khi nào}?]
     // CSYN[id] = [[đồng nghĩa thay được token trong câu, đã chia dạng], [đáp án nhiễu cùng dạng: nghĩa khác của chính từ đó…], giải thích vi, en]
-    // (duyệt từng câu; build_ctxsyn.py). Hai file tải một lần, song song, khi cần câu hỏi đặt trong câu.
-    let GLOSS = null, CSYN = null, glossLoad = null;
+    // (duyệt từng câu; build_ctxsyn.py). CLOZE[id] = [[3 từ nhiễu cố định, đã chia dạng], {nhiễu: vì sao sai}, {nhiễu: loại bẫy}]
+    // cho Điền câu (bẫy kiểu TOEIC Part 5 duyệt theo câu; build_cloze.py). Ba file tải một lần, song song, khi cần câu hỏi đặt trong câu.
+    let GLOSS = null, CSYN = null, CLOZE = null, glossLoad = null;
     const ctxJson = (f) => fetch(`assets/${f}.json?v=` + APP_VER).then((r) => (r.ok ? r.json() : null)).then((j) => (j && j.w) || null).catch(() => null);
     function tsGlossLoad() {
-      return glossLoad || (glossLoad = Promise.all([ctxJson("gloss"), ctxJson("ctxsyn")]).then(([g, c]) => {
-        GLOSS = g; CSYN = c; if (!g || !c) glossLoad = null;   // lỗi mạng: lần sau tải lại
+      return glossLoad || (glossLoad = Promise.all([ctxJson("gloss"), ctxJson("ctxsyn"), ctxJson("cloze")]).then(([g, c, z]) => {
+        GLOSS = g; CSYN = c; CLOZE = z; if (!g || !c || !z) glossLoad = null;   // lỗi mạng: lần sau tải lại
         renderGameTiles(); return GLOSS;   // số từ của Gần nghĩa nhất đổi theo dữ liệu mới
       }));
     }
@@ -3632,7 +3634,14 @@
       const li = (o, i) => `<li class="${o.ok ? "q-right" : "q-wrong"}${i === pick ? " q-picked" : ""}"><span aria-hidden="true">${o.ok ? "✓" : "✗"}</span> <b>${escapeHtml(o.text)}</b>${o.ok ? (why ? " " + escapeHtml(why) : "") : " " + escapeHtml(o.why || "")}</li>`;
       return `<ul class="q-opts">${opts.map((o, i) => [o, i]).sort((a, b) => b[0].ok - a[0].ok).map(([o, i]) => li(o, i)).join("")}</ul>`;
     }
+    const TRAP_LABEL = { family: "Word-family trap", lookalike: "Look-alike trap", collocation: "Collocation trap" };   // bẫy nghĩa (đa số) không gắn nhãn
+    /** 4 lựa chọn Điền câu: có bộ nhiễu cố định (bẫy TOEIC đã duyệt theo câu) thì dùng, đánh dấu đáp án đúng rồi xáo; không có thì chọn ngẫu nhiên trong bộ */
     function clozeOptions(e, ans) {
+      const fx = CLOZE && CLOZE[e.id];
+      if (fx && fx[0].length === 3) {
+        const why = fx[1] || {}, trap = fx[2] || {};
+        return shuffle([{ text: ans.toLowerCase(), ok: true }, ...fx[0].map((x) => ({ text: x, ok: false, why: (TRAP_LABEL[trap[x]] ? TRAP_LABEL[trap[x]] + ": " : "") + (why[x] || "") }))]);
+      }
       const mpos = posOf(e)[0]; const wl = normAns(stripParen(e.word)); const al = normAns(ans);
       const ok = (c) => c.id !== e.id && posOf(c)[0] === mpos && normAns(stripParen(c.word)) !== wl && stripParen(c.word).length <= 24;
       let pool = deckCards(state.session.deckId).filter(ok); if (pool.length < 3) pool = VOCAB.filter(ok);
