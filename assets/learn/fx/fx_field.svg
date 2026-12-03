@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" width="260" height="160">
+<g fill="none" stroke-linecap="round">
+  <path id="line1" d="M66 48 C86 24 174 24 194 48" stroke="#2A78D6" stroke-width="3.2" stroke-dasharray="10 8"/>
+  <path id="line2" d="M44 64 C72 10 188 10 216 64" stroke="#EDA100" stroke-width="3.2" stroke-dasharray="12 6"/>
+  <path id="line3" d="M22 84 C58 -4 202 -4 238 84" stroke="#1BAF7A" stroke-width="2.8" stroke-dasharray="9 9"/>
+</g>
+</svg>

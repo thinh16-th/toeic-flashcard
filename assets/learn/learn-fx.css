@@ -1,0 +1,130 @@
+/* G03-hoc-tu — CSS keyframes cho che do Hoc tu (toeic-flashcard).
+   Moi duration <= 600ms; ton trong prefers-reduced-motion = trang thai cuoi.
+   Node id trong SVG: #ring, #line1..3, #trunk, #branch, #plate, #poleN, #poleS, #chip, #core. */
+
+@keyframes learn-pulse-ring {
+  0%   { transform: scale(.65); opacity: .95; }
+  70%  { transform: scale(1.22); opacity: .45; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+@keyframes learn-field-dash {
+  0%   { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -36; }
+}
+
+@keyframes learn-snap-burst {
+  0%   { transform: scale(.35) rotate(-18deg); opacity: 0; }
+  35%  { transform: scale(1.12) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1.28) rotate(16deg); opacity: 0; }
+}
+
+@keyframes learn-leaf-pop {
+  0%   { transform: scale(.45); opacity: 0; }
+  65%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes learn-branch-grow {
+  0%   { transform: scaleX(.2) scaleY(.6); opacity: 0; }
+  100% { transform: scaleX(1) scaleY(1); opacity: 1; }
+}
+
+@keyframes learn-chip-stick {
+  0%   { transform: translateY(14px) scale(.92); opacity: 0; }
+  70%  { transform: translateY(-2px) scale(1.03); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes learn-tile-lock {
+  0%   { transform: translateX(10px) scale(.96); opacity: .7; }
+  70%  { transform: translateX(-2px) scale(1.02); opacity: 1; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes learn-bead-stress {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+.learn-pulse-ring,
+#ring.is-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: learn-pulse-ring 560ms ease-out forwards;
+}
+
+.learn-field-dash #line1,
+.learn-field-dash #line2,
+.learn-field-dash #line3,
+#line1.is-flow,
+#line2.is-flow,
+#line3.is-flow {
+  animation: learn-field-dash 580ms linear infinite;
+}
+
+.learn-snap-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: learn-snap-burst 380ms cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.learn-leaf-pop {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: learn-leaf-pop 420ms cubic-bezier(.34, 1.56, .64, 1) forwards;
+}
+
+.learn-branch-grow-L {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: learn-branch-grow 480ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.learn-branch-grow-R {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: learn-branch-grow 480ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.learn-chip-stick {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: learn-chip-stick 360ms cubic-bezier(.2, 1.35, .4, 1) forwards;
+}
+
+.learn-tile-lock {
+  animation: learn-tile-lock 340ms cubic-bezier(.2, 1.25, .4, 1) forwards;
+}
+
+.learn-bead-stress,
+#core.is-stress {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: learn-bead-stress 440ms cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-pulse-ring,
+  #ring.is-pulse,
+  .learn-snap-burst,
+  .learn-leaf-pop,
+  .learn-branch-grow-L,
+  .learn-branch-grow-R,
+  .learn-chip-stick,
+  .learn-tile-lock,
+  .learn-bead-stress,
+  #core.is-stress {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .learn-field-dash #line1,
+  .learn-field-dash #line2,
+  .learn-field-dash #line3,
+  #line1.is-flow,
+  #line2.is-flow,
+  #line3.is-flow {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" width="220" height="140">
+<g id="poleN">
+  <path d="M30 40 V74 Q30 130 110 130 V102 Q58 102 58 74 V40 Z" fill="#EB6834" stroke="#2F3E66" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="28" y="14" width="32" height="26" rx="7" fill="#EAF4FF" stroke="#2F3E66" stroke-width="3.5"/>
+  <line x1="35" y1="21" x2="53" y2="21" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path d="M37 52 V74" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>
+</g>
+<g id="poleS">
+  <path d="M190 40 V74 Q190 130 110 130 V102 Q162 102 162 74 V40 Z" fill="#2A78D6" stroke="#2F3E66" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="160" y="14" width="32" height="26" rx="7" fill="#EAF4FF" stroke="#2F3E66" stroke-width="3.5"/>
+  <line x1="167" y1="21" x2="185" y2="21" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path d="M183 52 V74" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>
+</g>
+<line x1="110" y1="102" x2="110" y2="130" stroke="#2F3E66" stroke-width="3"/>
+<g id="plate">
+  <rect x="34" y="64" width="152" height="52" rx="14" fill="#FFF6E6" stroke="#2F3E66" stroke-width="3.5"/>
+  <line x1="48" y1="71" x2="172" y2="71" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <circle cx="44" cy="90" r="3" fill="#9AA3AD" stroke="#2F3E66" stroke-width="1.6"/>
+  <circle cx="176" cy="90" r="3" fill="#9AA3AD" stroke="#2F3E66" stroke-width="1.6"/>
+</g>
+</svg>

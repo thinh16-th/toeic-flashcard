@@ -1,0 +1,282 @@
+{"items": {
+"expedite": {
+ "vi": [{"pos": "v", "m": "đẩy nhanh, xúc tiến"}],
+ "morph": [],
+ "family": [{"w": "expedited", "pos": "adj"}, {"w": "expeditious", "pos": "adj"}],
+ "colloc": [{"c": "expedite the process", "vi": "đẩy nhanh quy trình"}, {"c": "expedite our search", "vi": "đẩy nhanh việc tìm kiếm"}, {"c": "expedite delivery", "vi": "giao hàng nhanh hơn"}, {"c": "expedite the order", "vi": "xử lý gấp đơn hàng"}],
+ "situ": {"vi": "Khách cần hàng gấp, bạn hứa sẽ đẩy nhanh (expedite) việc giao hàng.", "en": "We will expedite your order so it arrives by Friday."}
+},
+"expert": {
+ "vi": [{"pos": "n", "m": "chuyên gia"}, {"pos": "adj", "m": "lành nghề, chuyên nghiệp"}],
+ "morph": [],
+ "family": [{"w": "expertise", "pos": "n"}, {"w": "expertly", "pos": "adv"}],
+ "colloc": [{"c": "expert installers", "vi": "thợ lắp đặt lành nghề"}, {"c": "industry expert", "vi": "chuyên gia trong ngành"}, {"c": "expert advice", "vi": "lời khuyên chuyên môn"}, {"c": "an expert in", "vi": "chuyên gia về"}],
+ "situ": {"vi": "Bạn giới thiệu với khách rằng công ty có đội thợ lành nghề (expert).", "en": "Our expert technicians will install the system in one day."}
+},
+"expertise": {
+ "vi": [{"pos": "n", "m": "chuyên môn, sự thành thạo"}],
+ "morph": [{"p": "expert", "m": "chuyên gia"}, {"p": "ise", "m": "hậu tố danh từ"}],
+ "family": [{"w": "expert", "pos": "n"}, {"w": "expert", "pos": "adj"}, {"w": "expertly", "pos": "adv"}],
+ "colloc": [{"c": "area of expertise", "vi": "lĩnh vực chuyên môn"}, {"c": "technical expertise", "vi": "chuyên môn kỹ thuật"}, {"c": "expertise in marketing", "vi": "chuyên môn về tiếp thị"}, {"c": "share their expertise", "vi": "chia sẻ chuyên môn"}],
+ "situ": {"vi": "Trong buổi phỏng vấn, bạn nói về chuyên môn (expertise) của mình trong lĩnh vực tài chính.", "en": "My expertise is in financial planning for small businesses."}
+},
+"explore": {
+ "vi": [{"pos": "v", "m": "tìm hiểu, khảo sát"}],
+ "morph": [],
+ "family": [{"w": "exploration", "pos": "n"}, {"w": "exploratory", "pos": "adj"}, {"w": "explorer", "pos": "n"}],
+ "colloc": [{"c": "explore additional ways", "vi": "tìm hiểu thêm cách"}, {"c": "explore options", "vi": "xem xét các phương án"}, {"c": "explore opportunities", "vi": "tìm kiếm cơ hội"}, {"c": "explore the possibility", "vi": "tìm hiểu khả năng"}],
+ "situ": {"vi": "Trong cuộc họp, bạn đề xuất tìm hiểu (explore) các phương án giảm chi phí.", "en": "Let's explore other options before we sign the contract."}
+},
+"extension (phone)": {
+ "vi": [{"pos": "n", "m": "số máy lẻ"}],
+ "morph": [],
+ "family": [{"w": "extend", "pos": "v"}, {"w": "extensive", "pos": "adj"}],
+ "colloc": [{"c": "at extension 2933", "vi": "qua số máy lẻ 2933"}, {"c": "phone extension", "vi": "số máy lẻ"}, {"c": "dial extension 15", "vi": "bấm số máy lẻ 15"}],
+ "situ": {"vi": "Bạn dặn khách gọi lại cho mình qua số máy lẻ (extension) ở văn phòng.", "en": "Please call me directly at extension 204."}
+},
+"exterior": {
+ "vi": [{"pos": "n", "m": "mặt ngoài, bên ngoài"}, {"pos": "adj", "m": "bên ngoài, ngoài trời"}],
+ "morph": [],
+ "family": [],
+ "colloc": [{"c": "exterior walls", "vi": "tường bên ngoài"}, {"c": "the building's exterior", "vi": "mặt ngoài tòa nhà"}, {"c": "exterior paint", "vi": "sơn ngoại thất"}, {"c": "exterior bicycle racks", "vi": "giá xe đạp bên ngoài"}],
+ "situ": {"vi": "Bạn báo với quản lý tòa nhà rằng mặt ngoài (exterior) sẽ được sơn lại tuần sau.", "en": "The exterior of the building will be repainted next week."}
+},
+"facility": {
+ "vi": [{"pos": "n", "m": "cơ sở, khu nhà xưởng"}],
+ "morph": [],
+ "family": [{"w": "facilitate", "pos": "v"}, {"w": "facilitator", "pos": "n"}],
+ "colloc": [{"c": "manufacturing facility", "vi": "nhà máy sản xuất"}, {"c": "storage facility", "vi": "kho chứa"}, {"c": "a special facility", "vi": "một cơ sở đặc biệt"}, {"c": "fitness facility", "vi": "phòng tập thể dục"}],
+ "situ": {"vi": "Bạn dẫn đối tác đi tham quan cơ sở (facility) sản xuất mới của công ty.", "en": "Our new facility will open in the spring."}
+},
+"focus on": {
+ "vi": [{"pos": "phr.v", "m": "tập trung vào, chú trọng"}],
+ "morph": [],
+ "family": [],
+ "colloc": [{"c": "with a focus on", "vi": "tập trung vào"}, {"c": "focus on customer service", "vi": "chú trọng dịch vụ khách hàng"}, {"c": "focus on the main points", "vi": "tập trung vào ý chính"}],
+ "situ": {"vi": "Trưởng nhóm nhắc cả nhóm tập trung vào (focus on) dự án ưu tiên tháng này.", "en": "This month we will focus on improving customer service."}
+},
+"found (v.)": {
+ "vi": [{"pos": "v", "m": "thành lập, sáng lập"}],
+ "morph": [],
+ "family": [{"w": "founder", "pos": "n"}, {"w": "foundation", "pos": "n"}],
+ "colloc": [{"c": "founded this firm", "vi": "thành lập công ty này"}, {"c": "found a company", "vi": "thành lập công ty"}, {"c": "was founded in 1990", "vi": "được thành lập năm 1990"}],
+ "situ": {"vi": "Bạn giới thiệu lịch sử công ty: được thành lập (founded) cách đây 30 năm.", "en": "Our company was founded thirty years ago in a small office."}
+},
+"full-time": {
+ "vi": [{"pos": "adj", "m": "toàn thời gian"}],
+ "morph": [],
+ "family": [],
+ "colloc": [{"c": "full-time position", "vi": "vị trí toàn thời gian"}, {"c": "full-time employee", "vi": "nhân viên toàn thời gian"}, {"c": "full-time job", "vi": "công việc toàn thời gian"}],
+ "situ": {"vi": "Ứng viên hỏi vị trí này là bán thời gian hay toàn thời gian (full-time).", "en": "Is this a full-time position or a part-time one?"}
+},
+"furnace": {
+ "vi": [{"pos": "n", "m": "lò sưởi"}],
+ "morph": [],
+ "family": [],
+ "colloc": [{"c": "furnace ductwork", "vi": "ống dẫn của lò sưởi"}, {"c": "gas furnace", "vi": "lò sưởi khí ga"}, {"c": "repair the furnace", "vi": "sửa lò sưởi"}],
+ "situ": {"vi": "Bạn gọi thợ đến sửa lò sưởi (furnace) trong văn phòng vì trời lạnh.", "en": "Can someone come to repair the furnace this afternoon?"}
+},
+"grand opening": {
+ "vi": [{"pos": "n", "m": "lễ khai trương"}],
+ "morph": [],
+ "family": [],
+ "colloc": [{"c": "celebrate the grand opening", "vi": "mừng lễ khai trương"}, {"c": "grand opening sale", "vi": "đợt giảm giá khai trương"}, {"c": "grand opening ceremony", "vi": "lễ khai trương"}],
+ "situ": {"vi": "Bạn mời khách hàng đến dự lễ khai trương (grand opening) cửa hàng mới.", "en": "Join us for the grand opening of our new store on Saturday."}
+},
+"gratitude": {
+ "vi": [{"pos": "n", "m": "lòng biết ơn, sự cảm kích"}],
+ "morph": [],
+ "family": [{"w": "grateful", "pos": "adj"}, {"w": "gratefully", "pos": "adv"}],
+ "colloc": [{"c": "with gratitude", "vi": "với lòng biết ơn"}, {"c": "express our gratitude", "vi": "bày tỏ lòng biết ơn"}, {"c": "deep gratitude", "vi": "lòng biết ơn sâu sắc"}, {"c": "gratitude for your support", "vi": "biết ơn sự ủng hộ"}],
+ "situ": {"vi": "Cuối buổi tiệc chia tay, bạn bày tỏ lòng biết ơn (gratitude) với đồng nghiệp.", "en": "I want to express my gratitude to the whole team."}
+},
+"guidance": {
+ "vi": [{"pos": "n", "m": "sự hướng dẫn, chỉ dẫn"}],
+ "morph": [{"p": "guide", "m": "hướng dẫn"}, {"p": "ance", "m": "hậu tố danh từ"}],
+ "family": [{"w": "guide", "pos": "v"}, {"w": "guide", "pos": "n"}, {"w": "guideline", "pos": "n"}],
+ "colloc": [{"c": "provide guidance", "vi": "đưa ra hướng dẫn"}, {"c": "under the guidance of", "vi": "dưới sự hướng dẫn của"}, {"c": "guidance on", "vi": "hướng dẫn về"}, {"c": "his guidance", "vi": "sự hướng dẫn của ông ấy"}],
+ "situ": {"vi": "Nhân viên mới cảm ơn người kèm cặp vì sự hướng dẫn (guidance) tận tình.", "en": "Thank you for your guidance during my first month."}
+},
+"head (n.)": {
+ "vi": [{"pos": "n", "m": "trưởng bộ phận, người đứng đầu"}, {"pos": "v", "m": "đứng đầu, phụ trách"}],
+ "morph": [],
+ "family": [],
+ "colloc": [{"c": "the new head of", "vi": "trưởng bộ phận mới của"}, {"c": "department head", "vi": "trưởng phòng"}, {"c": "head the team", "vi": "dẫn dắt nhóm"}, {"c": "head of operations", "vi": "trưởng bộ phận vận hành"}],
+ "situ": {"vi": "Bạn tự giới thiệu là trưởng bộ phận (head) marketing mới với đối tác.", "en": "I am the new head of the marketing department."}
+},
+"in-person": {
+ "vi": [{"pos": "adj", "m": "trực tiếp, gặp mặt"}],
+ "morph": [],
+ "family": [],
+ "colloc": [{"c": "in-person meeting", "vi": "cuộc họp trực tiếp"}, {"c": "in-person interview", "vi": "phỏng vấn trực tiếp"}, {"c": "in-person courses", "vi": "khóa học trực tiếp"}],
+ "situ": {"vi": "Bạn hỏi ứng viên muốn phỏng vấn trực tiếp (in-person) hay qua video.", "en": "Would you prefer an in-person interview or a video call?"}
+},
+"inconvenience": {
+ "vi": [{"pos": "n", "m": "sự bất tiện, phiền phức"}],
+ "morph": [{"p": "in", "m": "không"}, {"p": "convenience", "m": "sự tiện lợi"}],
+ "family": [{"w": "inconvenient", "pos": "adj"}, {"w": "convenience", "pos": "n"}, {"w": "convenient", "pos": "adj"}],
+ "colloc": [{"c": "apologize for the inconvenience", "vi": "xin lỗi vì sự bất tiện"}, {"c": "sorry for any inconvenience", "vi": "xin lỗi vì mọi bất tiện"}, {"c": "cause inconvenience", "vi": "gây bất tiện"}, {"c": "minimize inconvenience", "vi": "giảm thiểu bất tiện"}],
+ "situ": {"vi": "Thang máy hỏng, bạn xin lỗi khách vì sự bất tiện (inconvenience).", "en": "We apologize for any inconvenience during the repairs."}
+},
+"initiative": {
+ "vi": [{"pos": "n", "m": "sáng kiến, chương trình"}],
+ "morph": [],
+ "family": [{"w": "initiate", "pos": "v"}, {"w": "initiation", "pos": "n"}],
+ "colloc": [{"c": "a new initiative", "vi": "một sáng kiến mới"}, {"c": "launch an initiative", "vi": "khởi động một sáng kiến"}, {"c": "take the initiative", "vi": "chủ động làm"}, {"c": "work on the initiative", "vi": "thực hiện sáng kiến"}],
+ "situ": {"vi": "Giám đốc công bố một sáng kiến (initiative) tiết kiệm năng lượng toàn công ty.", "en": "The company launched a new initiative to reduce paper use."}
+},
+"innovation": {
+ "vi": [{"pos": "n", "m": "sự đổi mới, cải tiến"}],
+ "morph": [{"p": "innovate", "m": "đổi mới"}, {"p": "ion", "m": "hậu tố danh từ"}],
+ "family": [{"w": "innovate", "pos": "v"}, {"w": "innovative", "pos": "adj"}, {"w": "innovator", "pos": "n"}],
+ "colloc": [{"c": "innovations in technology", "vi": "đổi mới trong công nghệ"}, {"c": "product innovation", "vi": "đổi mới sản phẩm"}, {"c": "encourage innovation", "vi": "khuyến khích đổi mới"}],
+ "situ": {"vi": "Trong buổi thuyết trình, bạn giới thiệu cải tiến (innovation) mới nhất của sản phẩm.", "en": "This innovation will cut our production time in half."}
+},
+"insight": {
+ "vi": [{"pos": "n", "m": "hiểu biết sâu sắc, góc nhìn"}],
+ "morph": [{"p": "in", "m": "bên trong"}, {"p": "sight", "m": "tầm nhìn"}],
+ "family": [{"w": "insightful", "pos": "adj"}],
+ "colloc": [{"c": "insights into", "vi": "hiểu biết sâu về"}, {"c": "valuable insight", "vi": "góc nhìn giá trị"}, {"c": "gain insight", "vi": "hiểu rõ hơn"}, {"c": "share your insights", "vi": "chia sẻ góc nhìn"}],
+ "situ": {"vi": "Sau hội thảo, bạn cảm ơn diễn giả vì những hiểu biết sâu sắc (insights).", "en": "Thank you for sharing your insights into the market."}
+},
+"instead": {
+ "vi": [{"pos": "adv", "m": "thay vào đó"}],
+ "morph": [],
+ "family": [],
+ "colloc": [{"c": "instead of", "vi": "thay vì"}, {"c": "will instead be using", "vi": "thay vào đó sẽ dùng"}, {"c": "use email instead", "vi": "dùng email thay thế"}],
+ "situ": {"vi": "Phòng họp đã kín, bạn đề nghị họp online thay vào đó (instead).", "en": "The room is booked, so let's meet online instead."}
+},
+"instructor": {
+ "vi": [{"pos": "n", "m": "giảng viên, người hướng dẫn"}],
+ "morph": [{"p": "instruct", "m": "chỉ dạy"}, {"p": "or", "m": "người"}],
+ "family": [{"w": "instruct", "pos": "v"}, {"w": "instruction", "pos": "n"}, {"w": "instructional", "pos": "adj"}],
+ "colloc": [{"c": "qualified instructor", "vi": "giảng viên có chuyên môn"}, {"c": "fitness instructor", "vi": "huấn luyện viên thể hình"}, {"c": "course instructor", "vi": "giảng viên khóa học"}, {"c": "all our instructors", "vi": "mọi giảng viên của chúng tôi"}],
+ "situ": {"vi": "Bạn đăng ký khóa đào tạo và hỏi tên giảng viên (instructor) phụ trách.", "en": "Who is the instructor for the safety training course?"}
+},
+"introduction": {
+ "vi": [{"pos": "n", "m": "sự giới thiệu, bước làm quen"}],
+ "morph": [{"p": "introduce", "m": "giới thiệu"}, {"p": "tion", "m": "hậu tố danh từ"}],
+ "family": [{"w": "introduce", "pos": "v"}, {"w": "introductory", "pos": "adj"}],
+ "colloc": [{"c": "an introduction to", "vi": "sự làm quen với"}, {"c": "a brief introduction", "vi": "phần giới thiệu ngắn"}, {"c": "letter of introduction", "vi": "thư giới thiệu"}, {"c": "introduction of new products", "vi": "việc ra mắt sản phẩm mới"}],
+ "situ": {"vi": "Đầu buổi họp, bạn mở lời bằng một phần giới thiệu (introduction) ngắn về dự án.", "en": "Let me start with a brief introduction to the project."}
+},
+"invite": {
+ "vi": [{"pos": "v", "m": "mời"}],
+ "morph": [],
+ "family": [{"w": "invitation", "pos": "n"}, {"w": "inviting", "pos": "adj"}],
+ "colloc": [{"c": "invite them to", "vi": "mời họ đến"}, {"c": "invite guests", "vi": "mời khách"}, {"c": "be invited to speak", "vi": "được mời phát biểu"}, {"c": "invite applications", "vi": "mời nộp đơn"}],
+ "situ": {"vi": "Bạn gửi email mời (invite) khách hàng thân thiết đến dự buổi ra mắt sản phẩm.", "en": "We'd like to invite you to our product launch."}
+},
+"inviting": {
+ "vi": [{"pos": "adj", "m": "hấp dẫn, mời gọi"}],
+ "morph": [{"p": "invite", "m": "mời"}, {"p": "ing", "m": "hậu tố tính từ"}],
+ "family": [{"w": "invite", "pos": "v"}, {"w": "invitation", "pos": "n"}, {"w": "invitingly", "pos": "adv"}],
+ "colloc": [{"c": "warm and inviting", "vi": "ấm cúng và dễ chịu"}, {"c": "an inviting atmosphere", "vi": "không khí hấp dẫn"}, {"c": "look inviting", "vi": "trông hấp dẫn"}, {"c": "inviting to wildlife", "vi": "thân thiện với động vật"}],
+ "situ": {"vi": "Bạn khen sảnh khách sạn mới trang trí rất ấm cúng, mời gọi (inviting).", "en": "The new lobby looks warm and inviting."}
+},
+"join": {
+ "vi": [{"pos": "v", "m": "tham gia, gia nhập"}],
+ "morph": [],
+ "family": [{"w": "joint", "pos": "adj"}],
+ "colloc": [{"c": "join the rewards program", "vi": "tham gia chương trình tích điểm"}, {"c": "join the team", "vi": "gia nhập nhóm"}, {"c": "join us for lunch", "vi": "dùng bữa trưa cùng"}, {"c": "join a meeting", "vi": "tham gia cuộc họp"}],
+ "situ": {"vi": "Bạn chào mừng nhân viên mới gia nhập (join) phòng kinh doanh.", "en": "We're happy to have you join our sales team."}
+},
+"landscaping": {
+ "vi": [{"pos": "n", "m": "thiết kế cảnh quan, làm vườn"}],
+ "morph": [{"p": "landscape", "m": "cảnh quan"}, {"p": "ing", "m": "việc làm"}],
+ "family": [{"w": "landscape", "pos": "n"}, {"w": "landscape", "pos": "v"}, {"w": "landscaper", "pos": "n"}],
+ "colloc": [{"c": "landscaping project", "vi": "dự án cảnh quan"}, {"c": "landscaping company", "vi": "công ty cảnh quan"}, {"c": "landscaping services", "vi": "dịch vụ cảnh quan"}],
+ "situ": {"vi": "Bạn gọi công ty cảnh quan (landscaping) để báo giá chăm sóc khuôn viên văn phòng.", "en": "We need a quote for landscaping around the office."}
+},
+"leadership": {
+ "vi": [{"pos": "n", "m": "khả năng lãnh đạo, ban lãnh đạo"}],
+ "morph": [{"p": "leader", "m": "người lãnh đạo"}, {"p": "ship", "m": "tư cách, vai trò"}],
+ "family": [{"w": "lead", "pos": "v"}, {"w": "leader", "pos": "n"}, {"w": "leading", "pos": "adj"}],
+ "colloc": [{"c": "strong leadership", "vi": "lãnh đạo vững vàng"}, {"c": "leadership skills", "vi": "kỹ năng lãnh đạo"}, {"c": "under the leadership of", "vi": "dưới sự lãnh đạo của"}, {"c": "leadership role", "vi": "vai trò lãnh đạo"}],
+ "situ": {"vi": "Trong buổi đánh giá, sếp khen khả năng lãnh đạo (leadership) của bạn trong dự án.", "en": "Your leadership made this project a success."}
+},
+"limited": {
+ "vi": [{"pos": "adj", "m": "có hạn, giới hạn"}],
+ "morph": [{"p": "limit", "m": "giới hạn"}, {"p": "ed", "m": "bị, được"}],
+ "family": [{"w": "limit", "pos": "n"}, {"w": "limit", "pos": "v"}, {"w": "limitation", "pos": "n"}, {"w": "unlimited", "pos": "adj"}],
+ "colloc": [{"c": "a limited number of", "vi": "số lượng có hạn"}, {"c": "for a limited time", "vi": "trong thời gian có hạn"}, {"c": "limited budget", "vi": "ngân sách hạn hẹp"}, {"c": "limited space", "vi": "chỗ có hạn"}],
+ "situ": {"vi": "Bạn nhắc khách đăng ký sớm vì số chỗ hội thảo có hạn (limited).", "en": "Seating is limited, so please register early."}
+},
+"maintain": {
+ "vi": [{"pos": "v", "m": "duy trì, bảo dưỡng"}],
+ "morph": [],
+ "family": [{"w": "maintenance", "pos": "n"}],
+ "colloc": [{"c": "maintain the integrity", "vi": "giữ độ vững chắc"}, {"c": "maintain records", "vi": "lưu giữ hồ sơ"}, {"c": "maintain equipment", "vi": "bảo dưỡng thiết bị"}, {"c": "maintain high standards", "vi": "duy trì tiêu chuẩn cao"}],
+ "situ": {"vi": "Quản lý nhắc đội kỹ thuật phải bảo dưỡng (maintain) máy móc định kỳ.", "en": "Please maintain the machines according to the schedule."}
+},
+"maintenance": {
+ "vi": [{"pos": "n", "m": "sự bảo trì, bảo dưỡng"}],
+ "morph": [],
+ "family": [{"w": "maintain", "pos": "v"}],
+ "colloc": [{"c": "maintenance work", "vi": "công việc bảo trì"}, {"c": "routine maintenance", "vi": "bảo trì định kỳ"}, {"c": "maintenance staff", "vi": "nhân viên bảo trì"}, {"c": "closed for maintenance", "vi": "đóng cửa để bảo trì"}],
+ "situ": {"vi": "Bạn thông báo hệ thống email sẽ tạm ngưng để bảo trì (maintenance) tối nay.", "en": "The server will be down for maintenance tonight."}
+},
+"match (v.)": {
+ "vi": [{"pos": "v", "m": "ghép, phù hợp với"}],
+ "morph": [],
+ "family": [{"w": "matching", "pos": "adj"}, {"w": "mismatch", "pos": "n"}],
+ "colloc": [{"c": "match you with", "vi": "ghép bạn với"}, {"c": "match your needs", "vi": "phù hợp nhu cầu"}, {"c": "match the description", "vi": "khớp với mô tả"}],
+ "situ": {"vi": "Nhân viên tư vấn hứa sẽ ghép (match) khách với chuyên viên phù hợp nhất.", "en": "We will match you with a consultant in your area."}
+},
+"milestone": {
+ "vi": [{"pos": "n", "m": "cột mốc, dấu mốc"}],
+ "morph": [{"p": "mile", "m": "dặm"}, {"p": "stone", "m": "cột đá"}],
+ "family": [],
+ "colloc": [{"c": "reach a milestone", "vi": "đạt một cột mốc"}, {"c": "an important milestone", "vi": "cột mốc quan trọng"}, {"c": "mark a milestone", "vi": "đánh dấu cột mốc"}, {"c": "key milestones", "vi": "các mốc chính"}],
+ "situ": {"vi": "Bạn chúc mừng nhóm vì dự án vừa đạt một cột mốc (milestone) quan trọng.", "en": "Reaching one million users is a major milestone for us."}
+},
+"nearly": {
+ "vi": [{"pos": "adv", "m": "gần như, gần"}],
+ "morph": [{"p": "near", "m": "gần"}, {"p": "ly", "m": "hậu tố trạng từ"}],
+ "family": [{"w": "near", "pos": "adj"}, {"w": "near", "pos": "adv"}],
+ "colloc": [{"c": "nearly complete", "vi": "gần hoàn tất"}, {"c": "nearly doubled", "vi": "tăng gần gấp đôi"}, {"c": "nearly 50 percent", "vi": "gần 50 phần trăm"}, {"c": "nearly finished", "vi": "gần xong"}],
+ "situ": {"vi": "Bạn báo cáo với sếp rằng báo cáo quý đã gần như (nearly) xong.", "en": "The quarterly report is nearly finished."}
+},
+"neighborhood": {
+ "vi": [{"pos": "n", "m": "khu dân cư, khu phố"}],
+ "morph": [{"p": "neighbor", "m": "hàng xóm"}, {"p": "hood", "m": "khu, tập thể"}],
+ "family": [{"w": "neighbor", "pos": "n"}, {"w": "neighboring", "pos": "adj"}],
+ "colloc": [{"c": "a popular neighborhood", "vi": "khu phố nổi tiếng"}, {"c": "residential neighborhood", "vi": "khu dân cư"}, {"c": "in the neighborhood", "vi": "trong khu vực"}, {"c": "quiet neighborhood", "vi": "khu phố yên tĩnh"}],
+ "situ": {"vi": "Nhân viên bất động sản giới thiệu căn hộ nằm trong khu phố (neighborhood) yên tĩnh.", "en": "The apartment is in a quiet neighborhood near the station."}
+},
+"nonstop": {
+ "vi": [{"pos": "adj", "m": "bay thẳng, không dừng"}],
+ "morph": [{"p": "non", "m": "không"}, {"p": "stop", "m": "dừng"}],
+ "family": [],
+ "colloc": [{"c": "nonstop flight", "vi": "chuyến bay thẳng"}, {"c": "fly nonstop", "vi": "bay thẳng"}, {"c": "nonstop service", "vi": "tuyến bay thẳng"}],
+ "situ": {"vi": "Bạn nhờ đại lý đặt chuyến bay thẳng (nonstop) cho chuyến công tác.", "en": "Please book a nonstop flight to Chicago for me."}
+},
+"notice (n.)": {
+ "vi": [{"pos": "n", "m": "thông báo, giấy báo"}],
+ "morph": [],
+ "family": [{"w": "noticeable", "pos": "adj"}, {"w": "notify", "pos": "v"}, {"w": "notification", "pos": "n"}],
+ "colloc": [{"c": "written notice", "vi": "thông báo bằng văn bản"}, {"c": "advance notice", "vi": "thông báo trước"}, {"c": "until further notice", "vi": "cho đến khi có thông báo mới"}, {"c": "on short notice", "vi": "báo gấp"}],
+ "situ": {"vi": "Bạn gửi thông báo (notice) bằng văn bản cho chủ nhà trước khi trả căn hộ.", "en": "Please give us two weeks' written notice before you move out."}
+},
+"objective": {
+ "vi": [{"pos": "n", "m": "mục tiêu"}, {"pos": "adj", "m": "khách quan"}],
+ "morph": [],
+ "family": [{"w": "objectively", "pos": "adv"}, {"w": "objectivity", "pos": "n"}],
+ "colloc": [{"c": "the objective is to", "vi": "mục tiêu là"}, {"c": "main objective", "vi": "mục tiêu chính"}, {"c": "achieve our objectives", "vi": "đạt mục tiêu"}, {"c": "objective assessment", "vi": "đánh giá khách quan"}],
+ "situ": {"vi": "Mở đầu cuộc họp, bạn nêu rõ mục tiêu (objective) của buổi họp hôm nay.", "en": "The objective of today's meeting is to review the budget."}
+},
+"on hand": {
+ "vi": [{"pos": "phr", "m": "có mặt, sẵn có"}],
+ "morph": [],
+ "family": [],
+ "colloc": [{"c": "be on hand to help", "vi": "có mặt để hỗ trợ"}, {"c": "keep spare parts on hand", "vi": "luôn có sẵn phụ tùng"}, {"c": "staff on hand", "vi": "nhân viên có mặt"}],
+ "situ": {"vi": "Bạn thông báo sẽ có nhân viên có mặt (on hand) tại gian hàng để giải đáp.", "en": "Staff will be on hand to answer your questions."}
+},
+"ongoing": {
+ "vi": [{"pos": "adj", "m": "đang diễn ra, liên tục"}],
+ "morph": [{"p": "on", "m": "tiếp tục"}, {"p": "going", "m": "đang đi"}],
+ "family": [],
+ "colloc": [{"c": "ongoing project", "vi": "dự án đang thực hiện"}, {"c": "ongoing support", "vi": "hỗ trợ liên tục"}, {"c": "ongoing negotiations", "vi": "đàm phán đang diễn ra"}, {"c": "the exhibit is ongoing", "vi": "triển lãm vẫn đang diễn ra"}],
+ "situ": {"vi": "Bạn cập nhật với khách rằng cuộc đàm phán vẫn đang diễn ra (ongoing).", "en": "The negotiations are ongoing, so we cannot comment yet."}
+}
+}}

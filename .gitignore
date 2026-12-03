@@ -5,3 +5,7 @@ __pycache__/
 Thumbs.db
 .gitnexus/
 .claude/
+
+# enrich (build_learn.py): batches/reports tái tạo được
+enrich/batches/
+enrich/reports/

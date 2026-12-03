@@ -1,0 +1,1752 @@
+{
+ "items": {
+  "operation": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "sự hoạt động, việc kinh doanh"
+    }
+   ],
+   "morph": [
+    {
+     "p": "operat",
+     "m": "vận hành"
+    },
+    {
+     "p": "ion",
+     "m": "sự việc (danh từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "operate",
+     "pos": "v"
+    },
+    {
+     "w": "operational",
+     "pos": "adj"
+    },
+    {
+     "w": "operator",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "years of operation",
+     "vi": "số năm hoạt động"
+    },
+    {
+     "c": "in operation",
+     "vi": "đang hoạt động"
+    },
+    {
+     "c": "business operations",
+     "vi": "hoạt động kinh doanh"
+    },
+    {
+     "c": "hours of operation",
+     "vi": "giờ mở cửa"
+    }
+   ],
+   "situ": {
+    "vi": "Giới thiệu công ty với đối tác, nói về số năm hoạt động",
+    "en": "We have been in operation for over twelve years."
+   }
+  },
+  "operational": {
+   "vi": [
+    {
+     "pos": "adj",
+     "m": "đi vào hoạt động, sẵn sàng vận hành"
+    }
+   ],
+   "morph": [
+    {
+     "p": "operation",
+     "m": "sự hoạt động"
+    },
+    {
+     "p": "al",
+     "m": "thuộc về (tính từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "operate",
+     "pos": "v"
+    },
+    {
+     "w": "operation",
+     "pos": "n"
+    },
+    {
+     "w": "operationally",
+     "pos": "adv"
+    },
+    {
+     "w": "operator",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "installed and operational",
+     "vi": "lắp đặt và đưa vào vận hành"
+    },
+    {
+     "c": "fully operational",
+     "vi": "hoạt động hoàn toàn"
+    },
+    {
+     "c": "operational costs",
+     "vi": "chi phí vận hành"
+    },
+    {
+     "c": "become operational",
+     "vi": "bắt đầu hoạt động"
+    }
+   ],
+   "situ": {
+    "vi": "Báo cáo với sếp rằng hệ thống mới đã đi vào hoạt động",
+    "en": "The new printing system will be fully operational by Monday."
+   }
+  },
+  "overtime": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "giờ làm thêm, sự tăng ca"
+    }
+   ],
+   "morph": [
+    {
+     "p": "over",
+     "m": "vượt quá"
+    },
+    {
+     "p": "time",
+     "m": "thời gian"
+    }
+   ],
+   "family": [],
+   "colloc": [
+    {
+     "c": "work overtime",
+     "vi": "làm thêm giờ"
+    },
+    {
+     "c": "overtime pay",
+     "vi": "tiền làm thêm giờ"
+    },
+    {
+     "c": "overtime hours",
+     "vi": "số giờ tăng ca"
+    },
+    {
+     "c": "approve overtime",
+     "vi": "duyệt làm thêm giờ"
+    }
+   ],
+   "situ": {
+    "vi": "Báo quản lý rằng nhóm cần làm thêm giờ để kịp hạn chót",
+    "en": "Our team will need to work overtime to meet the deadline."
+   }
+  },
+  "party (in dining)": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "nhóm khách, đoàn khách"
+    }
+   ],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {
+     "c": "a party of four",
+     "vi": "nhóm bốn khách"
+    },
+    {
+     "c": "parties of six or more",
+     "vi": "nhóm từ sáu khách trở lên"
+    },
+    {
+     "c": "large parties",
+     "vi": "đoàn khách đông"
+    },
+    {
+     "c": "seat your party",
+     "vi": "xếp chỗ cho nhóm bạn"
+    }
+   ],
+   "situ": {
+    "vi": "Gọi nhà hàng đặt bàn cho nhóm khách gồm sáu người vào tối thứ Sáu.",
+    "en": "I'd like to book a table for a party of six on Friday."
+   }
+  },
+  "photograph": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "ảnh chụp, bức ảnh"
+    }
+   ],
+   "morph": [
+    {
+     "p": "photo",
+     "m": "ánh sáng"
+    },
+    {
+     "p": "graph",
+     "m": "ghi, vẽ"
+    }
+   ],
+   "family": [
+    {
+     "w": "photographer",
+     "pos": "n"
+    },
+    {
+     "w": "photography",
+     "pos": "n"
+    },
+    {
+     "w": "photographic",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "shown in photographs",
+     "vi": "được trưng bày qua ảnh"
+    },
+    {
+     "c": "take a photograph",
+     "vi": "chụp ảnh"
+    },
+    {
+     "c": "passport photograph",
+     "vi": "ảnh hộ chiếu"
+    },
+    {
+     "c": "attach a photograph",
+     "vi": "đính kèm ảnh"
+    }
+   ],
+   "situ": {
+    "vi": "Nhắc ứng viên nộp kèm ảnh chân dung khi làm thẻ nhân viên",
+    "en": "Please attach a recent photograph for your employee ID card."
+   }
+  },
+  "policy": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "chính sách, quy định"
+    }
+   ],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {
+     "c": "company policy",
+     "vi": "chính sách công ty"
+    },
+    {
+     "c": "it is our policy",
+     "vi": "chính sách của chúng tôi là"
+    },
+    {
+     "c": "return policy",
+     "vi": "chính sách đổi trả"
+    },
+    {
+     "c": "cancellation policy",
+     "vi": "chính sách hủy"
+    }
+   ],
+   "situ": {
+    "vi": "Giải thích cho khách về chính sách đổi trả hàng trong 30 ngày",
+    "en": "Our return policy allows exchanges within 30 days of purchase."
+   }
+  },
+  "popular": {
+   "vi": [
+    {
+     "pos": "adj",
+     "m": "được ưa chuộng, phổ biến"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "popularity",
+     "pos": "n"
+    },
+    {
+     "w": "popularly",
+     "pos": "adv"
+    },
+    {
+     "w": "popularize",
+     "pos": "v"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "popular snack",
+     "vi": "món ăn vặt được ưa chuộng"
+    },
+    {
+     "c": "popular with customers",
+     "vi": "được khách hàng ưa thích"
+    },
+    {
+     "c": "most popular item",
+     "vi": "món bán chạy nhất"
+    },
+    {
+     "c": "increasingly popular",
+     "vi": "ngày càng phổ biến"
+    }
+   ],
+   "situ": {
+    "vi": "Nhân viên bán hàng giới thiệu sản phẩm được khách ưa chuộng nhất",
+    "en": "This model is our most popular item this season."
+   }
+  },
+  "position": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "vị trí (công việc), chức vụ"
+    }
+   ],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {
+     "c": "apply for a position",
+     "vi": "ứng tuyển một vị trí"
+    },
+    {
+     "c": "fill the position",
+     "vi": "tuyển người cho vị trí"
+    },
+    {
+     "c": "a full-time position",
+     "vi": "vị trí toàn thời gian"
+    },
+    {
+     "c": "the director position",
+     "vi": "vị trí giám đốc"
+    }
+   ],
+   "situ": {
+    "vi": "Viết email ứng tuyển vị trí trợ lý marketing đang tuyển",
+    "en": "I am writing to apply for the marketing assistant position."
+   }
+  },
+  "postpone": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "hoãn, dời lại"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "postponement",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "postpone the meeting",
+     "vi": "hoãn cuộc họp"
+    },
+    {
+     "c": "postpone until next week",
+     "vi": "dời đến tuần sau"
+    },
+    {
+     "c": "postponed due to weather",
+     "vi": "bị hoãn do thời tiết"
+    },
+    {
+     "c": "postpone the launch",
+     "vi": "hoãn ra mắt"
+    }
+   ],
+   "situ": {
+    "vi": "Báo đồng nghiệp cần hoãn cuộc họp thứ Sáu sang tuần sau",
+    "en": "Can we postpone Friday's meeting until next week?"
+   }
+  },
+  "previously": {
+   "vi": [
+    {
+     "pos": "adv",
+     "m": "trước đây, trước đó"
+    }
+   ],
+   "morph": [
+    {
+     "p": "previous",
+     "m": "trước"
+    },
+    {
+     "p": "ly",
+     "m": "(trạng từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "previous",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "previously signed",
+     "vi": "đã ký trước đó"
+    },
+    {
+     "c": "as previously mentioned",
+     "vi": "như đã đề cập trước đó"
+    },
+    {
+     "c": "previously worked at",
+     "vi": "trước đây từng làm ở"
+    },
+    {
+     "c": "previously scheduled",
+     "vi": "đã lên lịch trước đó"
+    }
+   ],
+   "situ": {
+    "vi": "Ứng viên kể về kinh nghiệm trước đây tại một công ty du lịch",
+    "en": "I previously worked as a tour coordinator for five years."
+   }
+  },
+  "priority": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "sự ưu tiên, việc ưu tiên"
+    }
+   ],
+   "morph": [
+    {
+     "p": "prior",
+     "m": "trước, quan trọng hơn"
+    },
+    {
+     "p": "ity",
+     "m": "tính chất (danh từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "prior",
+     "pos": "adj"
+    },
+    {
+     "w": "prioritize",
+     "pos": "v"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "our priority is",
+     "vi": "ưu tiên của chúng tôi là"
+    },
+    {
+     "c": "top priority",
+     "vi": "ưu tiên hàng đầu"
+    },
+    {
+     "c": "high priority",
+     "vi": "ưu tiên cao"
+    },
+    {
+     "c": "give priority to",
+     "vi": "dành ưu tiên cho"
+    }
+   ],
+   "situ": {
+    "vi": "Trưởng nhóm nói rằng sự hài lòng của khách là ưu tiên hàng đầu",
+    "en": "Customer satisfaction is our top priority."
+   }
+  },
+  "privilege": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "vinh dự, đặc quyền"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "privileged",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "it would be a privilege",
+     "vi": "sẽ là vinh dự"
+    },
+    {
+     "c": "membership privileges",
+     "vi": "đặc quyền thành viên"
+    },
+    {
+     "c": "have the privilege of",
+     "vi": "có vinh dự được"
+    },
+    {
+     "c": "special privileges",
+     "vi": "đặc quyền riêng"
+    }
+   ],
+   "situ": {
+    "vi": "Phát biểu cảm ơn khi nhận lời mời, nói đó là một vinh dự",
+    "en": "It is a privilege to speak at this conference."
+   }
+  },
+  "proceed": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "đi tiếp, tiến hành"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "procedure",
+     "pos": "n"
+    },
+    {
+     "w": "proceedings",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "proceed through the doors",
+     "vi": "đi qua các cửa"
+    },
+    {
+     "c": "proceed to gate",
+     "vi": "đi đến cửa ra máy bay"
+    },
+    {
+     "c": "proceed with the plan",
+     "vi": "tiến hành kế hoạch"
+    },
+    {
+     "c": "proceed to checkout",
+     "vi": "tiến hành thanh toán"
+    }
+   ],
+   "situ": {
+    "vi": "Thông báo ở sân bay mời hành khách đi đến cửa lên máy bay",
+    "en": "Passengers should now proceed to Gate 12 for boarding."
+   }
+  },
+  "profile (online)": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "hồ sơ (trực tuyến), trang cá nhân"
+    }
+   ],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {
+     "c": "online profile",
+     "vi": "hồ sơ trực tuyến"
+    },
+    {
+     "c": "update your profile",
+     "vi": "cập nhật hồ sơ"
+    },
+    {
+     "c": "saved to my profile",
+     "vi": "đã lưu vào hồ sơ"
+    },
+    {
+     "c": "create a profile",
+     "vi": "tạo hồ sơ"
+    }
+   ],
+   "situ": {
+    "vi": "Hướng dẫn khách cập nhật địa chỉ giao hàng trong hồ sơ trực tuyến",
+    "en": "Please update your delivery address in your online profile."
+   }
+  },
+  "prototype": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "nguyên mẫu, bản mẫu"
+    }
+   ],
+   "morph": [
+    {
+     "p": "proto",
+     "m": "đầu tiên"
+    },
+    {
+     "p": "type",
+     "m": "mẫu, kiểu"
+    }
+   ],
+   "family": [],
+   "colloc": [
+    {
+     "c": "create a prototype",
+     "vi": "tạo nguyên mẫu"
+    },
+    {
+     "c": "prototype Web site",
+     "vi": "trang web mẫu"
+    },
+    {
+     "c": "test the prototype",
+     "vi": "thử nghiệm nguyên mẫu"
+    },
+    {
+     "c": "a working prototype",
+     "vi": "nguyên mẫu chạy được"
+    }
+   ],
+   "situ": {
+    "vi": "Kỹ sư báo nguyên mẫu sản phẩm đã sẵn sàng để thử nghiệm",
+    "en": "The prototype is ready for testing next week."
+   }
+  },
+  "qualified": {
+   "vi": [
+    {
+     "pos": "adj",
+     "m": "đủ năng lực, đủ tiêu chuẩn"
+    }
+   ],
+   "morph": [
+    {
+     "p": "qualify",
+     "m": "đủ điều kiện"
+    },
+    {
+     "p": "ed",
+     "m": "(tính từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "qualify",
+     "pos": "v"
+    },
+    {
+     "w": "qualification",
+     "pos": "n"
+    },
+    {
+     "w": "unqualified",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "qualified candidates",
+     "vi": "ứng viên đủ tiêu chuẩn"
+    },
+    {
+     "c": "highly qualified",
+     "vi": "trình độ cao"
+    },
+    {
+     "c": "seeking qualified designers",
+     "vi": "tìm nhà thiết kế có năng lực"
+    },
+    {
+     "c": "qualified for the job",
+     "vi": "đủ năng lực cho công việc"
+    }
+   ],
+   "situ": {
+    "vi": "Phòng nhân sự cho biết đang tìm ứng viên đủ tiêu chuẩn cho vị trí kế toán",
+    "en": "We are seeking qualified candidates for the accountant position."
+   }
+  },
+  "quality (n.)": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "chất lượng, phẩm chất"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "qualitative",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "high-quality paper",
+     "vi": "giấy chất lượng cao"
+    },
+    {
+     "c": "quality control",
+     "vi": "kiểm soát chất lượng"
+    },
+    {
+     "c": "improve the quality",
+     "vi": "nâng cao chất lượng"
+    },
+    {
+     "c": "product quality",
+     "vi": "chất lượng sản phẩm"
+    }
+   ],
+   "situ": {
+    "vi": "Quản lý xưởng yêu cầu kiểm tra chất lượng trước khi giao hàng",
+    "en": "Every shipment must pass a quality check before delivery."
+   }
+  },
+  "range": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "loạt, phạm vi"
+    }
+   ],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {
+     "c": "a wide range of",
+     "vi": "nhiều loại, đa dạng"
+    },
+    {
+     "c": "price range",
+     "vi": "khoảng giá"
+    },
+    {
+     "c": "range on a single charge",
+     "vi": "quãng đường mỗi lần sạc"
+    },
+    {
+     "c": "full range of services",
+     "vi": "đầy đủ các dịch vụ"
+    }
+   ],
+   "situ": {
+    "vi": "Nhân viên cửa hàng giới thiệu nhiều mẫu mã trong tầm giá của khách",
+    "en": "We offer a wide range of laptops in your price range."
+   }
+  },
+  "rate (v.)": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "đánh giá, xếp hạng"
+    },
+    {
+     "pos": "n",
+     "m": "giá, mức phí"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "rating",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "for rates and information",
+     "vi": "để biết giá và thông tin"
+    },
+    {
+     "c": "rate our service",
+     "vi": "đánh giá dịch vụ"
+    },
+    {
+     "c": "highly rated",
+     "vi": "được đánh giá cao"
+    },
+    {
+     "c": "room rates",
+     "vi": "giá phòng"
+    }
+   ],
+   "situ": {
+    "vi": "Khách sạn mời khách đánh giá dịch vụ sau khi trả phòng",
+    "en": "Please take a moment to rate our service after checkout."
+   }
+  },
+  "real estate": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "bất động sản, nhà đất"
+    }
+   ],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {
+     "c": "real estate agent",
+     "vi": "nhân viên môi giới nhà đất"
+    },
+    {
+     "c": "real estate market",
+     "vi": "thị trường bất động sản"
+    },
+    {
+     "c": "commercial real estate",
+     "vi": "bất động sản thương mại"
+    },
+    {
+     "c": "invest in real estate",
+     "vi": "đầu tư bất động sản"
+    }
+   ],
+   "situ": {
+    "vi": "Nhờ môi giới bất động sản tìm văn phòng thuê gần trung tâm",
+    "en": "Our real estate agent found an office near downtown."
+   }
+  },
+  "receive": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "nhận, được hưởng"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "receipt",
+     "pos": "n"
+    },
+    {
+     "w": "reception",
+     "pos": "n"
+    },
+    {
+     "w": "recipient",
+     "pos": "n"
+    },
+    {
+     "w": "receivable",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "receive ten percent off",
+     "vi": "được giảm mười phần trăm"
+    },
+    {
+     "c": "receive a discount",
+     "vi": "được giảm giá"
+    },
+    {
+     "c": "receive an e-mail",
+     "vi": "nhận e-mail"
+    },
+    {
+     "c": "receive payment",
+     "vi": "nhận thanh toán"
+    }
+   ],
+   "situ": {
+    "vi": "Nhân viên thu ngân nói khách được giảm giá khi xuất trình phiếu",
+    "en": "Show this coupon to receive a ten percent discount."
+   }
+  },
+  "recommendation": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "đề xuất, lời khuyên"
+    }
+   ],
+   "morph": [
+    {
+     "p": "recommend",
+     "m": "đề xuất"
+    },
+    {
+     "p": "ation",
+     "m": "sự việc (danh từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "recommend",
+     "pos": "v"
+    },
+    {
+     "w": "recommended",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "recommendations for repairing",
+     "vi": "đề xuất về việc sửa chữa"
+    },
+    {
+     "c": "make a recommendation",
+     "vi": "đưa ra đề xuất"
+    },
+    {
+     "c": "letter of recommendation",
+     "vi": "thư giới thiệu"
+    },
+    {
+     "c": "follow the recommendation",
+     "vi": "làm theo đề xuất"
+    }
+   ],
+   "situ": {
+    "vi": "Ứng viên xin cấp trên cũ viết thư giới thiệu để nộp hồ sơ",
+    "en": "Could you write me a letter of recommendation?"
+   }
+  },
+  "recycle": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "tái chế"
+    }
+   ],
+   "morph": [
+    {
+     "p": "re",
+     "m": "lại"
+    },
+    {
+     "p": "cycle",
+     "m": "vòng, chu trình"
+    }
+   ],
+   "family": [
+    {
+     "w": "recycling",
+     "pos": "n"
+    },
+    {
+     "w": "recyclable",
+     "pos": "adj"
+    },
+    {
+     "w": "recycled",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "reduce and recycle waste",
+     "vi": "giảm thiểu và tái chế rác"
+    },
+    {
+     "c": "recycle paper",
+     "vi": "tái chế giấy"
+    },
+    {
+     "c": "recycled materials",
+     "vi": "vật liệu tái chế"
+    },
+    {
+     "c": "recycling bin",
+     "vi": "thùng rác tái chế"
+    }
+   ],
+   "situ": {
+    "vi": "Nhắc nhân viên văn phòng tái chế giấy và chai nhựa đúng thùng",
+    "en": "Please recycle paper and plastic bottles in the blue bins."
+   }
+  },
+  "redesign": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "thiết kế lại"
+    }
+   ],
+   "morph": [
+    {
+     "p": "re",
+     "m": "lại"
+    },
+    {
+     "p": "design",
+     "m": "thiết kế"
+    }
+   ],
+   "family": [
+    {
+     "w": "design",
+     "pos": "n"
+    },
+    {
+     "w": "redesigned",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "redesign packaging",
+     "vi": "thiết kế lại bao bì"
+    },
+    {
+     "c": "redesign the Web site",
+     "vi": "thiết kế lại trang web"
+    },
+    {
+     "c": "redesign the logo",
+     "vi": "thiết kế lại logo"
+    },
+    {
+     "c": "plan to redesign",
+     "vi": "dự định thiết kế lại"
+    }
+   ],
+   "situ": {
+    "vi": "Nhóm marketing đề xuất thiết kế lại bao bì để giảm chi phí",
+    "en": "We plan to redesign our packaging to lower costs."
+   }
+  },
+  "redesigned": {
+   "vi": [
+    {
+     "pos": "adj",
+     "m": "được thiết kế lại"
+    }
+   ],
+   "morph": [
+    {
+     "p": "re",
+     "m": "lại"
+    },
+    {
+     "p": "design",
+     "m": "thiết kế"
+    },
+    {
+     "p": "ed",
+     "m": "được (tính từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "redesign",
+     "pos": "v"
+    },
+    {
+     "w": "design",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "the redesigned app",
+     "vi": "ứng dụng được thiết kế lại"
+    },
+    {
+     "c": "redesigned Web site",
+     "vi": "trang web được thiết kế lại"
+    },
+    {
+     "c": "newly redesigned",
+     "vi": "vừa được thiết kế lại"
+    },
+    {
+     "c": "redesigned lobby",
+     "vi": "sảnh được thiết kế lại"
+    }
+   ],
+   "situ": {
+    "vi": "Thông báo khách hàng về trang web mới được thiết kế lại",
+    "en": "Visit our newly redesigned Web site to place orders."
+   }
+  },
+  "reduce": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "giảm, cắt giảm"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "reduction",
+     "pos": "n"
+    },
+    {
+     "w": "reduced",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "reduce costs",
+     "vi": "cắt giảm chi phí"
+    },
+    {
+     "c": "reduce waste",
+     "vi": "giảm rác thải"
+    },
+    {
+     "c": "reduce energy consumption",
+     "vi": "giảm tiêu thụ năng lượng"
+    },
+    {
+     "c": "reduced price",
+     "vi": "giá đã giảm"
+    }
+   ],
+   "situ": {
+    "vi": "Giám đốc tài chính đề nghị các phòng ban cắt giảm chi phí đi lại",
+    "en": "All departments must reduce travel costs this quarter."
+   }
+  },
+  "reflect": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "phản ánh, thể hiện"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "reflection",
+     "pos": "n"
+    },
+    {
+     "w": "reflective",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "reflects our commitment",
+     "vi": "phản ánh cam kết của chúng tôi"
+    },
+    {
+     "c": "reflect the changes",
+     "vi": "phản ánh các thay đổi"
+    },
+    {
+     "c": "reflected in the price",
+     "vi": "thể hiện trong giá"
+    },
+    {
+     "c": "accurately reflect",
+     "vi": "phản ánh chính xác"
+    }
+   ],
+   "situ": {
+    "vi": "Nhắc đồng nghiệp chỉnh báo cáo cho phản ánh đúng số liệu mới",
+    "en": "Please revise the report to reflect the latest sales figures."
+   }
+  },
+  "refurbished": {
+   "vi": [
+    {
+     "pos": "adj",
+     "m": "được tân trang, được sửa sang"
+    }
+   ],
+   "morph": [
+    {
+     "p": "re",
+     "m": "lại"
+    },
+    {
+     "p": "furbish",
+     "m": "đánh bóng, làm mới"
+    },
+    {
+     "p": "ed",
+     "m": "được (tính từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "refurbish",
+     "pos": "v"
+    },
+    {
+     "w": "refurbishment",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "refurbished theater",
+     "vi": "nhà hát được tân trang"
+    },
+    {
+     "c": "newly refurbished",
+     "vi": "vừa được tân trang"
+    },
+    {
+     "c": "refurbished laptops",
+     "vi": "máy tính xách tay tân trang"
+    },
+    {
+     "c": "refurbished rooms",
+     "vi": "phòng được sửa sang"
+    }
+   ],
+   "situ": {
+    "vi": "Lễ tân giới thiệu với khách các phòng vừa được tân trang",
+    "en": "All our guest rooms have been newly refurbished."
+   }
+  },
+  "regional": {
+   "vi": [
+    {
+     "pos": "adj",
+     "m": "thuộc khu vực, vùng"
+    }
+   ],
+   "morph": [
+    {
+     "p": "region",
+     "m": "khu vực"
+    },
+    {
+     "p": "al",
+     "m": "thuộc về (tính từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "region",
+     "pos": "n"
+    },
+    {
+     "w": "regionally",
+     "pos": "adv"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "regional markets",
+     "vi": "thị trường khu vực"
+    },
+    {
+     "c": "regional manager",
+     "vi": "quản lý khu vực"
+    },
+    {
+     "c": "regional office",
+     "vi": "văn phòng khu vực"
+    },
+    {
+     "c": "regional airport",
+     "vi": "sân bay khu vực"
+    }
+   ],
+   "situ": {
+    "vi": "Thông báo quản lý khu vực sẽ đến thăm chi nhánh tuần sau",
+    "en": "The regional manager will visit our branch next week."
+   }
+  },
+  "register (v.)": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "đăng ký, ghi danh"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "registration",
+     "pos": "n"
+    },
+    {
+     "w": "registered",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "register online",
+     "vi": "đăng ký trực tuyến"
+    },
+    {
+     "c": "register for the workshop",
+     "vi": "đăng ký hội thảo"
+    },
+    {
+     "c": "register in advance",
+     "vi": "đăng ký trước"
+    },
+    {
+     "c": "registered participants",
+     "vi": "người tham gia đã đăng ký"
+    }
+   ],
+   "situ": {
+    "vi": "Nhắc nhân viên đăng ký trực tuyến cho buổi đào tạo trước thứ Sáu",
+    "en": "Please register online for the training session by Friday."
+   }
+  },
+  "reliable": {
+   "vi": [
+    {
+     "pos": "adj",
+     "m": "đáng tin cậy, ổn định"
+    }
+   ],
+   "morph": [
+    {
+     "p": "rely",
+     "m": "tin cậy"
+    },
+    {
+     "p": "able",
+     "m": "có thể"
+    }
+   ],
+   "family": [
+    {
+     "w": "rely",
+     "pos": "v"
+    },
+    {
+     "w": "reliability",
+     "pos": "n"
+    },
+    {
+     "w": "reliably",
+     "pos": "adv"
+    },
+    {
+     "w": "unreliable",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "a more reliable program",
+     "vi": "chương trình ổn định hơn"
+    },
+    {
+     "c": "reliable service",
+     "vi": "dịch vụ đáng tin cậy"
+    },
+    {
+     "c": "reliable supplier",
+     "vi": "nhà cung cấp uy tín"
+    },
+    {
+     "c": "highly reliable",
+     "vi": "rất đáng tin cậy"
+    }
+   ],
+   "situ": {
+    "vi": "Trưởng phòng mua hàng muốn tìm nhà cung cấp đáng tin cậy hơn",
+    "en": "We need a more reliable supplier for office paper."
+   }
+  },
+  "relocate": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "chuyển đến, di dời"
+    }
+   ],
+   "morph": [
+    {
+     "p": "re",
+     "m": "lại"
+    },
+    {
+     "p": "locate",
+     "m": "đặt vị trí"
+    }
+   ],
+   "family": [
+    {
+     "w": "relocation",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "relocate to a new office",
+     "vi": "chuyển đến văn phòng mới"
+    },
+    {
+     "c": "relocate the headquarters",
+     "vi": "di dời trụ sở"
+    },
+    {
+     "c": "willing to relocate",
+     "vi": "sẵn sàng chuyển nơi làm việc"
+    },
+    {
+     "c": "relocation package",
+     "vi": "gói hỗ trợ chuyển nơi ở"
+    }
+   ],
+   "situ": {
+    "vi": "Thông báo công ty sẽ chuyển văn phòng sang tòa nhà mới tháng sau",
+    "en": "Our company will relocate to a larger office next month."
+   }
+  },
+  "rely on": {
+   "vi": [
+    {
+     "pos": "phr.v",
+     "m": "dựa vào, tin cậy vào"
+    }
+   ],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {
+     "c": "rely on your qualities",
+     "vi": "dựa vào phẩm chất của bạn"
+    },
+    {
+     "c": "you can rely on us",
+     "vi": "bạn có thể tin chúng tôi"
+    },
+    {
+     "c": "rely heavily on",
+     "vi": "phụ thuộc nhiều vào"
+    }
+   ],
+   "situ": {
+    "vi": "Cam kết với khách hàng rằng họ có thể tin cậy vào dịch vụ giao hàng",
+    "en": "You can rely on us for fast delivery."
+   }
+  },
+  "remove": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "tháo ra, gỡ bỏ"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "removal",
+     "pos": "n"
+    },
+    {
+     "w": "removable",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "remove the detachable pot",
+     "vi": "tháo nồi rời ra"
+    },
+    {
+     "c": "remove the cover",
+     "vi": "tháo nắp"
+    },
+    {
+     "c": "remove from the list",
+     "vi": "xóa khỏi danh sách"
+    },
+    {
+     "c": "remove items",
+     "vi": "lấy đồ ra"
+    }
+   ],
+   "situ": {
+    "vi": "Đề nghị bộ phận chăm sóc khách hàng xóa email khỏi danh sách nhận tin",
+    "en": "Please remove my e-mail address from your mailing list."
+   }
+  },
+  "renew": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "gia hạn, làm mới"
+    }
+   ],
+   "morph": [
+    {
+     "p": "re",
+     "m": "lại"
+    },
+    {
+     "p": "new",
+     "m": "mới"
+    }
+   ],
+   "family": [
+    {
+     "w": "renewal",
+     "pos": "n"
+    },
+    {
+     "w": "renewable",
+     "pos": "adj"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "renew your contract",
+     "vi": "gia hạn hợp đồng"
+    },
+    {
+     "c": "renew a subscription",
+     "vi": "gia hạn gói đăng ký"
+    },
+    {
+     "c": "renew a membership",
+     "vi": "gia hạn thẻ hội viên"
+    },
+    {
+     "c": "renew a passport",
+     "vi": "gia hạn hộ chiếu"
+    }
+   ],
+   "situ": {
+    "vi": "Nhắc khách hàng gia hạn thẻ hội viên trước khi hết hạn",
+    "en": "Remember to renew your membership before it expires."
+   }
+  },
+  "represent": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "đại diện cho, tiêu biểu cho"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "representative",
+     "pos": "n"
+    },
+    {
+     "w": "representation",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "designed to represent",
+     "vi": "được thiết kế để đại diện"
+    },
+    {
+     "c": "represent the company",
+     "vi": "đại diện công ty"
+    },
+    {
+     "c": "represent our team",
+     "vi": "đại diện nhóm chúng tôi"
+    },
+    {
+     "c": "represent a significant increase",
+     "vi": "thể hiện mức tăng đáng kể"
+    }
+   ],
+   "situ": {
+    "vi": "Sếp nhờ bạn đại diện công ty dự hội chợ thương mại",
+    "en": "Could you represent our company at the trade fair?"
+   }
+  },
+  "request (v.)": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "yêu cầu, đề nghị"
+    },
+    {
+     "pos": "n",
+     "m": "yêu cầu, lời đề nghị"
+    }
+   ],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {
+     "c": "data request",
+     "vi": "yêu cầu dữ liệu"
+    },
+    {
+     "c": "request a refund",
+     "vi": "yêu cầu hoàn tiền"
+    },
+    {
+     "c": "upon request",
+     "vi": "khi có yêu cầu"
+    },
+    {
+     "c": "as requested",
+     "vi": "theo yêu cầu"
+    }
+   ],
+   "situ": {
+    "vi": "Khách gọi lễ tân yêu cầu thêm khăn tắm cho phòng",
+    "en": "I'd like to request extra towels for room 512."
+   }
+  },
+  "response": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "sự trả lời, phản hồi"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "respond",
+     "pos": "v"
+    },
+    {
+     "w": "responsive",
+     "pos": "adj"
+    },
+    {
+     "w": "respondent",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "in response to",
+     "vi": "để đáp lại"
+    },
+    {
+     "c": "a quick response",
+     "vi": "phản hồi nhanh"
+    },
+    {
+     "c": "receive a response",
+     "vi": "nhận được phản hồi"
+    },
+    {
+     "c": "positive response",
+     "vi": "phản hồi tích cực"
+    }
+   ],
+   "situ": {
+    "vi": "Viết email trả lời thắc mắc của khách về đơn hàng",
+    "en": "I am writing in response to your inquiry about your order."
+   }
+  },
+  "retirement": {
+   "vi": [
+    {
+     "pos": "n",
+     "m": "sự nghỉ hưu, hưu trí"
+    }
+   ],
+   "morph": [
+    {
+     "p": "retire",
+     "m": "nghỉ hưu"
+    },
+    {
+     "p": "ment",
+     "m": "sự (danh từ)"
+    }
+   ],
+   "family": [
+    {
+     "w": "retire",
+     "pos": "v"
+    },
+    {
+     "w": "retired",
+     "pos": "adj"
+    },
+    {
+     "w": "retiree",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "retirement planning",
+     "vi": "lập kế hoạch hưu trí"
+    },
+    {
+     "c": "retirement party",
+     "vi": "tiệc chia tay nghỉ hưu"
+    },
+    {
+     "c": "announce his retirement",
+     "vi": "thông báo nghỉ hưu"
+    },
+    {
+     "c": "retirement plan",
+     "vi": "chương trình hưu trí"
+    }
+   ],
+   "situ": {
+    "vi": "Mời đồng nghiệp dự tiệc chia tay nghỉ hưu của trưởng phòng",
+    "en": "Please join us for Mr. Lee's retirement party on Friday."
+   }
+  },
+  "reveal": {
+   "vi": [
+    {
+     "pos": "v",
+     "m": "công bố, tiết lộ"
+    }
+   ],
+   "morph": [],
+   "family": [
+    {
+     "w": "revelation",
+     "pos": "n"
+    }
+   ],
+   "colloc": [
+    {
+     "c": "yet to be revealed",
+     "vi": "chưa được công bố"
+    },
+    {
+     "c": "reveal the new logo",
+     "vi": "công bố logo mới"
+    },
+    {
+     "c": "the survey revealed",
+     "vi": "khảo sát cho thấy"
+    },
+    {
+     "c": "reveal details",
+     "vi": "tiết lộ chi tiết"
+    }
+   ],
+   "situ": {
+    "vi": "Thông báo nội bộ rằng công ty sẽ công bố logo mới tại buổi họp",
+    "en": "The CEO will reveal our new logo at Monday's meeting."
+   }
+  }
+ }
+}

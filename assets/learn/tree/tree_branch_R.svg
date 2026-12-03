@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" width="160" height="80">
+<g id="branch" data-pivot="10,56">
+  <path d="M10 64 Q58 60 100 44 Q128 34 148 28 Q152 24 146 20 Q122 22 92 32 Q52 44 10 48 Q4 56 10 64 Z" fill="#B87846" stroke="#2F3E66" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M70 43 Q86 26 104 18 Q108 14 102 12 Q82 18 62 38" fill="#B87846" stroke="#2F3E66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 53 Q58 49 98 36 Q122 28 138 24" fill="none" stroke="#D89C6A" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+</g>
+</svg>

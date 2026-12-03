@@ -1,0 +1,433 @@
+{
+ "items": {
+  "route": {
+   "vi": [{"pos": "n", "m": "tuyến đường, đường bay"}],
+   "morph": [],
+   "family": [{"w": "reroute", "pos": "v"}, {"w": "routing", "pos": "n"}],
+   "colloc": [
+    {"c": "decide what routes to fly", "vi": "quyết định bay tuyến nào"},
+    {"c": "a delivery route", "vi": "tuyến giao hàng"},
+    {"c": "the shortest route", "vi": "con đường ngắn nhất"},
+    {"c": "a new bus route", "vi": "tuyến xe buýt mới"}
+   ],
+   "situ": {"vi": "Hỏi đồng nghiệp tuyến đường (route) nhanh nhất đến kho hàng.", "en": "Which route is the fastest to the warehouse?"}
+  },
+  "sample": {
+   "vi": [{"pos": "n", "m": "mẫu, hàng mẫu"}],
+   "morph": [],
+   "family": [{"w": "sampling", "pos": "n"}, {"w": "sampler", "pos": "n"}],
+   "colloc": [
+    {"c": "include samples of writing", "vi": "đính kèm mẫu bài viết"},
+    {"c": "a free sample", "vi": "hàng mẫu miễn phí"},
+    {"c": "product samples", "vi": "sản phẩm mẫu"},
+    {"c": "work samples", "vi": "mẫu sản phẩm đã làm"}
+   ],
+   "situ": {"vi": "Nhắc ứng viên gửi kèm mẫu (sample) thiết kế đã làm.", "en": "Please attach two samples of your recent design work."}
+  },
+  "satisfy (meet)": {
+   "vi": [{"pos": "v", "m": "đáp ứng, thỏa mãn"}],
+   "morph": [],
+   "family": [{"w": "satisfaction", "pos": "n"}, {"w": "satisfied", "pos": "adj"}, {"w": "satisfactory", "pos": "adj"}, {"w": "dissatisfied", "pos": "adj"}],
+   "colloc": [
+    {"c": "satisfy all requirements", "vi": "đáp ứng mọi yêu cầu"},
+    {"c": "satisfy customer needs", "vi": "đáp ứng nhu cầu khách hàng"},
+    {"c": "satisfy demand", "vi": "đáp ứng nhu cầu thị trường"},
+    {"c": "satisfy the criteria", "vi": "đáp ứng các tiêu chí"}
+   ],
+   "situ": {"vi": "Xác nhận hồ sơ dự thầu đáp ứng (satisfy) mọi tiêu chí kỹ thuật.", "en": "Our proposal satisfies all the technical criteria."}
+  },
+  "scheduled": {
+   "vi": [{"pos": "adj", "m": "theo lịch, dự kiến"}],
+   "morph": [],
+   "family": [{"w": "schedule", "pos": "n"}, {"w": "schedule", "pos": "v"}, {"w": "reschedule", "pos": "v"}, {"w": "unscheduled", "pos": "adj"}],
+   "colloc": [
+    {"c": "be scheduled to reopen", "vi": "dự kiến mở cửa lại"},
+    {"c": "scheduled maintenance", "vi": "bảo trì định kỳ"},
+    {"c": "as scheduled", "vi": "đúng như lịch"},
+    {"c": "the scheduled departure time", "vi": "giờ khởi hành dự kiến"}
+   ],
+   "situ": {"vi": "Báo cho nhóm biết cuộc họp dự kiến (scheduled) diễn ra chiều thứ Sáu.", "en": "The budget meeting is scheduled for Friday afternoon."}
+  },
+  "secure": {
+   "vi": [{"pos": "v", "m": "giành được, có được"}, {"pos": "adj", "m": "an toàn, bảo mật"}],
+   "morph": [],
+   "family": [{"w": "security", "pos": "n"}, {"w": "securely", "pos": "adv"}, {"w": "insecure", "pos": "adj"}],
+   "colloc": [
+    {"c": "secure funding", "vi": "huy động được vốn"},
+    {"c": "secure a contract", "vi": "giành được hợp đồng"},
+    {"c": "secure a loan", "vi": "vay được khoản vay"},
+    {"c": "a secure connection", "vi": "kết nối bảo mật"}
+   ],
+   "situ": {"vi": "Báo tin vui với sếp: công ty vừa giành được (secure) hợp đồng lớn.", "en": "We have finally secured the contract with the hotel chain."}
+  },
+  "seek": {
+   "vi": [{"pos": "v", "m": "tìm kiếm, tìm cách"}],
+   "morph": [],
+   "family": [{"w": "seeker", "pos": "n"}],
+   "colloc": [
+    {"c": "seeking qualified designers", "vi": "tìm nhà thiết kế có năng lực"},
+    {"c": "seek advice", "vi": "xin lời khuyên"},
+    {"c": "seek approval", "vi": "xin phê duyệt"},
+    {"c": "seek new opportunities", "vi": "tìm kiếm cơ hội mới"}
+   ],
+   "situ": {"vi": "Đăng tin tuyển dụng: công ty đang tìm kiếm (seek) kế toán có kinh nghiệm.", "en": "We are seeking an experienced accountant for our finance team."}
+  },
+  "setting": {
+   "vi": [{"pos": "n", "m": "khung cảnh, chế độ cài đặt"}],
+   "morph": [],
+   "family": [{"w": "set", "pos": "v"}, {"w": "setup", "pos": "n"}],
+   "colloc": [
+    {"c": "a beautiful setting", "vi": "khung cảnh tuyệt đẹp"},
+    {"c": "an office setting", "vi": "môi trường văn phòng"},
+    {"c": "a relaxed setting", "vi": "không gian thư thái"},
+    {"c": "adjust the settings", "vi": "điều chỉnh cài đặt"}
+   ],
+   "situ": {"vi": "Giới thiệu nhà hàng cho tiệc công ty vì có khung cảnh (setting) đẹp bên hồ.", "en": "The restaurant offers a quiet setting by the lake."}
+  },
+  "share (v.)": {
+   "vi": [{"pos": "v", "m": "chia sẻ, dùng chung"}],
+   "morph": [],
+   "family": [{"w": "shared", "pos": "adj"}, {"w": "shareholder", "pos": "n"}],
+   "colloc": [
+    {"c": "share their professional expertise", "vi": "chia sẻ chuyên môn nghề nghiệp"},
+    {"c": "share information", "vi": "chia sẻ thông tin"},
+    {"c": "share an office", "vi": "dùng chung văn phòng"},
+    {"c": "share ideas with", "vi": "chia sẻ ý tưởng với"}
+   ],
+   "situ": {"vi": "Mời đồng nghiệp chia sẻ (share) kinh nghiệm trong buổi họp nhóm.", "en": "Could you share your experience with the new team members?"}
+  },
+  "ship (v.)": {
+   "vi": [{"pos": "v", "m": "gửi hàng, vận chuyển"}],
+   "morph": [],
+   "family": [{"w": "shipment", "pos": "n"}, {"w": "shipping", "pos": "n"}, {"w": "shipper", "pos": "n"}],
+   "colloc": [
+    {"c": "ship your entire order", "vi": "giao toàn bộ đơn hàng"},
+    {"c": "ship overseas", "vi": "gửi hàng ra nước ngoài"},
+    {"c": "be shipped within two days", "vi": "được gửi trong hai ngày"},
+    {"c": "ready to ship", "vi": "sẵn sàng gửi đi"}
+   ],
+   "situ": {"vi": "Trả lời khách: đơn hàng sẽ được gửi đi (ship) vào ngày mai.", "en": "Your order will be shipped tomorrow morning."}
+  },
+  "showcase (v.)": {
+   "vi": [{"pos": "v", "m": "trưng bày, giới thiệu"}, {"pos": "n", "m": "buổi trình diễn, buổi giới thiệu"}],
+   "morph": [{"p": "show", "m": "trưng bày"}, {"p": "case", "m": "tủ kính"}],
+   "family": [],
+   "colloc": [
+    {"c": "a musical showcase", "vi": "đêm trình diễn âm nhạc"},
+    {"c": "showcase new products", "vi": "giới thiệu sản phẩm mới"},
+    {"c": "showcase local talent", "vi": "giới thiệu tài năng địa phương"},
+    {"c": "a product showcase", "vi": "buổi giới thiệu sản phẩm"}
+   ],
+   "situ": {"vi": "Lên kế hoạch hội chợ để giới thiệu (showcase) dòng sản phẩm mới.", "en": "We will showcase our new product line at the trade fair."}
+  },
+  "sign up": {
+   "vi": [{"pos": "phr.v", "m": "đăng ký"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "sign up to receive newsletters", "vi": "đăng ký nhận bản tin"},
+    {"c": "sign up for a workshop", "vi": "đăng ký hội thảo"},
+    {"c": "sign up online", "vi": "đăng ký trực tuyến"}
+   ],
+   "situ": {"vi": "Nhắc nhân viên đăng ký (sign up) khóa đào tạo trước thứ Sáu.", "en": "Please sign up for the training course by Friday."}
+  },
+  "significant": {
+   "vi": [{"pos": "adj", "m": "đáng kể, quan trọng"}],
+   "morph": [],
+   "family": [{"w": "significantly", "pos": "adv"}, {"w": "significance", "pos": "n"}, {"w": "insignificant", "pos": "adj"}],
+   "colloc": [
+    {"c": "a significant amount of", "vi": "một lượng đáng kể"},
+    {"c": "a significant increase", "vi": "mức tăng đáng kể"},
+    {"c": "significant changes", "vi": "những thay đổi đáng kể"},
+    {"c": "significant improvement", "vi": "cải thiện đáng kể"}
+   ],
+   "situ": {"vi": "Báo cáo với sếp doanh số quý này tăng đáng kể (significant).", "en": "We saw a significant increase in sales this quarter."}
+  },
+  "significantly": {
+   "vi": [{"pos": "adv", "m": "đáng kể, rõ rệt"}],
+   "morph": [],
+   "family": [{"w": "significant", "pos": "adj"}, {"w": "significance", "pos": "n"}],
+   "colloc": [
+    {"c": "increase significantly", "vi": "tăng đáng kể"},
+    {"c": "significantly reduce costs", "vi": "giảm chi phí đáng kể"},
+    {"c": "significantly higher", "vi": "cao hơn rõ rệt"},
+    {"c": "significantly improve", "vi": "cải thiện đáng kể"}
+   ],
+   "situ": {"vi": "Giải thích phần mềm mới giúp giảm đáng kể (significantly) thời gian xử lý.", "en": "The new software has significantly reduced processing time."}
+  },
+  "sketch (v.)": {
+   "vi": [{"pos": "v", "m": "phác họa, vẽ phác"}, {"pos": "n", "m": "bản phác thảo"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "view and sketch", "vi": "xem và phác họa"},
+    {"c": "sketch out a plan", "vi": "phác thảo kế hoạch"},
+    {"c": "a rough sketch", "vi": "bản phác thảo sơ bộ"},
+    {"c": "sketch a design", "vi": "phác họa thiết kế"}
+   ],
+   "situ": {"vi": "Nhờ nhà thiết kế phác họa (sketch) nhanh bố cục văn phòng mới.", "en": "Could you sketch a quick layout of the new office?"}
+  },
+  "smooth": {
+   "vi": [{"pos": "adj", "m": "êm ái, suôn sẻ"}, {"pos": "v", "m": "làm phẳng, làm suôn sẻ"}],
+   "morph": [],
+   "family": [{"w": "smoothly", "pos": "adv"}, {"w": "smoothness", "pos": "n"}],
+   "colloc": [
+    {"c": "a smooth, safe ride", "vi": "chuyến đi êm ái, an toàn"},
+    {"c": "a smooth transition", "vi": "chuyển giao suôn sẻ"},
+    {"c": "run smoothly", "vi": "vận hành trơn tru"},
+    {"c": "smooth out problems", "vi": "giải quyết êm các vấn đề"}
+   ],
+   "situ": {"vi": "Cảm ơn đội hỗ trợ vì buổi chuyển giao hệ thống diễn ra suôn sẻ (smooth).", "en": "Thanks to your team, the system upgrade was smooth."}
+  },
+  "snack": {
+   "vi": [{"pos": "n", "m": "đồ ăn nhẹ, món ăn vặt"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "a popular snack", "vi": "món ăn vặt được ưa chuộng"},
+    {"c": "light snacks", "vi": "đồ ăn nhẹ"},
+    {"c": "healthy snacks", "vi": "đồ ăn vặt lành mạnh"},
+    {"c": "snacks and drinks", "vi": "đồ ăn nhẹ và nước uống"}
+   ],
+   "situ": {"vi": "Thông báo cuộc họp có phục vụ đồ ăn nhẹ (snack) và cà phê.", "en": "Light snacks and coffee will be served during the meeting."}
+  },
+  "specialize in": {
+   "vi": [{"pos": "phr.v", "m": "chuyên về"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "specialize in French food", "vi": "chuyên món Pháp"},
+    {"c": "a firm specializing in tax law", "vi": "công ty chuyên luật thuế"},
+    {"c": "specialize in online marketing", "vi": "chuyên tiếp thị trực tuyến"}
+   ],
+   "situ": {"vi": "Giới thiệu với đối tác rằng công ty chuyên về (specialize in) phần mềm kế toán.", "en": "Our company specializes in accounting software for small businesses."}
+  },
+  "start-up": {
+   "vi": [{"pos": "n", "m": "công ty khởi nghiệp"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "began as a start-up", "vi": "khởi đầu là công ty khởi nghiệp"},
+    {"c": "a tech start-up", "vi": "công ty khởi nghiệp công nghệ"},
+    {"c": "start-up costs", "vi": "chi phí khởi nghiệp"},
+    {"c": "launch a start-up", "vi": "thành lập công ty khởi nghiệp"}
+   ],
+   "situ": {"vi": "Kể với khách hàng rằng công ty từng là một start-up nhỏ năm người.", "en": "We began as a small start-up with only five employees."}
+  },
+  "state-of-the-art": {
+   "vi": [{"pos": "adj", "m": "hiện đại nhất, tối tân"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "a state-of-the-art sound system", "vi": "hệ thống âm thanh hiện đại"},
+    {"c": "state-of-the-art equipment", "vi": "thiết bị tối tân"},
+    {"c": "a state-of-the-art facility", "vi": "cơ sở hiện đại nhất"},
+    {"c": "state-of-the-art technology", "vi": "công nghệ tiên tiến nhất"}
+   ],
+   "situ": {"vi": "Giới thiệu với khách rằng phòng hội nghị có thiết bị hiện đại nhất (state-of-the-art).", "en": "Our conference room has state-of-the-art audiovisual equipment."}
+  },
+  "subscriber": {
+   "vi": [{"pos": "n", "m": "người đăng ký, thuê bao"}],
+   "morph": [{"p": "subscribe", "m": "đăng ký"}, {"p": "er", "m": "người"}],
+   "family": [{"w": "subscribe", "pos": "v"}, {"w": "subscription", "pos": "n"}],
+   "colloc": [
+    {"c": "remind our subscribers", "vi": "nhắc người đăng ký"},
+    {"c": "new subscribers", "vi": "người đăng ký mới"},
+    {"c": "magazine subscribers", "vi": "độc giả đặt mua tạp chí"},
+    {"c": "attract more subscribers", "vi": "thu hút thêm người đăng ký"}
+   ],
+   "situ": {"vi": "Đề xuất gửi ưu đãi cho người đăng ký (subscriber) lâu năm của tạp chí.", "en": "Let's send a special offer to our long-time subscribers."}
+  },
+  "subscription": {
+   "vi": [{"pos": "n", "m": "gói đăng ký, sự đặt mua"}],
+   "morph": [],
+   "family": [{"w": "subscribe", "pos": "v"}, {"w": "subscriber", "pos": "n"}],
+   "colloc": [
+    {"c": "subscription options", "vi": "các gói đăng ký"},
+    {"c": "renew a subscription", "vi": "gia hạn gói đăng ký"},
+    {"c": "an annual subscription", "vi": "gói đăng ký hằng năm"},
+    {"c": "cancel a subscription", "vi": "hủy gói đăng ký"}
+   ],
+   "situ": {"vi": "Nhắc phòng hành chính gia hạn gói đăng ký (subscription) báo trước cuối tháng.", "en": "Please renew our newspaper subscription before the end of the month."}
+  },
+  "sustainable": {
+   "vi": [{"pos": "adj", "m": "bền vững, thân thiện môi trường"}],
+   "morph": [{"p": "sustain", "m": "duy trì"}, {"p": "able", "m": "có thể"}],
+   "family": [{"w": "sustain", "pos": "v"}, {"w": "sustainability", "pos": "n"}, {"w": "sustainably", "pos": "adv"}, {"w": "unsustainable", "pos": "adj"}],
+   "colloc": [
+    {"c": "sustainable processes", "vi": "quy trình bền vững"},
+    {"c": "sustainable growth", "vi": "tăng trưởng bền vững"},
+    {"c": "sustainable materials", "vi": "vật liệu bền vững"},
+    {"c": "sustainable development", "vi": "phát triển bền vững"}
+   ],
+   "situ": {"vi": "Giới thiệu với khách rằng sản phẩm dùng vật liệu bền vững (sustainable).", "en": "All our packaging is made from sustainable materials."}
+  },
+  "take place": {
+   "vi": [{"pos": "phr.v", "m": "diễn ra, được tổ chức"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "the party will take place", "vi": "bữa tiệc sẽ diễn ra"},
+    {"c": "take place in the conference room", "vi": "diễn ra tại phòng họp"},
+    {"c": "take place next week", "vi": "diễn ra vào tuần tới"}
+   ],
+   "situ": {"vi": "Thông báo buổi đào tạo sẽ diễn ra (take place) tại phòng họp tầng ba.", "en": "The training session will take place in the third-floor meeting room."}
+  },
+  "technique": {
+   "vi": [{"pos": "n", "m": "kỹ thuật, phương pháp"}],
+   "morph": [],
+   "family": [{"w": "technical", "pos": "adj"}, {"w": "technically", "pos": "adv"}, {"w": "technician", "pos": "n"}],
+   "colloc": [
+    {"c": "tools and techniques", "vi": "công cụ và kỹ thuật"},
+    {"c": "marketing techniques", "vi": "kỹ thuật tiếp thị"},
+    {"c": "learn new techniques", "vi": "học kỹ thuật mới"},
+    {"c": "management techniques", "vi": "phương pháp quản lý"}
+   ],
+   "situ": {"vi": "Chia sẻ với nhóm một kỹ thuật (technique) mới giúp họp ngắn gọn hơn.", "en": "This technique helps us keep meetings short and focused."}
+  },
+  "tenure": {
+   "vi": [{"pos": "n", "m": "nhiệm kỳ, thời gian đảm nhiệm"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "begin her tenure", "vi": "bắt đầu nhiệm kỳ"},
+    {"c": "during his tenure", "vi": "trong nhiệm kỳ của ông"},
+    {"c": "tenure as CEO", "vi": "nhiệm kỳ tổng giám đốc"},
+    {"c": "a long tenure", "vi": "thời gian đảm nhiệm dài"}
+   ],
+   "situ": {"vi": "Phát biểu tri ân giám đốc về những thành tựu trong nhiệm kỳ (tenure) của ông.", "en": "Sales doubled during his tenure as director."}
+  },
+  "transition (v.)": {
+   "vi": [{"pos": "v", "m": "chuyển đổi, chuyển sang"}, {"pos": "n", "m": "sự chuyển đổi, giai đoạn chuyển tiếp"}],
+   "morph": [],
+   "family": [{"w": "transitional", "pos": "adj"}],
+   "colloc": [
+    {"c": "transition from in-person to online", "vi": "chuyển từ trực tiếp sang trực tuyến"},
+    {"c": "transition to a new system", "vi": "chuyển sang hệ thống mới"},
+    {"c": "a smooth transition", "vi": "chuyển giao suôn sẻ"},
+    {"c": "a transition period", "vi": "giai đoạn chuyển tiếp"}
+   ],
+   "situ": {"vi": "Thông báo công ty sẽ chuyển sang (transition) phần mềm kế toán mới tháng sau.", "en": "We will transition to the new accounting software next month."}
+  },
+  "trend": {
+   "vi": [{"pos": "n", "m": "xu hướng"}],
+   "morph": [],
+   "family": [{"w": "trendy", "pos": "adj"}],
+   "colloc": [
+    {"c": "a trend in the industry", "vi": "xu hướng trong ngành"},
+    {"c": "market trends", "vi": "xu hướng thị trường"},
+    {"c": "current trends", "vi": "xu hướng hiện nay"},
+    {"c": "follow the latest trends", "vi": "theo kịp xu hướng mới nhất"}
+   ],
+   "situ": {"vi": "Trình bày với sếp về xu hướng (trend) mua sắm trực tuyến đang tăng.", "en": "Online shopping is a growing trend among our customers."}
+  },
+  "unavailable": {
+   "vi": [{"pos": "adj", "m": "không có sẵn, không hoạt động"}],
+   "morph": [{"p": "un", "m": "không"}, {"p": "avail", "m": "sẵn có"}, {"p": "able", "m": "có thể"}],
+   "family": [{"w": "available", "pos": "adj"}, {"w": "availability", "pos": "n"}, {"w": "unavailability", "pos": "n"}],
+   "colloc": [
+    {"c": "will be unavailable", "vi": "sẽ không hoạt động"},
+    {"c": "temporarily unavailable", "vi": "tạm thời không có"},
+    {"c": "currently unavailable", "vi": "hiện không có sẵn"},
+    {"c": "unavailable for comment", "vi": "không thể bình luận"}
+   ],
+   "situ": {"vi": "Báo nhân viên hệ thống email sẽ không hoạt động (unavailable) tối nay để bảo trì.", "en": "The email system will be unavailable tonight for maintenance."}
+  },
+  "undergo": {
+   "vi": [{"pos": "v", "m": "trải qua"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "undergo renovation", "vi": "được cải tạo"},
+    {"c": "undergo training", "vi": "trải qua đào tạo"},
+    {"c": "undergo major changes", "vi": "trải qua thay đổi lớn"},
+    {"c": "undergo an inspection", "vi": "được kiểm tra"}
+   ],
+   "situ": {"vi": "Thông báo khách sạn sẽ trải qua (undergo) đợt cải tạo trong tháng tới.", "en": "The hotel lobby will undergo renovation next month."}
+  },
+  "upload": {
+   "vi": [{"pos": "v", "m": "tải lên"}],
+   "morph": [{"p": "up", "m": "lên"}, {"p": "load", "m": "tải"}],
+   "family": [],
+   "colloc": [
+    {"c": "upload your own artwork", "vi": "tải lên hình của bạn"},
+    {"c": "upload files", "vi": "tải tệp lên"},
+    {"c": "upload a photo", "vi": "tải ảnh lên"},
+    {"c": "upload documents to the website", "vi": "tải tài liệu lên trang web"}
+   ],
+   "situ": {"vi": "Hướng dẫn ứng viên tải lên (upload) sơ yếu lý lịch qua trang tuyển dụng.", "en": "Please upload your résumé through our careers page."}
+  },
+  "variety": {
+   "vi": [{"pos": "n", "m": "sự đa dạng, nhiều loại"}],
+   "morph": [],
+   "family": [{"w": "vary", "pos": "v"}, {"w": "various", "pos": "adj"}, {"w": "varied", "pos": "adj"}, {"w": "variation", "pos": "n"}],
+   "colloc": [
+    {"c": "a wide variety of", "vi": "rất nhiều loại"},
+    {"c": "offer more variety", "vi": "đa dạng lựa chọn hơn"},
+    {"c": "a variety of options", "vi": "nhiều lựa chọn khác nhau"},
+    {"c": "variety in course times", "vi": "giờ học đa dạng"}
+   ],
+   "situ": {"vi": "Đề xuất căng tin phục vụ nhiều món (variety) hơn cho nhân viên.", "en": "The cafeteria should offer a wider variety of healthy meals."}
+  },
+  "vision": {
+   "vi": [{"pos": "n", "m": "tầm nhìn"}],
+   "morph": [],
+   "family": [{"w": "visionary", "pos": "adj"}, {"w": "visual", "pos": "adj"}, {"w": "visible", "pos": "adj"}],
+   "colloc": [
+    {"c": "her vision for the company", "vi": "tầm nhìn cho công ty"},
+    {"c": "share a vision", "vi": "chung một tầm nhìn"},
+    {"c": "a long-term vision", "vi": "tầm nhìn dài hạn"},
+    {"c": "a clear vision", "vi": "tầm nhìn rõ ràng"}
+   ],
+   "situ": {"vi": "Giám đốc mới trình bày tầm nhìn (vision) năm năm tới cho toàn công ty.", "en": "The new director shared her vision for the next five years."}
+  },
+  "volunteer (v.)": {
+   "vi": [{"pos": "v", "m": "tình nguyện, xung phong"}, {"pos": "n", "m": "tình nguyện viên"}],
+   "morph": [],
+   "family": [{"w": "voluntary", "pos": "adj"}, {"w": "voluntarily", "pos": "adv"}],
+   "colloc": [
+    {"c": "volunteer to take care of it", "vi": "xung phong đảm nhận việc đó"},
+    {"c": "volunteer for a project", "vi": "tình nguyện tham gia dự án"},
+    {"c": "volunteer work", "vi": "công việc tình nguyện"},
+    {"c": "recruit volunteers", "vi": "tuyển tình nguyện viên"}
+   ],
+   "situ": {"vi": "Hỏi trong cuộc họp ai xung phong (volunteer) tổ chức tiệc cuối năm.", "en": "Who would like to volunteer to organize the year-end party?"}
+  },
+  "warranty": {
+   "vi": [{"pos": "n", "m": "chế độ bảo hành, giấy bảo hành"}],
+   "morph": [],
+   "family": [{"w": "warrant", "pos": "v"}],
+   "colloc": [
+    {"c": "a 25-year warranty", "vi": "bảo hành 25 năm"},
+    {"c": "under warranty", "vi": "còn bảo hành"},
+    {"c": "an extended warranty", "vi": "gói bảo hành mở rộng"},
+    {"c": "the warranty covers", "vi": "chế độ bảo hành bao gồm"}
+   ],
+   "situ": {"vi": "Trấn an khách: máy in vẫn còn bảo hành (warranty) nên sửa miễn phí.", "en": "Your printer is still under warranty, so the repair is free."}
+  },
+  "workplace": {
+   "vi": [{"pos": "n", "m": "nơi làm việc"}],
+   "morph": [{"p": "work", "m": "làm việc"}, {"p": "place", "m": "nơi"}],
+   "family": [],
+   "colloc": [
+    {"c": "workplace problems", "vi": "vấn đề nơi làm việc"},
+    {"c": "workplace safety", "vi": "an toàn lao động"},
+    {"c": "in the workplace", "vi": "tại nơi làm việc"},
+    {"c": "a positive workplace", "vi": "môi trường làm việc tích cực"}
+   ],
+   "situ": {"vi": "Nhắc nhân viên mới về quy định an toàn tại nơi làm việc (workplace).", "en": "Please review our workplace safety rules before you start."}
+  },
+  "workshop": {
+   "vi": [{"pos": "n", "m": "hội thảo thực hành, buổi tập huấn"}],
+   "morph": [],
+   "family": [],
+   "colloc": [
+    {"c": "a jewelry-making workshop", "vi": "lớp thực hành làm trang sức"},
+    {"c": "attend a workshop", "vi": "tham dự hội thảo"},
+    {"c": "a training workshop", "vi": "buổi tập huấn"},
+    {"c": "hold a workshop", "vi": "tổ chức hội thảo"}
+   ],
+   "situ": {"vi": "Mời đồng nghiệp đăng ký buổi tập huấn (workshop) kỹ năng thuyết trình.", "en": "Would you like to attend the presentation skills workshop?"}
+  }
+ }
+}
