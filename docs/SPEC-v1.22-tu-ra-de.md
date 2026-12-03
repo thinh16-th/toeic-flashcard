@@ -93,3 +93,20 @@ Vấn đề: hỏi "nghĩa của từ" bằng một chùm đồng nghĩa không 
 - Giải thích sau khi trả lời: câu cụ thể chỉ chữ manh mối trong câu và vì sao nghĩa khác không hợp, sau đó mới tới
   định nghĩa, đồng nghĩa theo câu, câu dịch, điểm nhớ.
 - Builder: dạng câu không còn từ nào theo bộ từ + mức nhớ thì gạch ngang, không bấm được (như ozdic); di chuột xem số từ.
+
+## 7. v1.23.1: đồng nghĩa theo câu, soát đáp án nhiễu, đồng bộ chữ (03/12)
+
+- **Đồng nghĩa theo câu** (`build_ctxsyn.py`, `ctxsyn_review.json` sửa tay được → `assets/ctxsyn.json`): duyệt 2.445 câu ví dụ (12 lô subagent):
+  `ok` = đồng nghĩa thay được đúng chữ trong câu, đã chia dạng; `bad` = đáp án nhiễu cùng dạng, ưu tiên nghĩa khác của chính từ
+  (deliver … speeches → give / present; nhiễu transport / hand over / rescue); `vi`/`en` = giải thích. 2.395 câu dùng được, 50 câu là
+  tên riêng / thuật ngữ không có đồng nghĩa nên không ra đề. Dùng cho chế độ **Gần nghĩa nhất** và dạng **Đồng nghĩa trong câu** của
+  Tự ra đề (không còn chia đáp án tự động); cột đồng nghĩa gốc của thẻ học giữ nguyên. Tải lười cùng `gloss.json` (song song, một lần);
+  lỗi mạng thì quay về cột đồng nghĩa chung. Khi đề chỉ cần 3 trong 4 nhiễu, ưu tiên nhiễu mà lời giải thích nhắc tới.
+- **Soát đáp án nhiễu của "Nghĩa trong ngữ cảnh"**: bỏ 155 nghĩa WordNet quá sát nghĩa đúng (rộng/hẹp hơn, nội động từ cùng nghĩa…);
+  còn 452 từ đủ ≥ 2 nghĩa sai.
+- **Giải thích theo dạng câu**: ctx / p7 giữ cả vế "không phải…" (nhiễu là nghĩa khác của từ đó); định nghĩa / điền câu / nghe chỉ giữ
+  vế đầu (chữ manh mối) vì nhiễu là từ khác.
+- **Đồng bộ chữ** (Trắc nghiệm, Gần nghĩa nhất, Tự ra đề): `.q-ctx` câu ví dụ 16px/1.65 màu chữ chính, rộng hết thẻ (ra ngoài hàng
+  tiêu đề); `.q-stem` đề 14px/1.5 đậm 500; `.q-fb` phần phản hồi 14px/1.6 cùng cấu trúc (kết quả · giải thích nghiêng · đồng nghĩa ·
+  điểm nhớ). Tự ra đề: câu nằm trên đề như Gần nghĩa nhất. Nút đáp án sau khi trả lời không còn bị basecoat làm mờ 50%: đúng/sai rõ
+  viền màu, đáp án khác nhạt đi.

@@ -81,8 +81,7 @@
   "ok": 3,
   "bad": [
    0,
-   4,
-   6
+   4
   ],
   "vi": "'another lane ... to accommodate the expected increase in airport traffic': thêm làn đường để đủ chỗ chứa lượng xe tăng thêm. Không phải chiều ý ai hay cung cấp chỗ ở.",
   "en": "'Another lane ... to accommodate the expected increase in traffic' means having room for more cars. It is not pleasing someone or providing housing."
@@ -139,7 +138,6 @@
  "acknowledge": {
   "ok": 3,
   "bad": [
-   0,
    1,
    4,
    5
@@ -232,7 +230,6 @@
   "bad": [
    1,
    2,
-   3,
    4
   ],
   "vi": "'adjust the temperature setting ... down to 20°': chỉnh nhiệt độ về mức chuẩn. Không phải xếp thẳng hàng, tự thích nghi hay định mức bồi thường bảo hiểm.",
@@ -264,8 +261,7 @@
  "admirer": {
   "ok": 1,
   "bad": [
-   0,
-   2
+   0
   ],
   "vi": "'admirers are stunned' là những người ngưỡng mộ mặt dây chuyền. Không phải người ủng hộ chính trị gia hay người theo đuổi một cô gái.",
   "en": "'Admirers are stunned' means people who esteem the pendant. They are not political backers or a young woman's suitors."
@@ -390,8 +386,7 @@
   "bad": [
    1,
    2,
-   4,
-   5
+   4
   ],
   "vi": "'EVENT SPEAKER AGREEMENT': hợp đồng ghi lời hứa trao đổi giữa hai bên. Không phải sự hòa hợp hay hợp ngữ pháp.",
   "en": "'Event Speaker Agreement' is a written statement of exchanged promises. It is not harmony or grammatical agreement."
@@ -425,7 +420,6 @@
  "aisle": {
   "ok": 1,
   "bad": [
-   0,
    2
   ],
   "vi": "'two seats on each side of the aisle ... aisle or window seat': lối đi giữa các hàng ghế. Không phải hành lang nhà thờ hay hang động.",
@@ -434,8 +428,7 @@
  "align (with)": {
   "ok": 3,
   "bad": [
-   0,
-   2
+   0
   ],
   "vi": "'align your team members' performance with your organization's goals': làm cho hiệu suất khớp với mục tiêu. Không phải xếp thẳng hàng hay gia nhập nhóm.",
   "en": "'Align ... performance with ... goals' means bring into proper coordination. It is not physically lining up or joining a group."
@@ -474,8 +467,7 @@
   "ok": 0,
   "bad": [
    2,
-   3,
-   4
+   3
   ],
   "vi": "'an alto and a tenor' là hai ca sĩ cần tuyển; alto ở đây là người hát giọng alto. Không phải nhạc cụ hay quãng âm.",
   "en": "'An alto and a tenor' are two singers wanted, so alto is the singer. It is not an instrument or a pitch range."
@@ -499,7 +491,6 @@
  "amenable": {
   "ok": 0,
   "bad": [
-   2,
    3
   ],
   "vi": "'if the candidates are amenable': nếu ứng viên sẵn lòng, đồng ý phỏng vấn. Không phải chịu tác động hay chịu quyền cấp trên.",
@@ -569,10 +560,7 @@
  },
  "anticipation": {
   "ok": 0,
-  "bad": [
-   1,
-   2
-  ],
+  "bad": [],
   "vi": "'In anticipation of the upcoming delivery': để chuẩn bị cho việc giao máy bay sắp tới, tức sự kỳ vọng trước. Không phải vật được mong chờ hay hành động dự đoán.",
   "en": "'In anticipation of the upcoming delivery' means expecting it ahead of time. It is not the thing expected or the act of predicting."
  },
@@ -585,8 +573,7 @@
  "aperture": {
   "ok": 0,
   "bad": [
-   1,
-   2
+   1
   ],
   "vi": "'120 mm aperture' của ống kính máy ảnh: khẩu độ điều chỉnh lượng sáng. Không phải lỗ tự nhiên hay lỗ nhân tạo.",
   "en": "'A 120 mm aperture' on a camera lens is the opening controlling light, not a natural or man-made hole."
@@ -698,7 +685,6 @@
  "appointed": {
   "ok": 1,
   "bad": [
-   2,
    3
   ],
   "vi": "'New Dean Appointed': người được chọn làm trưởng khoa. Không phải thời gian ấn định hay phòng được trang trí.",
@@ -738,7 +724,6 @@
   "bad": [
    0,
    1,
-   3,
    4
   ],
   "vi": "'show our appreciation for everything Winnie has done': bày tỏ lòng biết ơn. Không phải sự hiểu biết hay tăng giá.",
@@ -761,8 +746,7 @@
  "approval": {
   "ok": 0,
   "bad": [
-   1,
-   3
+   1
   ],
   "vi": "'shared with the client for approval': gửi cho khách xác nhận chính thức. Không phải cảm giác thích hay tin nhắn ủng hộ.",
   "en": "'Shared with the client for approval' is the formal act of approving, not a liking or a message of support."
@@ -793,8 +777,7 @@
    0,
    3,
    4,
-   5,
-   6
+   5
   ],
   "vi": "'arrange a kayaking excursion': thu xếp một chuyến chèo thuyền. Không phải sắp xếp thứ tự, dàn trang hay biên soạn nhạc.",
   "en": "'Arrange a kayaking excursion' means make arrangements for it, not sorting, typesetting or adapting music."
@@ -891,8 +874,7 @@
   "bad": [
    1,
    2,
-   3,
-   4
+   3
   ],
   "vi": "'executive assignment': vai trò, nhiệm vụ điều hành được giao. Không phải chuyển nhượng tài sản hay bài tập.",
   "en": "'Executive assignment' is a duty or post given to him, not a property transfer or homework."
@@ -946,8 +928,7 @@
   "ok": 2,
   "bad": [
    0,
-   3,
-   5
+   3
   ],
   "vi": "'We can assure you that ... only products of the highest quality': cam đoan để khách yên tâm. Không phải đảm bảo cho chắc hay hứa.",
   "en": "'We can assure you that...' means telling someone it is true to give confidence. It is not making sure or promising."
@@ -1167,7 +1148,6 @@
   "ok": 0,
   "bad": [
    1,
-   2,
    3
   ],
   "vi": "'balance aesthetics, practicality, and convenience': cân bằng ba yếu tố. Không phải tính sổ.",
@@ -1578,7 +1558,6 @@
  "busiest": {
   "ok": 3,
   "bad": [
-   1,
    2
   ],
   "vi": "'busiest in the city': đông đúc nhất. Không phải lộn xộn.",
@@ -1688,8 +1667,7 @@
   "ok": 2,
   "bad": [
    1,
-   3,
-   4
+   3
   ],
   "vi": "'cancel my order': hủy đơn hàng.",
   "en": "'Cancel my order' means declare it void."
@@ -1910,7 +1888,6 @@
  "ceremony": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'The ceremony will be held on November 3 at 6:00 P.M.' là một sự kiện trang trọng diễn ra vào dịp đặc biệt, có giờ giấc cụ thể.",
@@ -2234,7 +2211,6 @@
   "ok": 0,
   "bad": [
    2,
-   3,
    4
   ],
   "vi": "'facilities to be comfortable and calming' là cơ sở vật chất dễ chịu, mang lại sự thoải mái cho cơ thể. Không phải 'đủ dùng' hay 'khá giả'.",
@@ -2326,7 +2302,6 @@
  "compare": {
   "ok": 1,
   "bad": [
-   2,
    3
   ],
   "vi": "'I wondered how it would compare' là tự hỏi liệu nó có sánh được, tương đương không. Không phải coi là giống nhau hay dạng so sánh của tính từ.",
@@ -2403,10 +2378,7 @@
  },
  "compliance": {
   "ok": 0,
-  "bad": [
-   1,
-   2
-  ],
+  "bad": [],
   "vi": "'full compliance with city policies' là tuân thủ đúng chuẩn mực, quy định. Không phải thói quen nhượng bộ hay nhường quyền cho người khác.",
   "en": "'Full compliance with city policies' is acting according to accepted standards, not a tendency to yield or surrendering power."
  },
@@ -2488,7 +2460,6 @@
   "bad": [
    1,
    3,
-   4,
    5,
    6,
    7
@@ -2534,8 +2505,7 @@
   "ok": 1,
   "bad": [
    0,
-   2,
-   3
+   2
   ],
   "vi": "'responses ... are confidential, and you will never be personally identified' là thông tin được giữ bí mật. Không phải người được tin cậy, thân mật hay cấp độ phân loại.",
   "en": "'Responses ... are confidential ... never be personally identified' means information given in secret, not a trusted person, intimacy or a classification level."
@@ -2626,7 +2596,6 @@
   "bad": [
    0,
    2,
-   3,
    5,
    6
   ],
@@ -2722,8 +2691,7 @@
  "contemplate": {
   "ok": 3,
   "bad": [
-   1,
-   2
+   1
   ],
   "vi": "'amazing for my students to contemplate' là học sinh ngẫm nghĩ sâu về điều đó. Không phải cân nhắc khả năng hay chiêm nghiệm tôn giáo.",
   "en": "'Amazing for my students to contemplate' means to reflect deeply on it, not consider as a possibility or meditate for spiritual purposes."
@@ -2763,8 +2731,7 @@
  "contribute (to)": {
   "ok": 2,
   "bad": [
-   0,
-   3
+   0
   ],
   "vi": "'contributed greatly to our success' là góp phần dẫn đến thành công. Không phải ban cho phẩm chất hay chỉ là cung cấp.",
   "en": "'Contributed greatly to our success' means helped bring it about, not bestowing a quality or simply providing."
@@ -2933,10 +2900,7 @@
  },
  "courtesy": {
   "ok": 0,
-  "bad": [
-   1,
-   2
-  ],
+  "bad": [],
   "vi": "'As a courtesy, I am writing to you' là một hành động lịch sự, chu đáo. Không phải lời nói hay cách cư xử.",
   "en": "'As a courtesy, I am writing to you' is a courteous act, not a remark or a manner."
  },
@@ -2951,7 +2915,6 @@
   "bad": [
    0,
    1,
-   2,
    6,
    7
   ],
@@ -3390,8 +3353,7 @@
  "delight (v.)": {
   "ok": 0,
   "bad": [
-   1,
-   2
+   1
   ],
   "vi": "'bring home to delight your friends and family' là làm bạn bè, gia đình vui thích. Không phải tự mình thích thú hay làm say mê.",
   "en": "'Bring home to delight your friends and family' means give them pleasure, not take delight in or hold spellbound."
@@ -3517,7 +3479,6 @@
  "deposit (v.)": {
   "ok": 1,
   "bad": [
-   0,
    2
   ],
   "vi": "'cashback rewards... deposited into a separate Avanti savings account' là tiền được gửi vào tài khoản ngân hàng, không phải cắm, cấy hay đặt chắc một vật vào chỗ nào.",
@@ -3704,8 +3665,7 @@
    1,
    2,
    4,
-   6,
-   7
+   6
   ],
   "vi": "'Directions to the Carrill Laboratory Enter through the main door...' là chỉ dẫn từng bước để tìm đường, tức 'a message describing how something is to be done'; không phải hướng di chuyển hay sự quản lý.",
   "en": "'Directions to the Carrill Laboratory Enter through the main door...' are step-by-step instructions, 'a message describing how something is to be done', not a heading or the act of managing."
@@ -3824,7 +3784,6 @@
   "ok": 0,
   "bad": [
    1,
-   3,
    4
   ],
   "vi": "'distinct restaurant options' nhấn mạnh các lựa chọn nhà hàng khác nhau, không giống nhau, tức 'not alike'. Không phải rõ ràng dễ thấy hay xác định rõ trong đầu.",
@@ -3975,8 +3934,7 @@
   "bad": [
    2,
    3,
-   4,
-   5
+   4
   ],
   "vi": "'create an attractive space to draw in more... birdlife' là thu hút chim đến nhờ không gian hấp dẫn, tức 'direct toward itself by attributes'. Không phải cuộn người, tiến sát hay hút như hút chân không.",
   "en": "'create an attractive space to draw in more... birdlife' means attract birds by its attributes, not curl the body, converge on, or suck in."
@@ -4011,8 +3969,7 @@
    0,
    1,
    2,
-   5,
-   6
+   5
   ],
   "vi": "'the science and technology that drives our company' là khoa học và công nghệ thúc đẩy công ty, tức động lực mạnh mẽ. Không phải lái xe, đi xe hay đẩy lùi.",
   "en": "'the science and technology that drives our company' means powerfully motivates it, not operating a vehicle, riding, or pushing something back."
@@ -4162,7 +4119,6 @@
  "edit (v.)": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'editing engineering reports to ensure they meet quality specifications' là hiệu đính báo cáo cho đạt chuẩn, không phải giám sát xuất bản hay dựng phim.",
@@ -4189,7 +4145,6 @@
  "effective": {
   "ok": 0,
   "bad": [
-   3,
    4,
    5
   ],
@@ -4492,7 +4447,6 @@
   "ok": 0,
   "bad": [
    2,
-   5,
    7
   ],
   "vi": "'establishing Winglite Airlines service' là thiết lập dịch vụ hàng không mới, tức 'set up or found'. Không phải chứng minh, đặt vào vị trí hay lấy làm cơ sở.",
@@ -4534,7 +4488,6 @@
   "ok": 1,
   "bad": [
    0,
-   2,
    3
   ],
   "vi": "'A passing score on a final examination' là bài kiểm tra cuối khóa gồm câu hỏi đánh giá kiến thức. Không phải xem xét kỹ, thẩm vấn hay tự kiểm điểm.",
@@ -4597,7 +4550,6 @@
  "excitement": {
   "ok": 0,
   "bad": [
-   2,
    3
   ],
   "vi": "'The excitement is all around you at Big Strike Lanes!' là niềm vui hào hứng ở sân bowling, không phải sự náo động hay phản đối.",
@@ -4606,7 +4558,6 @@
  "exclude": {
   "ok": 2,
   "bad": [
-   3,
    4
   ],
   "vi": "Trong bảng so sánh các gói, 'exclude' nghĩa là không bao gồm quyền lợi nào đó, tức 'lack or fail to include'. Không phải đuổi, ngăn vào.",
@@ -4650,7 +4601,6 @@
  "expand": {
   "ok": 2,
   "bad": [
-   1,
    3,
    4,
    5
@@ -5008,7 +4958,6 @@
    0,
    1,
    2,
-   4,
    6,
    7
   ],
@@ -5212,7 +5161,6 @@
  "follow-up": {
   "ok": 1,
   "bad": [
-   0,
    2
   ],
   "vi": "'follow-up in-person appointment' là cuộc hẹn tiếp nối sau buổi phỏng vấn online, tức hoạt động tiếp tục việc đã bắt đầu; không phải tái khám y tế hay tác phẩm nối tiếp.",
@@ -5396,8 +5344,7 @@
  "functional": {
   "ok": 0,
   "bad": [
-   1,
-   2
+   1
   ],
   "vi": "'pieces that are functional and in harmony with their surroundings' nghĩa là sản phẩm dùng được, có công năng thực tế, đối lập với chỉ để trang trí; không phải thuật ngữ sinh lý hay cấu trúc.",
   "en": "'Pieces that are functional and in harmony with their surroundings' means designed to be usable, not a physiology-versus-structure contrast."
@@ -5463,7 +5410,6 @@
  "gathering": {
   "ok": 0,
   "bad": [
-   2,
    3
   ],
   "vi": "'staff gathering features ... trivia competition' là buổi họp mặt, tức nhóm người cùng có mặt ở một nơi; không phải việc thu hái hay đường may xếp nếp.",
@@ -5592,7 +5538,6 @@
  "grab (a meal)": {
   "ok": 1,
   "bad": [
-   2,
    3,
    5
   ],
@@ -5929,7 +5874,6 @@
   "ok": 2,
   "bad": [
    0,
-   1,
    4
   ],
   "vi": "'a drone flight ... hovering over the section' nghĩa là máy bay không người lái lơ lửng trên khu vực; không phải do dự, đi lại qua lại hay đe dọa.",
@@ -6028,7 +5972,6 @@
  "immediately": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'turn left immediately' nghĩa là rẽ trái ngay, không chậm trễ sau khi lên tầng hai; không phải 'gần đó'.",
@@ -6057,7 +6000,6 @@
  "impossible": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'nearly impossible to recycle them' nghĩa là gần như không thể tái chế, không thể thực hiện; không phải người khó chịu hay 'hoàn toàn không có khả năng'.",
@@ -6120,7 +6062,6 @@
  "include": {
   "ok": 0,
   "bad": [
-   2,
    3
   ],
   "vi": "'Stores that can validate your parking include Raymond's...' nghĩa là danh sách gồm các cửa hàng này, là một phần; không phải thêm vào hay cho phép tham gia.",
@@ -6211,10 +6152,7 @@
  },
  "ineffective": {
   "ok": 0,
-  "bad": [
-   1,
-   2
-  ],
+  "bad": [],
   "vi": "'this method was ineffective because the bags were rather flimsy' nghĩa là phương pháp không đạt kết quả; không phải thiếu sức mạnh hay kỹ năng của một người.",
   "en": "'This method was ineffective because the bags were flimsy' means not producing the intended effect, not lacking forcefulness or skill."
  },
@@ -6242,7 +6180,6 @@
  "informal": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'an informal, nonworking environment' nghĩa là môi trường thoải mái, không trang trọng; không phải không chính thức về pháp lý hay văn phong.",
@@ -6344,8 +6281,7 @@
  "insert": {
   "ok": 0,
   "bad": [
-   2,
-   3
+   2
   ],
   "vi": "'reminders to take better ones to insert later' nghĩa là chèn thêm ảnh vào sau; không phải khớp chặt hay chèn lời nói ngẫu nhiên.",
   "en": "'Reminders to take better ones to insert later' means put into something, not fit snugly or insert casually."
@@ -6470,7 +6406,6 @@
  "instrument": {
   "ok": 5,
   "bad": [
-   1,
    2,
    3,
    4
@@ -6559,9 +6494,7 @@
  "internal": {
   "ok": 1,
   "bad": [
-   0,
    2,
-   3,
    4
   ],
   "vi": "'internal weekly meetings' là họp nội bộ trong công ty; không phải bên trong cơ thể hay trong nước.",
@@ -6582,9 +6515,7 @@
  "introduce": {
   "ok": 0,
   "bad": [
-   1,
-   5,
-   7
+   5
   ],
   "vi": "'I'd like to introduce Langdale Exterior Solutions' nghĩa là giới thiệu công ty cho người đọc; không phải đưa vật vào bên trong.",
   "en": "'I'd like to introduce Langdale Exterior Solutions' means make it known, not put something into something."
@@ -6641,9 +6572,7 @@
   "ok": 6,
   "bad": [
    0,
-   1,
    2,
-   5,
    7
   ],
   "vi": "'invite them to meet with a retirement planning expert' nghĩa là mời họ tham gia buổi gặp; không phải làm tăng khả năng xảy ra hay cho vào.",
@@ -6670,8 +6599,7 @@
   "ok": 0,
   "bad": [
    1,
-   3,
-   4
+   3
   ],
   "vi": "'greater involvement with the park system' nghĩa là tham gia nhiều hơn vào hoạt động; không phải mối quan hệ bí mật.",
   "en": "'Greater involvement with the park system' means sharing in activities, not an illicit relationship."
@@ -6736,7 +6664,6 @@
   "ok": 0,
   "bad": [
    1,
-   2,
    3
   ],
   "vi": "'joining Brice's Ice Creamery's rewards program' nghĩa là tham gia chương trình, trở thành thành viên; không phải nối hai vật.",
@@ -6782,7 +6709,6 @@
    0,
    1,
    4,
-   5,
    6
   ],
   "vi": "'small knots, tiny nicks' trên đồ gỗ là mắt gỗ, chỗ cứng tròn nơi cành mọc; không phải nút thắt, hải lý hay chim.",
@@ -6836,10 +6762,8 @@
  "last (adj.)": {
   "ok": 0,
   "bad": [
-   2,
    3,
    4,
-   5,
    6,
    7
   ],
@@ -6905,7 +6829,6 @@
  "league": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'Our company team participates in a league' là giải đấu thể thao gồm nhiều đội thi đấu; không phải liên minh quốc gia hay đơn vị đo khoảng cách cũ.",
@@ -7039,7 +6962,6 @@
  "limit (n.)": {
   "ok": 5,
   "bad": [
-   1,
    3,
    4
   ],
@@ -7124,8 +7046,7 @@
  "lodging": {
   "ok": 0,
   "bad": [
-   1,
-   2
+   1
   ],
   "vi": "'reimburse ... for lodging and transportation' là chỗ ở/nơi lưu trú, tức các công trình cho người ta ở tạm, không phải hành động ở trọ.",
   "en": "'Reimburse ... for lodging and transportation' means accommodation, a place to stay, not the state or act of being lodged."
@@ -7288,8 +7209,7 @@
  "market (v.)": {
   "ok": 0,
   "bad": [
-   1,
-   2
+   1
   ],
   "vi": "'photos ... do not seem to market the calendars strongly enough' là quảng bá/tiếp thị lịch; không phải đi chợ mua đồ hay buôn bán ở chợ.",
   "en": "'Photos ... market the calendars' means to promote them commercially, not to shop for groceries or trade at a market."
@@ -7375,9 +7295,7 @@
  "member": {
   "ok": 0,
   "bad": [
-   1,
    2,
-   3,
    4
   ],
   "vi": "'members of the Alamito Botanical Society' là hội viên của một hội; không phải bộ phận cơ thể hay phần tử của tập hợp.",
@@ -7504,7 +7422,6 @@
    3,
    4,
    5,
-   6,
    7
   ],
   "vi": "'newer Bam Booster 10 model' là mẫu/phiên bản sản phẩm, không phải người mẫu, mô hình thu nhỏ hay hình mẫu để noi theo.",
@@ -7513,8 +7430,6 @@
  "moderation": {
   "ok": 3,
   "bad": [
-   0,
-   1,
    2
   ],
   "vi": "'some moderation in prices as supplies rise' là giá giảm bớt, dịu đi; không phải đức tính điều độ hay sự thay đổi tốt hơn.",
@@ -7617,7 +7532,6 @@
  "native (adj.)": {
   "ok": 0,
   "bad": [
-   1,
    3
   ],
   "vi": "'trees are native to the region' là cây có nguồn gốc bản địa của vùng đó; không phải sinh ra đã có hay kim loại nguyên chất.",
@@ -7634,7 +7548,6 @@
  "neat": {
   "ok": 0,
   "bad": [
-   2,
    3,
    4,
    5
@@ -7675,7 +7588,6 @@
  "neighborhood": {
   "ok": 3,
   "bad": [
-   1,
    2
   ],
   "vi": "'popular Red Hills neighborhood' là khu dân cư có đặc điểm riêng trong thành phố, không phải 'khoảng chừng' hay một nhóm người.",
@@ -7831,7 +7743,6 @@
  "obligation": {
   "ok": 1,
   "bad": [
-   2,
    3
   ],
   "vi": "'cancel the agreement without obligation to the other' là không bị ràng buộc phải làm hay trả gì, tức trạng thái có nghĩa vụ; không phải ơn huệ hay giấy nợ.",
@@ -7904,8 +7815,7 @@
    2,
    3,
    4,
-   6,
-   7
+   6
   ],
   "vi": "'has openings for four full-time workers' là vị trí còn trống, cơ hội việc làm; không phải khe hở hay lễ khai trương.",
   "en": "'Has openings for four full-time workers' means job vacancies, not a gap or a ceremony."
@@ -8054,8 +7964,7 @@
  "original (first)": {
   "ok": 0,
   "bad": [
-   1,
-   2
+   1
   ],
   "vi": "'the original Pelican Inlet store' là cửa hàng đầu tiên, có trước cửa hàng mới; không phải sáng tạo độc đáo.",
   "en": "'The original Pelican Inlet store' is the first one, preceding the new location, not 'creative' or 'firsthand'."
@@ -8069,8 +7978,7 @@
  "outfit": {
   "ok": 1,
   "bad": [
-   0,
-   2
+   0
   ],
   "vi": "'do not match my planned outfit' là bộ quần áo định mặc, không phải đơn vị quân đội.",
   "en": "'My planned outfit' is a set of clothing, not a military unit."
@@ -8180,7 +8088,6 @@
  "painting": {
   "ok": 0,
   "bad": [
-   1,
    2,
    3
   ],
@@ -8199,7 +8106,6 @@
   "ok": 3,
   "bad": [
    0,
-   1,
    2,
    4,
    5,
@@ -8223,7 +8129,6 @@
  "parade": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'Opening Parade June 20' là cuộc diễu hành long trọng, không phải 'chuỗi dài' trừu tượng hay sự phô bày.",
@@ -8295,7 +8200,6 @@
  "passport": {
   "ok": 1,
   "bad": [
-   0,
    2
   ],
   "vi": "'personal information page from their passport' là hộ chiếu, giấy tờ du lịch quốc tế, không phải giấy phép chung hay 'thông hành' ẩn dụ.",
@@ -8406,8 +8310,7 @@
  "perform": {
   "ok": 2,
   "bad": [
-   1,
-   3
+   1
   ],
   "vi": "'will perform a one-person show' là biểu diễn, trình diễn trước khán giả, không phải thực hiện nhiệm vụ hay hoàn thành việc.",
   "en": "'Will perform a one-person show' means to give a performance, not carry out a function or get something done."
@@ -8415,7 +8318,6 @@
  "performance": {
   "ok": 1,
   "bad": [
-   2,
    3,
    4
   ],
@@ -8425,7 +8327,6 @@
  "perimeter": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'around the perimeter of the exhibition room' là chu vi, vùng ngay sát ranh giới phòng; không phải đường bao hình phẳng hay phép đo.",
@@ -8456,7 +8357,6 @@
  "persist": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'maintenance issues have persisted ... for quite some time' là các vấn đề vẫn tiếp tục tồn tại, không phải kiên trì hay ở lại.",
@@ -8674,7 +8574,6 @@
  "portal": {
   "ok": 1,
   "bad": [
-   0,
    2
   ],
   "vi": "'posted a summary ... on our portal': portal là trang web làm cổng vào, không phải lối vào hoành tráng hay tĩnh mạch cửa gan.",
@@ -8732,7 +8631,6 @@
   "bad": [
    2,
    3,
-   4,
    6,
    7
   ],
@@ -8895,7 +8793,6 @@
  "preserve": {
   "ok": 1,
   "bad": [
-   2,
    3,
    5
   ],
@@ -8973,8 +8870,7 @@
   "ok": 2,
   "bad": [
    1,
-   3,
-   4
+   3
   ],
   "vi": "'Prime advertising space': vị trí quảng cáo hạng nhất, chất lượng cao, không phải số nguyên tố hay tác nhân khởi nguồn.",
   "en": "'Prime advertising space' is top-grade space, not a prime number or an originating agent."
@@ -9021,8 +8917,7 @@
  "proceed": {
   "ok": 1,
   "bad": [
-   0,
-   4
+   0
   ],
   "vi": "'Proceed through the doors and pass the visitors' lounge': đi tiếp về phía trước, không phải nói tiếp hay tiếp tục một trạng thái.",
   "en": "'Proceed through the doors and pass the lounge' means move ahead in space, not continue speaking or continue a state."
@@ -9125,8 +9020,7 @@
  "promotion": {
   "ok": 0,
   "bad": [
-   1,
-   3
+   1
   ],
   "vi": "'seasonal food items and upcoming promotions': các đợt khuyến mãi, thông điệp quảng bá sản phẩm; không phải thăng chức.",
   "en": "'Upcoming promotions' beside food items are marketing offers, not raises in rank."
@@ -9175,7 +9069,6 @@
   "ok": 1,
   "bad": [
    2,
-   3,
    4
   ],
   "vi": "'propose additional measures': đề xuất thêm biện pháp để xem xét, không phải dự định, đề cử hay cầu hôn.",
@@ -9184,10 +9077,7 @@
  "proposition": {
   "ok": 1,
   "bad": [
-   0,
-   2,
-   3,
-   4
+   0
   ],
   "vi": "'pursuing this proposition and wish to discuss the details': lời đề nghị để chấp nhận hoặc từ chối, không phải mệnh đề logic hay đề nghị bất chính.",
   "en": "'Pursuing this proposition and discuss the details' is an offer to accept or reject, not a logic statement or an indecent offer."
@@ -9209,8 +9099,7 @@
  "protocol": {
   "ok": 2,
   "bad": [
-   0,
-   1
+   0
   ],
   "vi": "'a breach of these protocols' về an toàn nhân viên: quy tắc ứng xử đúng, không phải giao thức dữ liệu hay nghi thức ngoại giao.",
   "en": "'A breach of these protocols' on employee safety means rules of correct conduct, not data protocols or diplomatic etiquette."
@@ -9235,7 +9124,6 @@
    2,
    3,
    4,
-   5,
    6
   ],
   "vi": "'The company will provide pizza and cake': cung cấp đồ ăn cho mọi người, không phải quy định điều khoản hay chuẩn bị đối phó.",
@@ -9428,7 +9316,6 @@
  "reach (a person)": {
   "ok": 3,
   "bad": [
-   0,
    1,
    2,
    6,
@@ -9440,7 +9327,6 @@
  "reach out": {
   "ok": 2,
   "bad": [
-   0,
    1
   ],
   "vi": "'reach out directly to me': liên hệ trực tiếp với tôi, cố gắng giao tiếp, không phải vươn tay chạm.",
@@ -9465,10 +9351,7 @@
  },
  "reasonable": {
   "ok": 1,
-  "bad": [
-   0,
-   2
-  ],
+  "bad": [],
   "vi": "'reasonable prices': giá phải chăng, không quá cao; sensible đề cập đến phán đoán chứ không phải mức giá.",
   "en": "'Reasonable prices' are not excessive; senses about sound judgment describe people, not price levels."
  },
@@ -9553,7 +9436,6 @@
  "recommendation": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'recommendations for repairing your business's driveway': đề xuất cách sửa, điều được khuyên làm; không phải thư giới thiệu.",
@@ -9620,8 +9502,7 @@
   "bad": [
    0,
    1,
-   4,
-   5
+   4
   ],
   "vi": "'points can be redeemed for a gift card': đổi điểm lấy thẻ quà, như đổi phiếu; không phải cứu rỗi tội lỗi hay trả nợ.",
   "en": "'Points can be redeemed for a gift card' means turning in vouchers for something, not saving from sin or paying off loans."
@@ -9671,7 +9552,6 @@
  "refine": {
   "ok": 0,
   "bad": [
-   2,
    3,
    4
   ],
@@ -9683,8 +9563,7 @@
   "bad": [
    1,
    2,
-   3,
-   4
+   3
   ],
   "vi": "'This award reflects our commitment': giải thưởng cho thấy chất lượng cam kết của chúng tôi, không phải phản chiếu ánh sáng hay suy ngẫm.",
   "en": "'This award reflects our commitment' means gives evidence of its quality, not bounce light or meditate."
@@ -9873,7 +9752,6 @@
    2,
    3,
    4,
-   6,
    7
   ],
   "vi": "'What a relief!': cảm giác nhẹ nhõm khi gánh nặng được gỡ bỏ, không phải người thay ca hay viện trợ.",
@@ -9910,8 +9788,7 @@
   "bad": [
    3,
    4,
-   5,
-   7
+   5
   ],
   "vi": "'an occasion to remember': dịp đáng nhớ, ghi nhớ trong ký ức; không phải biểu lộ lòng biết ơn hay lời chào.",
   "en": "'An occasion to remember' means recall from memory, not show appreciation or send greetings."
@@ -9927,7 +9804,6 @@
  "reminder": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'the Xs are reminders to take better ones': dấu X là lời nhắc làm lại, không phải trải nghiệm gợi nhớ hay người cảnh báo.",
@@ -9990,7 +9866,6 @@
   "bad": [
    0,
    1,
-   2,
    4
   ],
   "vi": "'looking to rent in the area': người đi thuê căn hộ; không phải chủ cho thuê hay xé rách.",
@@ -10021,8 +9896,7 @@
  "replace": {
   "ok": 1,
   "bad": [
-   2,
-   3
+   2
   ],
   "vi": "'a new restaurant ... replaces our previous concession stand': nhà hàng mới thay thế quầy cũ, chiếm vị trí của nó; không phải đặt lại chỗ cũ.",
   "en": "'A new restaurant ... replaces our previous concession stand' means takes its place, not puts something back."
@@ -10072,7 +9946,6 @@
  "representative": {
   "ok": 0,
   "bad": [
-   1,
    2,
    3
   ],
@@ -10141,9 +10014,7 @@
  "reserve (v.)": {
   "ok": 2,
   "bad": [
-   0,
-   1,
-   3
+   1
   ],
   "vi": "'Reserve your spot by ringing': đặt chỗ cho chính mình trước; không phải để dành hay đặt giúp người khác.",
   "en": "'Reserve your spot by ringing' means obtain a place for yourself in advance, not set aside stock or book for others."
@@ -10202,7 +10073,6 @@
  "resource": {
   "ok": 1,
   "bad": [
-   0,
    2
   ],
   "vi": "'provides resources and tutorials for Web designers': tài liệu hỗ trợ có thể dùng khi cần; không phải nguồn của cải hay sự tháo vát.",
@@ -10420,7 +10290,6 @@
   "ok": 1,
   "bad": [
    2,
-   3,
    4,
    5,
    6
@@ -10549,7 +10418,6 @@
    0,
    1,
    2,
-   4,
    6,
    7
   ],
@@ -10714,8 +10582,7 @@
   "ok": 1,
   "bad": [
    2,
-   3,
-   4
+   3
   ],
   "vi": "'Currently seeking qualified designers' là đang tìm kiếm ứng viên phù hợp, tức cố gắng tìm ra họ, không phải đi về phía ai hay nỗ lực chung chung.",
   "en": "'Currently seeking qualified designers' means trying to find suitable candidates, not going toward someone or making a general effort."
@@ -10784,7 +10651,6 @@
  "series (tv)": {
   "ok": 1,
   "bad": [
-   2,
    3,
    4,
    5,
@@ -10995,8 +10861,7 @@
   "ok": 4,
   "bad": [
    0,
-   1,
-   2
+   1
   ],
   "vi": "'Shrink operational costs' là giảm chi phí vận hành, tức giảm về quy mô, mức độ, không phải héo khô, co rúm vì sợ hay nhỏ đi về vật lý.",
   "en": "'Shrink operational costs' means decreasing their extent, not withering, flinching in fear or shrinking physically."
@@ -11018,7 +10883,6 @@
  "sign (v.)": {
   "ok": 0,
   "bad": [
-   2,
    3,
    4,
    5,
@@ -11137,7 +11001,6 @@
  "slow down": {
   "ok": 4,
   "bad": [
-   0,
    2,
    3
   ],
@@ -11292,7 +11155,6 @@
  "speculate": {
   "ok": 1,
   "bad": [
-   2,
    3
   ],
   "vi": "'Speculated for some time about Shipley's financial challenges' là bàn luận phỏng đoán về khó khăn tài chính, không phải suy ngẫm sâu hay đầu tư rủi ro.",
@@ -11301,7 +11163,6 @@
  "speech": {
   "ok": 0,
   "bad": [
-   1,
    3,
    4,
    5,
@@ -11314,8 +11175,7 @@
  "spend (v.)": {
   "ok": 1,
   "bad": [
-   0,
-   2
+   0
   ],
   "vi": "'Every $1.00 you spend in one of our ice cream shops' là chi tiền mua hàng, không phải trải qua thời gian hay tiêu hết hoàn toàn.",
   "en": "'Every $1.00 you spend in one of our ice cream shops' means pay out money, not pass time or use up completely."
@@ -11383,7 +11243,6 @@
   "ok": 0,
   "bad": [
    1,
-   2,
    3,
    4,
    5
@@ -11487,8 +11346,7 @@
   "bad": [
    1,
    2,
-   3,
-   4
+   3
   ],
   "vi": "'A good steward of such treasures' là người quản lý, trông nom tài sản hộ người khác, không phải tiếp viên tàu bay, đại diện công đoàn hay người coi tòa nhà.",
   "en": "'A good steward of such treasures' manages property for others, not a ship's steward, flight attendant, union rep or grounds keeper."
@@ -11561,7 +11419,6 @@
  "strengthen": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'Strengthened your relationship with us' là làm mối quan hệ vững mạnh hơn, không phải tự lấy sức hay làm đàn hồi.",
@@ -11570,8 +11427,6 @@
  "stretch out": {
   "ok": 3,
   "bad": [
-   0,
-   2,
    4
   ],
   "vi": "'Legroom was a little tight ... plenty of room to stretch out' là duỗi chân tay thoải mái, không phải kéo dài vật hay vươn cổ để nhìn.",
@@ -11653,10 +11508,7 @@
  },
  "submerge": {
   "ok": 2,
-  "bad": [
-   0,
-   1
-  ],
+  "bad": [],
   "vi": "'Never be submerged in water' là không được nhúng chìm bên ngoài nồi cơm vào nước, đưa xuống dưới nước; không phải tự chìm hay che khuất.",
   "en": "'Never be submerged in water' means never put the exterior under water, not sink by itself or become imperceptible."
  },
@@ -11677,8 +11529,7 @@
   "bad": [
    2,
    5,
-   6,
-   7
+   6
   ],
   "vi": "'Submit a custom design request to the printer' là chính thức gửi yêu cầu thiết kế cho nhà in, không phải phục tùng hay chấp nhận một cách miễn cưỡng.",
   "en": "'Submit a custom design request to the printer' means hand over formally, not yield, give way or accept unwillingly."
@@ -11694,8 +11545,7 @@
  "subscriber": {
   "ok": 1,
   "bad": [
-   0,
-   2
+   0
   ],
   "vi": "'Remind our subscribers that they have this extra issue' là người đặt mua dài hạn tạp chí, không phải người tán thành hay người quyên góp.",
   "en": "'Remind our subscribers ... this extra issue' means those who pay to receive a publication, not strong approvers or donors."
@@ -11801,7 +11651,6 @@
   "ok": 0,
   "bad": [
    2,
-   3,
    4,
    5
   ],
@@ -11943,8 +11792,7 @@
   "bad": [
    1,
    2,
-   3,
-   4
+   3
   ],
   "vi": "'My synthetic office space' là văn phòng do tác giả dựng nên từ đồ vật cũ, nhân tạo, không phải tổng hợp phân tích, từ ghép hay mệnh đề kinh nghiệm.",
   "en": "'My synthetic office space' is an artificially made office from old objects, not synthesis vs analysis, word compounding or a factual proposition."
@@ -11971,7 +11819,6 @@
  "tailor (v.)": {
   "ok": 0,
   "bad": [
-   1,
    2
   ],
   "vi": "'Components ... tailored to specific themes' là điều chỉnh cho phù hợp với chủ đề cụ thể, không phải may đo quần áo.",
@@ -12077,8 +11924,7 @@
  "tendency": {
   "ok": 2,
   "bad": [
-   0,
-   3
+   0
   ],
   "vi": "'a tendency for the screen to freeze': chỉ khả năng thường xuyên xảy ra của một tình trạng, không phải thái độ tinh thần hay hướng di chuyển chung.",
   "en": "'A tendency for the screen to freeze' is a characteristic likelihood of a condition, not a mental attitude or a direction of movement."
@@ -12086,7 +11932,6 @@
  "tenor": {
   "ok": 2,
   "bad": [
-   1,
    3,
    4
   ],
@@ -12459,10 +12304,7 @@
  },
  "trend": {
   "ok": 0,
-  "bad": [
-   1,
-   3
-  ],
+  "bad": [],
   "vi": "'a trend in the industry as a whole': xu hướng, hướng chuyển động chung của ngành; không phải thị hiếu thời trang hay sự thay đổi quan điểm.",
   "en": "'A trend in the industry as a whole' is a general direction of movement, not a fashion taste or shift of opinion."
  },
@@ -12653,8 +12495,7 @@
  "unlock": {
   "ok": 0,
   "bad": [
-   1,
-   2
+   1
   ],
   "vi": "'solve a business problem ... to be able to unlock the door': mở khóa cánh cửa. Không phải giải phóng nói chung hay tự mở.",
   "en": "'Solve a problem ... to unlock the door' means opening a lock, not setting free or becoming unlocked."
@@ -12984,7 +12825,6 @@
  "volume": {
   "ok": 4,
   "bad": [
-   0,
    2,
    3,
    5
@@ -13102,9 +12942,7 @@
  "widen": {
   "ok": 2,
   "bad": [
-   0,
-   1,
-   3
+   1
   ],
   "vi": "'all parking spaces will be widened': các chỗ đỗ được làm rộng hơn. Không phải tự mở rộng, may rộng quần áo hay mở rộng phạm vi.",
   "en": "'Parking spaces will be widened' means made wider, not becoming broader on its own, clothing or scope."
