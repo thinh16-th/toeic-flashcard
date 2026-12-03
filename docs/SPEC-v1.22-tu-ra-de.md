@@ -75,3 +75,21 @@ các dạng đoạn văn (gapped text, headings, T/F/NG, reorder, summary) vì a
 ## 5. Không đổi
 
 Lõi `<MEM-CORE>` giữ nguyên (chỉ gọi `applyReview` với mode sẵn có).
+
+## 6. v1.23: nghĩa theo ngữ cảnh, định nghĩa thật, giải thích cụ thể (phản hồi của user 03/12)
+
+Vấn đề: hỏi "nghĩa của từ" bằng một chùm đồng nghĩa không có câu là nông và có thể sai, vì cùng một từ
+đặt vào ngữ cảnh khác thì nghĩa và đồng nghĩa khác. Phần giải thích cũ cũng chung chung.
+
+- Bỏ 2 dạng đồng nghĩa không có câu (`w2s`, `s2w`); cấu hình cũ tự đổi sang "Đồng nghĩa trong câu" (`p7`).
+- Thêm **Nghĩa trong ngữ cảnh** (`ctx`): câu ví dụ TOEIC + "Which meaning of 'X' is used in the sentence?";
+  đáp án là các nghĩa (định nghĩa WordNet) của CHÍNH từ đó, chỉ một nghĩa đúng trong câu.
+- **Định nghĩa** (`def`) dùng định nghĩa thật của nghĩa dùng trong câu TOEIC; đáp án nhiễu là định nghĩa của từ khác
+  cùng loại từ, ưu tiên cùng chủ đề; bỏ câu khi định nghĩa chứa chính từ đó.
+- Dữ liệu: `build_gloss.py --export` (WordNet 3.0) tạo ứng viên; duyệt từng câu (8 lô, subagent) ra `gloss_review.json`
+  (sửa tay được: `ok` = nghĩa đúng trong câu, `bad` = nghĩa chắc chắn sai, `vi`/`en` = giải thích); `python build_gloss.py`
+  ghi `assets/gloss.json` (556 KB, app tải khi mở Tự ra đề). 1.452 từ có định nghĩa, 519 từ đủ để hỏi nghĩa trong ngữ cảnh.
+  Thuật toán tự khớp không duyệt sai khoảng 1/5 nên không dùng.
+- Giải thích sau khi trả lời: câu cụ thể chỉ chữ manh mối trong câu và vì sao nghĩa khác không hợp, sau đó mới tới
+  định nghĩa, đồng nghĩa theo câu, câu dịch, điểm nhớ.
+- Builder: dạng câu không còn từ nào theo bộ từ + mức nhớ thì gạch ngang, không bấm được (như ozdic); di chuột xem số từ.

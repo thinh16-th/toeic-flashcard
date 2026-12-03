@@ -498,7 +498,7 @@
     .tchips { display: flex; flex-wrap: wrap; gap: .375rem; }
     .tchip { padding: .3rem .7rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--foreground); font-size: .875rem; line-height: 1.25rem; touch-action: manipulation; }
     .tchip[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 14%, var(--card)); font-weight: 500; }
-    .tchip:disabled { opacity: .45; }
+    .tchip:disabled { opacity: .45; text-decoration: line-through; }
     #dlg-test .seg { flex-wrap: wrap; max-width: 100%; }
     .qz-opt[data-state="picked"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
     .ts-blank { display: inline-block; min-width: 4.5rem; border-bottom: 2px solid var(--primary); text-align: center; font-weight: 600; letter-spacing: .08em; }
@@ -1036,15 +1036,15 @@
               <h2 class="text-2xl font-semibold tracking-tight md:text-3xl" id="ts-word"></h2>
               <p class="text-muted-foreground" id="ts-ipa"></p>
               <div class="mt-1 flex flex-wrap gap-1" id="ts-pos"></div>
-              <p class="mt-2 leading-7" id="ts-ctx" hidden></p>
             </div>
             <button class="btn shrink-0" data-variant="outline" data-size="icon" aria-label="Phát âm" id="ts-speak">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
             </button>
           </div>
+          <p class="text-muted-foreground mt-2 italic leading-7" id="ts-stem"></p>
+          <p class="mt-2 text-lg leading-8" id="ts-ctx" hidden></p>
         </header>
         <section class="space-y-3">
-          <p class="text-sm font-medium" id="ts-stem"></p>
           <div id="ts-options" class="grid gap-2"></div>
           <form id="ts-form" hidden><input id="ts-input" class="input w-full" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ts-stem" /></form>
           <div id="ts-feedback" class="space-y-1.5 text-sm" aria-live="polite"></div>
@@ -1968,7 +1968,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.22.0";
+    const APP_VER = "1.23.0";
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
     const VERSION_CHECK_MS = 10 * 60 * 1000;
     const NEW_BATCH = 20;                       // "Học thêm 20 thẻ mới"
@@ -3025,10 +3025,9 @@
     // Mỗi dạng câu dùng lại hàm sinh đề sẵn có; điểm nhớ chấm bằng applyReview với chế độ gốc của dạng (rm).
     // ================================================================
     const TS_TYPES = {
-      def: { skill: "vocab", rm: "quiz", name: L("Nghĩa", "Meaning") },
-      w2s: { skill: "vocab", rm: "quiz", name: L("Đồng nghĩa", "Synonym") },
-      s2w: { skill: "vocab", rm: "quiz", name: L("Đồng nghĩa ngược", "Reverse synonym") },
-      p7: { skill: "read", rm: "p7", name: L("Gần nghĩa trong câu", "Context meaning") },
+      ctx: { skill: "read", rm: "p7", name: L("Nghĩa trong ngữ cảnh", "Context meaning") },
+      def: { skill: "vocab", rm: "quiz", name: L("Định nghĩa", "Definition") },
+      p7: { skill: "read", rm: "p7", name: L("Đồng nghĩa trong câu", "Synonym in context") },
       mcc: { skill: "read", rm: "quiz", name: L("Điền câu 4 lựa chọn", "MC cloze") },
       open: { skill: "read", rm: "cloze", name: L("Điền câu gõ từ", "Open cloze") },
       listen: { skill: "listen", rm: "dictation", name: L("Nghe và gõ", "Write from dictation") },
@@ -3040,12 +3039,12 @@
     const TS_ORDER = [["rand", L("Ngẫu nhiên", "Random")], ["weak", L("Yếu trước", "Weakest")], ["due", L("Đến hạn", "Due first")]];
     const TS_FB = [["now", L("Hiện ngay", "After each item")], ["end", L("Cuối bài", "At the end")]];
     const TS_MAX_HIST = 20;
-    const TEST_DEFAULT = { deck: "hf", types: ["def", "w2s", "p7", "mcc"], jars: [], n: 12, order: "rand", feedback: "now", timer: 0, score: true };
+    const TEST_DEFAULT = { deck: "hf", types: ["ctx", "def", "p7", "mcc"], jars: [], n: 12, order: "rand", feedback: "now", timer: 0, score: true };
     /** cấu hình hợp lệ từ dữ liệu bất kỳ (bản cũ, server, file nhập) */
     function normTest(t) {
       const o = Object.assign({}, TEST_DEFAULT, t && typeof t === "object" ? t : {});
       if (!DECKS.some((d) => d.id === o.deck)) o.deck = TEST_DEFAULT.deck;
-      o.types = Array.isArray(o.types) ? [...new Set(o.types.filter((x) => TS_TYPES[x]))] : [];
+      o.types = Array.isArray(o.types) ? [...new Set(o.types.map((x) => (x === "w2s" || x === "s2w" ? "p7" : x)).filter((x) => TS_TYPES[x]))] : [];
       if (!o.types.length) o.types = TEST_DEFAULT.types.slice();
       o.jars = Array.isArray(o.jars) ? [...new Set(o.jars.map(String).filter((x) => TS_JARS.includes(x)))] : [];
       if (!TS_N.includes(Number(o.n))) o.n = TEST_DEFAULT.n; o.n = Number(o.n);
@@ -3072,10 +3071,20 @@
       if (!TS_PAIR) { TS_PAIR = new Map(); for (const p of soundPairs()) for (const [x, y] of [[p.a, p.b], [p.b, p.a]]) { if (!TS_PAIR.has(x.e.id)) TS_PAIR.set(x.e.id, []); TS_PAIR.get(x.e.id).push({ other: y.e, label: p.label }); } }
       return TS_PAIR;
     }
+    // định nghĩa tiếng Anh theo nghĩa dùng trong câu ví dụ TOEIC (WordNet, đã duyệt từng câu; build_gloss.py):
+    // GLOSS[id] = [định nghĩa đúng, [định nghĩa sai trong câu này...], giải thích vi, giải thích en]
+    let GLOSS = null, glossLoad = null;
+    function tsGlossLoad() {
+      return glossLoad || (glossLoad = fetch("assets/gloss.json?v=" + APP_VER).then((r) => r.json()).then((j) => { GLOSS = j.w || {}; return GLOSS; }).catch(() => { glossLoad = null; return null; }));
+    }
+    const glossOf = (e) => (GLOSS && GLOSS[e.id]) || null;
+    // định nghĩa có chứa chính từ đó ("Planned or scheduled…" cho scheduled) thì lộ đáp án: không ra câu Định nghĩa
+    const tsGlossLeaks = (e, g) => stripParen(e.word).toLowerCase().split(/[\s/-]+/).some((w) => w.length >= 4 && g.toLowerCase().includes(w.slice(0, Math.max(4, w.length - 2))));
+    const tsWhy = (e) => { const g = glossOf(e); return g ? L(g[2] || g[3] || "", g[3] || "") : ""; };
     /** từ e có sinh được câu dạng ty không (điều kiện giống chế độ gốc) */
     function tsCan(ty, e) {
-      if (ty === "def") return true;
-      if (ty === "w2s" || ty === "s2w") return synList(e).length > 0;
+      if (ty === "def") { const g = glossOf(e); return !!g && !!findToken(e.example, e.word) && !tsGlossLeaks(e, g[0]); }
+      if (ty === "ctx") { const g = glossOf(e); return !!g && g[1].length >= 2 && !!findToken(e.example, e.word); }
       if (ty === "p7") return modeFilter("p7")(e);
       if (ty === "mcc" || ty === "open") return stripParen(e.word).length <= 24 && !!findToken(e.example, e.word);
       if (ty === "listen") return tsHasVoice() && !!dictAnswers(e);
@@ -3093,9 +3102,29 @@
     function tsMake(ty, e) {
       const it = { id: e.id, type: ty, word: e.word, ipa: e.ipa, pos: true, ctx: "", stem: "", say: "", note: "" };
       const fromQuiz = (q) => q.options.map((o) => ({ text: o.def, ok: o.id === e.id }));
-      if (ty === "def") { it.opts = fromQuiz(buildQuiz(e.id)); it.stem = L("Nghĩa đúng của từ này là:", "What does this word mean?"); }
-      else if (ty === "w2s") { const q = synQuiz(e, "w2s"); if (!q) return null; it.opts = fromQuiz(q); it.stem = L("Từ nào gần nghĩa nhất?", "Which word is closest in meaning?"); }
-      else if (ty === "s2w") { const q = synQuiz(e, "s2w"); if (!q) return null; it.opts = fromQuiz(q); it.word = "≈ " + q.syn; it.ipa = ""; it.pos = false; it.stem = L("Từ TOEIC nào cùng nghĩa?", "Which TOEIC word has the same meaning?"); }
+      const w = stripParen(e.word);
+      if (ty === "ctx") {
+        // một từ, nhiều nghĩa: câu ví dụ quyết định nghĩa nào đúng; đáp án nhiễu là các nghĩa khác của CHÍNH từ đó
+        const g = glossOf(e); if (!g) return null; const t = findToken(e.example, e.word);
+        it.opts = shuffle([{ text: g[0], ok: true }, ...shuffle(g[1].slice()).slice(0, 3).map((x) => ({ text: x, ok: false }))]);
+        it.word = ""; it.ipa = ""; it.pos = false; it.ctx = highlight(e.example, e.word);
+        it.stem = L(`Trong câu dưới đây, “${t ? t.token : w}” mang nghĩa nào?`, `Which meaning of “${t ? t.token : w}” is used in the sentence?`);
+      } else if (ty === "def") {
+        // định nghĩa đúng (nghĩa dùng trong đề) + định nghĩa của 3 từ khác cùng loại từ, không chung gốc chữ với đáp án
+        const g = glossOf(e); if (!g) return null; const mpos = posOf(e)[0];
+        const stems = (x) => new Set((x.toLowerCase().match(/[a-z]{4,}/g) || []).map((y) => y.slice(0, 5)));
+        const mine = stems(g[0] + " " + w); const near = (x) => { for (const y of stems(x)) if (mine.has(y)) return true; return false; };
+        const okc = (c) => c.id !== e.id && posOf(c)[0] === mpos && glossOf(c) && !synRelated(e, c) && !near(glossOf(c)[0]);
+        let pool = deckCards(state.session.deckId).filter(okc); if (pool.length < 3) pool = VOCAB.filter(okc);
+        // nhiễu khó hơn: ưu tiên từ cùng chủ đề (cùng loại từ đã lọc ở trên), thiếu thì lấy cả bộ
+        const theme = shuffle(pool.filter((c) => c.theme === e.theme)), rest = shuffle(pool.filter((c) => c.theme !== e.theme));
+        const wrong = [], seen = new Set([g[0].toLowerCase()]);
+        for (const c of [...theme, ...rest]) { const x = glossOf(c)[0]; if (!seen.has(x.toLowerCase())) { seen.add(x.toLowerCase()); wrong.push(x); } if (wrong.length === 3) break; }
+        if (wrong.length < 3) return null;
+        it.opts = shuffle([{ text: g[0], ok: true }, ...wrong.map((x) => ({ text: x, ok: false }))]);
+        it.word = ""; it.ipa = ""; it.pos = false;
+        it.stem = L(`Định nghĩa nào đúng với “${w}” (nghĩa dùng trong đề TOEIC)?`, `Which definition matches “${w}” as it is used in TOEIC?`);
+      }
       else if (ty === "p7") { const q = p7Quiz(e); if (!q) return null; it.opts = fromQuiz(q); it.word = ""; it.ipa = ""; it.pos = false; it.ctx = highlight(e.example, e.word); it.stem = q.stem; }
       else if (ty === "mcc" || ty === "open") {
         const t = findToken(e.example, e.word); if (!t) return null;
@@ -3136,6 +3165,7 @@
       tsCfg = normTest(state.progress.settings.test);
       const sel = $("ts-deck"); if (!sel.options.length) fillDeckSelect(sel);
       tsRender(); $("dlg-test").showModal();
+      if (!GLOSS) tsGlossLoad().then(() => { if ($("dlg-test").open) tsRender(); });
     }
     const tsSeg = (host, items, cur, attr) => { host.innerHTML = items.map(([k, label]) => `<button type="button" role="radio" data-${attr}="${k}" aria-checked="${String(String(k) === String(cur))}">${escapeHtml(label)}</button>`).join(""); };
     function tsRender() {
@@ -3143,7 +3173,10 @@
       const skillOf = () => { const sk = new Set(c.types.map((x) => TS_TYPES[x].skill)); return c.types.length === Object.keys(TS_TYPES).filter((x) => x !== "pair" && x !== "listen" || tsHasVoice()).length ? "any" : sk.size === 1 && Object.keys(TS_TYPES).filter((x) => TS_TYPES[x].skill === [...sk][0]).every((x) => c.types.includes(x)) ? [...sk][0] : ""; };
       const cur = skillOf();
       $("ts-skill").innerHTML = TS_SKILLS.map(([k, label]) => `<button type="button" class="tchip" data-tskill="${k}" aria-pressed="${k === cur}"${k === "listen" && !tsHasVoice() ? " disabled" : ""}>${escapeHtml(label)}</button>`).join("");
-      $("ts-types").innerHTML = Object.entries(TS_TYPES).map(([k, v]) => `<button type="button" class="tchip" data-ttype="${k}" aria-pressed="${c.types.includes(k)}"${v.skill === "listen" && !tsHasVoice() ? " disabled" : ""}>${escapeHtml(v.name)}</button>`).join("");
+      // như ozdic: dạng câu không còn từ nào theo bộ từ + mức nhớ đang chọn thì gạch ngang, không bấm được
+      const t0 = todayStr(), base = deckCards(c.deck).filter((e) => tsJarOk(c, e, t0));
+      const per = {}; for (const k of Object.keys(TS_TYPES)) per[k] = base.filter((e) => tsCan(k, e)).length;
+      $("ts-types").innerHTML = Object.entries(TS_TYPES).map(([k, v]) => `<button type="button" class="tchip" data-ttype="${k}" aria-pressed="${c.types.includes(k) && per[k] > 0}"${per[k] ? "" : " disabled"} title="${per[k] ? L(`${ui.fmt(per[k])} từ`, `${ui.fmt(per[k])} words`) : (k === "def" || k === "ctx") && !GLOSS ? L("Đang tải định nghĩa…", "Loading definitions…") : L("Không có từ nào theo bộ lọc này", "No words for these filters")}">${escapeHtml(v.name)}</button>`).join("");
       $("ts-jars").innerHTML = TS_JARS.map((j) => `<button type="button" class="tchip" data-tjar="${j}" aria-pressed="${c.jars.includes(j)}">${escapeHtml(tsJarName(j))}</button>`).join("");
       tsSeg($("ts-n"), TS_N.map((n) => [n, String(n)]), c.n, "tn");
       tsSeg($("ts-order"), TS_ORDER, c.order, "torder");
@@ -3201,7 +3234,8 @@
     // ---- làm bài
     let tsTick = null;
     function tsStop() { clearInterval(tsTick); tsTick = null; }
-    function tsStart(cfg) {
+    async function tsStart(cfg) {
+      if (!GLOSS && cfg.types.some((x) => x === "def" || x === "ctx")) await tsGlossLoad();
       ensureDaily(); tsStop();
       const s = { deckId: cfg.deck, queue: [], idx: 0, known: 0, forgot: 0, history: [], again: new Set(), flipped: false, mode: "test", quiz: null, extraNew: false, game: null, gameLog: [],
         test: { cfg: clone(cfg), items: [], res: [], t0: Date.now(), saved: false } };
@@ -3278,14 +3312,18 @@
       if (it.opts) { const k = it.opts.findIndex((o) => o.ok); $("ts-options").querySelectorAll("button").forEach((b, j) => { b.disabled = true; if (j === k) b.dataset.state = "correct"; else if (j === c.pick) b.dataset.state = "wrong"; else b.removeAttribute("data-state"); }); }
       else { $("ts-input").disabled = true; }
       if (it.type === "mcc" || it.type === "open") $("ts-ctx").innerHTML = highlight(e.example, e.word);
-      if (!it.word || it.type === "s2w") { $("ts-word").textContent = it.type === "s2w" ? `${e.word} ${it.word}` : e.word; $("ts-word").hidden = false; $("ts-ipa").textContent = e.ipa; $("ts-ipa").hidden = !e.ipa; $("ts-pos").innerHTML = posChipsHtml(e); $("ts-pos").hidden = false; $("ts-speak").hidden = false; }
+      if (!it.word) { $("ts-word").textContent = e.word; $("ts-word").hidden = false; $("ts-ipa").textContent = e.ipa; $("ts-ipa").hidden = !e.ipa; $("ts-pos").innerHTML = posChipsHtml(e); $("ts-pos").hidden = false; $("ts-speak").hidden = false; }
       const head = ok ? `<p class="gm-ok font-medium">${L("Đúng.", "Correct.")}</p>` : `<p class="gm-bad font-medium">${timeUp && !given ? L("Hết giờ.", "Time's up.") : L("Chưa đúng.", "Not quite.")} ${L("Đáp án", "Answer")}: <b>${escapeHtml(right)}</b>${given ? L(` · bạn ${it.opts ? "chọn" : "gõ"}: ${escapeHtml(given)}`, ` · you ${it.opts ? "chose" : "typed"}: ${escapeHtml(given)}`) : ""}</p>`;
-      const senses = `<p>${sensesOf(e).map((x) => `<span class="text-muted-foreground">${POS_LABEL[x.pos] || x.pos}</span> ${escapeHtml(x.syn)}`).join(" · ")}</p>`;
-      const ex = e.example && it.type !== "mcc" && it.type !== "open" && it.type !== "p7" ? `<p class="text-muted-foreground italic leading-6">${highlight(e.example, e.word)}</p>` : "";
+      // giải thích cụ thể theo câu (chữ manh mối, vì sao nghĩa khác không hợp), không có thì dùng định nghĩa
+      // Định nghĩa: đáp án nhiễu là từ khác, nên bỏ vế "không phải <nghĩa khác của từ>" khỏi giải thích
+      const why = it.type === "def" ? tsWhy(e).split(/[,.;:]?\s+(?=(?:không phải|Không phải|chứ không|not |Not |rather than|instead of))/)[0].replace(/[,;:.\s]+$/, "") + "." : tsWhy(e), gl = glossOf(e);
+      const whyHtml = why ? `<p class="${ok ? "gm-ok" : "gm-bad"} italic leading-6">${escapeHtml(why)}</p>` : "";
+      const senses = `<p>${gl && it.type !== "def" && it.type !== "ctx" ? `<span class="text-muted-foreground">${L("Định nghĩa", "Definition")}:</span> ${escapeHtml(gl[0])} · ` : ""}<span class="text-muted-foreground">${L("Đồng nghĩa theo câu này", "Synonyms in this sentence")}:</span> ${sensesOf(e).map((x) => escapeHtml(x.syn)).join(" · ")}</p>`;
+      const ex = e.example && !it.ctx ? `<p class="text-muted-foreground italic leading-6">${highlight(e.example, e.word)}</p>` : "";
       const vi = exampleVi(e); const viHtml = vi && (ex || it.ctx) ? `<p class="text-muted-foreground leading-6">${escapeHtml(vi)}</p>` : "";
       const note = it.note ? `<p class="text-muted-foreground">${escapeHtml(it.note)}</p>` : "";
       const mem = T.cfg.score ? `<p class="text-muted-foreground">${escapeHtml(evText(applyReview(cardState(it.id), ok, TS_TYPES[it.type].rm, todayStr()).ev))}</p>` : `<p class="text-muted-foreground">${L("Chỉ luyện: điểm nhớ không đổi.", "Practice only: memory points don't change.")}</p>`;
-      $("ts-feedback").innerHTML = head + senses + ex + viHtml + note + mem;
+      $("ts-feedback").innerHTML = head + whyHtml + senses + ex + viHtml + note + mem;
       tsCounter(s);
       $("ts-submit").textContent = s.idx + 1 < s.queue.length ? L("Tiếp", "Continue") : L("Xem kết quả", "See results"); $("ts-submit").disabled = false; $("ts-submit").dataset.step = "next"; $("ts-submit").focus();
       if (state.progress.settings.autoSpeak && !it.say) speak(e.word);
