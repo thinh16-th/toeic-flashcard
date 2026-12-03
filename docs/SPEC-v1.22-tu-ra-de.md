@@ -1,0 +1,77 @@
+# SPEC v1.22: Tự ra đề (clone "Build your own practice test" của ozdic.com/test)
+
+[claude] 03/12/2026. Chỉ mô phỏng LUỒNG và cách tuỳ chỉnh; câu hỏi sinh từ bộ 3.330 từ TOEIC của app, không lấy nội dung của ozdic.
+
+## 1. Khảo sát ozdic /test (chỉ đọc, 03/12/2026)
+
+**Trang builder** (một trang, chip chọn 1 trong mỗi nhóm, có "Any"):
+- Primary skill: Any · Grammar · Listening · Reading · Vocabulary
+- Test framework: Any · General · PTE · IELTS · TOEFL · Cambridge (có dòng mô tả dưới nhóm)
+- Question type: Any + 30 loại (fill in the blank, context meaning, synonym, definition, antonym, idiom meaning/completion,
+  preposition, grammar choice/cloze, MC cloze, open cloze, word formation, key word transformation, gapped text,
+  matching headings/information, summary completion, short answer, T/F/NG, re-order paragraphs, drag and drop,
+  dropdown fill-in, multi-select, listening MCQ / fill-in / multiple answers, write from dictation,
+  highlight incorrect words / correct summary)
+- CEFR: Any · A1 · A2 · B1 · B2 · C1
+- Items per session: 6 · 12 · 18 · 24
+- Dòng đếm động "N questions available" theo bộ lọc (172.012 khi Any; B2+Vocabulary+synonym = 9.255).
+- Bộ lọc nằm trên URL query (`cefr`, `test`, `primary_skill`, `question_type`, `limit`) → link chia sẻ / nhớ lựa chọn.
+- Nút "Start practice".
+- "Recent sessions": "Total practiced: N items", mỗi dòng: thời gian tương đối · CEFR · skill · type · `3/6 — 50%` · nút **Replay** (chạy lại cùng bộ lọc). Lưu trong IndexedDB `ozdic-study` (máy), cộng `daily-count` ở localStorage.
+
+**Màn làm bài**: tiêu đề "Practice session", dòng `Q 1 / 6 · score 0 / 0`, nhãn `ITEM 1 OF 6 · MCQ` (loại câu),
+đề + ngữ cảnh ngắn, 4 lựa chọn A–D (chọn → viền xanh dương), nút **Submit** (khoá tới khi chọn).
+Submit → đáp án đúng xanh lá, lựa chọn sai đỏ, hiện **giải thích**, "Report a problem", nút **Continue →**.
+Dạng gõ (open cloze): nhiều ô input text, cùng nút Submit. Không có hẹn giờ, không quay lại câu trước.
+
+**Màn kết quả** (cùng trang): `3 of 6 correct` · `50% accuracy`, danh sách từng câu (icon ✓/✗, `Q1 Synonym — correct: …`),
+2 nút: **Try again with new questions** (cùng bộ lọc, câu mới) · **Change filters** (về builder, Recent sessions đã có dòng mới).
+
+## 2. Bản đồ ozdic → dữ liệu của app
+
+| ozdic | App | Nguồn sẵn có |
+|---|---|---|
+| Test framework | **Bộ từ**: Gợi ý (HF 316, Thẻ khó) · Test 1–10 · 14 chủ đề · Tất cả | `DECKS`, `deckCards` |
+| CEFR level | **Mức nhớ**: Mới · Hũ 1–5 · Hũ vàng · Đến hạn hôm nay (chọn nhiều) | `cardState().box/due` |
+| Primary skill | **Kỹ năng**: Từ vựng · Đọc · Nghe (lọc nhanh nhóm dạng câu) | ánh xạ cố định |
+| Question type | **Dạng câu** (chọn nhiều, bảng dưới) | các hàm sinh đề sẵn có |
+| Items per session | 6 · 12 · 18 · 24 | |
+| N questions available | số từ khớp bộ lọc mà sinh được ít nhất 1 dạng đã chọn | `modeFilter` |
+| Recent sessions + Replay | Lịch sử 20 phiên, đồng bộ theo username | `progress.tests` mới |
+
+**Dạng câu làm được ngay (dữ liệu có sẵn):**
+
+| Dạng (ozdic) | Trong app | Hàm | Kỹ năng | Điểm nhớ (mode ghi log) |
+|---|---|---|---|---|
+| definition | Nghĩa: từ → chọn nghĩa | `buildQuiz` | Từ vựng | quiz ×0,7 |
+| synonym | Đồng nghĩa: từ → chọn đồng nghĩa | `synQuiz(e,"w2s")` | Từ vựng | quiz ×0,7 |
+| synonym (ngược) | Đồng nghĩa → chọn từ TOEIC | `synQuiz(e,"s2w")` | Từ vựng | quiz ×0,7 |
+| context meaning | Gần nghĩa nhất trong câu ETS | `p7Quiz` | Đọc | p7 ×0,7 |
+| MC cloze / fill in the blank | Điền câu ETS, 4 lựa chọn | `findToken` + `clozeOptions` | Đọc | quiz ×0,7 |
+| open cloze | Điền câu ETS, gõ từ (có chữ cái đầu) | `findToken` | Đọc | cloze ×1 |
+| write from dictation | Nghe và gõ từ | `dictAnswers` + `speak` | Nghe | dictation ×1 |
+| listening MCQ | Nghe 1 từ, chọn từ đúng trong cặp âm dễ lẫn | `pairList` (107 cặp) | Nghe | quiz ×0,7 |
+
+**Cần dữ liệu mới (không làm ở bản này):** antonym (chưa có trái nghĩa), word formation (chưa có họ từ),
+preposition / collocation (chưa tách cụm giới từ), idiom, grammar choice/cloze, key word transformation,
+các dạng đoạn văn (gapped text, headings, T/F/NG, reorder, summary) vì app chỉ có câu ví dụ đơn.
+
+## 3. Luật ra đề tuỳ chỉnh (lưu `settings.test`, đồng bộ qua normalizeProgress/mergeProgress)
+
+- `deck`, `jars[]`, `types[]`, `n` (6/12/18/24)
+- `order`: xáo ngẫu nhiên · từ yếu trước (điểm nhớ thấp) · đến hạn trước
+- `feedback`: ngay sau mỗi câu (như ozdic) · cuối bài (kiểu thi thật)
+- `timer`: tắt · 20 s/câu · 45 s/câu (hết giờ = sai)
+- `score`: có tính điểm nhớ (theo trần trong ngày như các chế độ khác) · chỉ luyện (không đổi điểm)
+- Mỗi từ tối đa 1 câu trong một đề; dạng câu chia đều theo danh sách đã chọn, từ không sinh được dạng đó thì lấy dạng khác.
+
+## 4. Màn hình
+
+- **Builder** (hộp thoại toàn màn trên điện thoại): các nhóm chip giống ozdic, dòng đếm động, nút Bắt đầu, khối Phiên gần đây (Làm lại).
+- **Làm bài** trong `scr-study` (panel mới): `Câu 3/12 · đúng 2/2`, nhãn dạng câu, đề, 4 lựa chọn (phím 1–4) hoặc ô gõ, nút Nộp → phản hồi + giải thích (nghĩa, câu dịch, điểm nhớ) → Tiếp (Space/Enter).
+- **Kết quả**: x/y đúng, %, thời gian, danh sách từng câu ✓/✗ + đáp án đúng, nút: Làm đề mới cùng luật · Đổi bộ lọc · Loop các từ sai; kèm bảng lên/rơi hũ có sẵn.
+- Lịch sử: `progress.tests` = 20 phiên gần nhất `{at, deck, types, jars, n, ok, total, sec}`; merge = hợp theo `at`, giữ 20 mới nhất.
+
+## 5. Không đổi
+
+Lõi `<MEM-CORE>` giữ nguyên (chỉ gọi `applyReview` với mode sẵn có).
