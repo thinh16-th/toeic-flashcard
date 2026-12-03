@@ -503,6 +503,11 @@
     .q-stem { font-size: .875rem; line-height: 1.5; font-weight: 500; color: var(--foreground); }
     .q-sub { font-size: .875rem; line-height: 1.6; color: var(--muted-foreground); }
     .q-fb { font-size: .875rem; line-height: 1.6; }
+    /* icon minh hoạ từ (G03-word-icons, build_icons.py): chỉ hiện khi từ có icon; ẩn trước khi trả lời để không lộ đáp án */
+    .w-icon { flex-shrink: 0; object-fit: contain; user-select: none; pointer-events: none; }
+    .w-icon[hidden] { display: none; }
+    .w-icon-lg { width: 88px; height: 88px; }
+    .w-icon-sm { width: 48px; height: 48px; }
     .q-fb > * + * { margin-top: .375rem; }
     .q-fb .q-why { font-style: italic; }
     .q-fb .q-opts { list-style: none; padding: 0; }
@@ -859,6 +864,7 @@
       <div class="fc-card" id="fc-card" tabindex="0" role="button" aria-label="Thẻ từ vựng, chạm để lật">
         <!-- mặt trước -->
         <section class="fc-face fc-front card flex flex-col items-center justify-center gap-4 p-6 text-center">
+          <img id="fc-icon" class="w-icon w-icon-lg" alt="" decoding="async" hidden />
           <h2 class="text-3xl font-semibold tracking-tight md:text-4xl" id="fc-word"></h2>
           <p class="text-muted-foreground text-lg" id="fc-ipa"></p>
           <div class="flex flex-wrap justify-center gap-1" id="fc-pos"></div>
@@ -870,8 +876,9 @@
         <section class="fc-face fc-back card flex flex-col gap-3 p-5">
           <span id="sw-known" class="badge pointer-events-none absolute top-4 right-14 text-sm bg-emerald-50 text-emerald-700 opacity-0 dark:bg-emerald-950 dark:text-emerald-300" aria-hidden="true">Thuộc</span>
           <span id="sw-forgot" class="badge pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 text-sm bg-amber-50 text-amber-700 opacity-0 dark:bg-amber-950 dark:text-amber-300" aria-hidden="true">Quên</span>
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
+          <div class="flex items-start justify-between gap-3">
+            <img id="fc-icon-b" class="w-icon w-icon-sm" alt="" decoding="async" hidden />
+            <div class="min-w-0 flex-1">
               <h2 class="text-2xl font-semibold tracking-tight" id="fc-word-b"></h2>
               <p class="text-muted-foreground ipa-link" id="fc-ipa-b" role="button" tabindex="0"></p>
             </div>
@@ -918,7 +925,8 @@
       <div class="card">
         <header>
           <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
+            <img id="qz-icon" class="w-icon w-icon-sm" alt="" decoding="async" hidden />
+            <div class="min-w-0 flex-1">
               <h2 class="text-2xl font-semibold tracking-tight md:text-3xl" id="qz-word"></h2>
               <p class="text-muted-foreground ipa-link" id="qz-ipa" role="button" tabindex="0"></p>
               <div class="mt-1 flex flex-wrap gap-1" id="qz-pos"></div>
@@ -1054,7 +1062,8 @@
             <span class="badge shrink-0" data-variant="outline" id="ts-timer" aria-live="off" hidden></span>
           </div>
           <div class="mt-1 flex items-start justify-between gap-2">
-            <div class="min-w-0">
+            <img id="ts-icon" class="w-icon w-icon-sm" alt="" decoding="async" hidden />
+            <div class="min-w-0 flex-1">
               <h2 class="text-2xl font-semibold tracking-tight md:text-3xl" id="ts-word"></h2>
               <p class="text-muted-foreground" id="ts-ipa"></p>
               <div class="mt-1 flex flex-wrap gap-1" id="ts-pos"></div>
@@ -1990,7 +1999,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.23.3";
+    const APP_VER = "1.23.4";
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
     const VERSION_CHECK_MS = 10 * 60 * 1000;
     const NEW_BATCH = 20;                       // "Học thêm 20 thẻ mới"
@@ -2755,6 +2764,7 @@
         $("fc-speak").hidden = false;
       }
       $("fc-word-b").textContent = e.word; $("fc-ipa-b").textContent = e.ipa;
+      setIcon("fc-icon", e, !reverse); setIcon("fc-icon-b", e);
       $("fc-def").innerHTML = sensesHtml(e);
       $("fc-pos").innerHTML = reverse ? "" : posChipsHtml(e);
       const ex = $("fc-example"), exRow = $("fc-example-row");
@@ -3014,6 +3024,7 @@
       const s = state.session; const id = currentId(); const e = BY_ID.get(id); const cs = cardState(id);
       s.flipped = false; s.quiz = quizFor(s.mode, e);
       const q = s.quiz, hide = q.dir === "s2w";   // đề là 1 đồng nghĩa: giấu từ, IPA, câu ví dụ tới khi trả lời
+      setIcon("qz-icon", null);
       $("qz-word").textContent = hide ? "≈ " + q.syn : e.word; $("qz-ipa").textContent = hide ? "" : e.ipa; $("qz-ipa").hidden = hide; $("qz-speak").hidden = hide;
       $("qz-pos").innerHTML = posChipsHtml(e);
       $("qz-ex").hidden = !e.example || hide; $("qz-ex").innerHTML = e.example && !hide ? highlight(e.example, e.word) : ""; $("qz-ex-vi").hidden = true;
@@ -3041,6 +3052,7 @@
       const pv = applyReview(cardState(id), q.correct, s.mode, todayStr()).ev;
       if (q.dir === "s2w") { const e = BY_ID.get(id); $("qz-word").textContent = `${e.word} ≈ ${q.syn}`; $("qz-ipa").textContent = e.ipa; $("qz-ipa").hidden = false; $("qz-speak").hidden = false;
         if (e.example) { $("qz-ex").innerHTML = highlight(e.example, e.word); $("qz-ex").hidden = false; } }
+      setIcon("qz-icon", BY_ID.get(id));
       const why = q.dir === "p7" ? tsWhy(BY_ID.get(id), "p7") : "";
       $("qz-feedback").innerHTML = `<p class="${q.correct ? "gm-ok" : "gm-bad"} font-medium">${q.correct ? L("Đúng.", "Correct.") : L("Chưa đúng, đáp án đúng được đánh dấu bên trên.", "Not quite, the right answer is marked above.")}</p>`
         + (optLinesHtml(q.options.map((o) => ({ text: o.def, ok: o.id === id, why: o.why })), i, why)
@@ -3114,6 +3126,18 @@
     // (duyệt từng câu; build_ctxsyn.py). CLOZE[id] = [[3 từ nhiễu cố định, đã chia dạng], {nhiễu: vì sao sai}, {nhiễu: loại bẫy}]
     // cho Điền câu (bẫy kiểu TOEIC Part 5 duyệt theo câu; build_cloze.py). Ba file tải một lần, song song, khi cần câu hỏi đặt trong câu.
     let GLOSS = null, CSYN = null, CLOZE = null, glossLoad = null;
+    // icon minh hoạ từ (assets/words/manifest.json = {items: {id: đường dẫn}}, build_icons.py): tải một lần khi mở trang, nhỏ (~5 KB)
+    let ICONS = null;
+    /** gắn icon của từ e vào <img id>; từ không có icon (hoặc show=false) thì ẩn, không để khung trống */
+    function setIcon(id, e, show = true) {
+      const im = $(id), f = show && e && ICONS && ICONS[e.id];
+      if (f) { im.src = "assets/words/" + f + "?v=" + APP_VER; im.hidden = false; } else { im.hidden = true; im.removeAttribute("src"); }
+    }
+    fetch("assets/words/manifest.json?v=" + APP_VER).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      ICONS = (j && j.items) || {};
+      const s = state.session, e = s && currentId() && BY_ID.get(currentId());   // thẻ đang mở trước khi tải xong
+      if (e && !$("fc-scene").hidden) { setIcon("fc-icon", e, s.mode !== "reverse"); setIcon("fc-icon-b", e); }
+    }).catch(() => { ICONS = {}; });
     const ctxJson = (f) => fetch(`assets/${f}.json?v=` + APP_VER).then((r) => (r.ok ? r.json() : null)).then((j) => (j && j.w) || null).catch(() => null);
     function tsGlossLoad() {
       return glossLoad || (glossLoad = Promise.all([ctxJson("gloss"), ctxJson("ctxsyn"), ctxJson("cloze")]).then(([g, c, z]) => {
@@ -3325,7 +3349,7 @@
         b.addEventListener("click", () => tsPick(i)); box.appendChild(b);
       });
       const typed = !!it.answers; $("ts-form").hidden = !typed; $("ts-input").value = ""; $("ts-input").disabled = false; $("ts-input").removeAttribute("data-state");
-      $("ts-feedback").innerHTML = "";
+      $("ts-feedback").innerHTML = ""; setIcon("ts-icon", null);
       $("ts-submit").textContent = L("Nộp", "Submit"); $("ts-submit").disabled = true; $("ts-submit").dataset.step = "submit";
       $("test-panel").scrollTop = 0;
       if (typed && matchMedia("(hover: hover)").matches) $("ts-input").focus();
@@ -3377,6 +3401,7 @@
       const vi = exampleVi(e); const viHtml = vi && (ex || it.ctx) ? `<p class="text-muted-foreground">${escapeHtml(vi)}</p>` : "";
       const note = it.note ? `<p class="text-muted-foreground">${escapeHtml(it.note)}</p>` : "";
       const mem = T.cfg.score ? `<p class="text-muted-foreground">${escapeHtml(evText(applyReview(cardState(it.id), ok, TS_TYPES[it.type].rm, todayStr()).ev))}</p>` : `<p class="text-muted-foreground">${L("Chỉ luyện: điểm nhớ không đổi.", "Practice only: memory points don't change.")}</p>`;
+      setIcon("ts-icon", e);
       $("ts-feedback").innerHTML = head + whyHtml + senses + ex + viHtml + note + mem;
       tsCounter(s);
       $("ts-submit").textContent = s.idx + 1 < s.queue.length ? L("Tiếp", "Continue") : L("Xem kết quả", "See results"); $("ts-submit").disabled = false; $("ts-submit").dataset.step = "next"; $("ts-submit").focus();

@@ -136,3 +136,12 @@ Vấn đề: hỏi "nghĩa của từ" bằng một chùm đồng nghĩa không 
   2.422/2.506 câu có bộ cố định; 84 câu quá ngắn hoặc thiếu ngữ cảnh nên để trống và quay về chọn ngẫu nhiên. 954 KB, tải cùng gloss/ctxsyn.
 - App: `clozeOptions` dùng bộ cố định khi có (Điền câu và Tự ra đề), xáo mỗi lần hiện. Giải thích ✗ từng nhiễu bằng tiếng Anh, gắn nhãn
   Word-family / Look-alike / Collocation trap (bẫy nghĩa thì không gắn nhãn). Mở Điền câu sẽ tải trước `cloze.json`.
+
+## 10. v1.23.4: icon minh hoạ từ vựng (03/12)
+
+- Nguồn: bộ G03-word-icons (Project Cowork/Agent research/Visualize/G03-word-icons, emoji MIT/Apache-2.0, CREDITS.md chép kèm).
+  `build_icons.py` khớp slug của từ, chép icon thu về 128 px vào `assets/words/<chủ đề>/` + `manifest.json` {id: đường dẫn}.
+- Chỉ gắn khi icon đúng nghĩa của từ trong bộ: 154/175 từ khớp. Bỏ 21 mục đã xem từng hình (goal = khung thành nhưng nghĩa là mục tiêu,
+  wing (of building), captain = thuyền trưởng, tin = lon đồ hộp, ship/store/book/seal (v.)…). Từ trừu tượng không có icon.
+- Hiện ở mặt trước thẻ (88 px, trên chữ; không hiện ở chế độ Nghĩa → Từ) và mặt sau (48 px). Ở Tự ra đề và Gần nghĩa nhất, icon chỉ hiện
+  SAU khi trả lời để không lộ đáp án. Từ không có icon thì không có khung trống.
