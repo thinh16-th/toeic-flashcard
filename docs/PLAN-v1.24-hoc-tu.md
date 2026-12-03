@@ -50,6 +50,9 @@ Lệnh con:
 
 ## M1 — v1.24.0: Cổng + bài học tối thiểu
 
+> **Trạng thái 03/12/2026 [claude]: DONE_WITH_CONCERNS — đã ra v1.24.0.** Có: cổng (startSession/pickGroups/deckStats; Tự ra đề vẫn ra câu cho từ mới có bài học nhưng không tính điểm nhớ), cài đặt công tắc cổng + số từ mỗi bài (4/6/8), thẻ Bài học hôm nay + chuỗi Học → Ôn → Chơi, pha A (A1/A2/A4/A6), pha B 4 vòng (b1 nghĩa, b2 điền câu, b3 nghe chọn, b4 gõ), từ sai quay lại sau 3 câu, kết quả: không sai → Hũ 2, có sai → Hũ 1 hạn mai; lessonPick chống nhiễu bằng synRelated + tsPairMap; i18n VI/EN; kiểm tay 1280 và 390 (không tràn), không lỗi JS. **Hoãn:** hiệu ứng lò xo `lib/motion.js` + 8 sfx (mục 6), `docs/test/learn_core.test.js` (mục 7, mem_core vẫn xanh 19/19), kiểm iPhone Safari thật, A3/A5 và Choco (M2). Cổng chỉ áp cho từ có dữ liệu bài học (316 từ bộ High-frequency); từ khác vẫn vào thẻ mới như cũ.
+
+
 Đụng `index.html`, `docs/test/`, `docs/i18n`, `version.json`.
 
 1. **Dữ liệu và trạng thái**

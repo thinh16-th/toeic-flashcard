@@ -284,5 +284,7 @@
  "Hẹn giờ": "Timer",
  "Tính điểm nhớ": "Count memory points",
  "Phiên gần đây": "Recent sessions",
- "1–4: chọn · Enter: nộp, tiếp · R: nghe lại": "1–4: choose · Enter: submit, next · R: replay audio"
+ "1–4: chọn · Enter: nộp, tiếp · R: nghe lại": "1–4: choose · Enter: submit, next · R: replay audio",
+ "Học trước, chơi sau: từ mới có bài học chỉ vào hũ qua Học từ": "Learn first, play later: new words with a lesson enter the jars only through Learn",
+ "Số từ mỗi bài Học từ": "Words per Learn lesson"
 }
