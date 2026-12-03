@@ -1,0 +1,1202 @@
+{
+ "acceptance": {
+  "example": "This e-mail is being sent to all employees who have not yet signed the Faeber Electric Employee Handbook acceptance page.",
+  "kind": "email",
+  "graphic": false
+ },
+ "alternate (adj.)": {
+  "example": "For this issue, we will use our alternate printing service, Sklarr Press, to meet our tight delivery deadline.",
+  "kind": "list",
+  "graphic": false
+ },
+ "animated video": {
+  "example": "Effective July 20, employees will no longer have access to the Zipvid app for creating animated videos.",
+  "kind": "email",
+  "graphic": false
+ },
+ "architectural design": {
+  "example": "I am a documentary filmmaker working to tell the story of how Tottenton evolved from a decaying industrial town into a hub for environmentally responsible building initiatives and sustainable architectural design.",
+  "kind": "prose",
+  "graphic": false
+ },
+ "assigned": {
+  "example": "1 P.M. to 3 P.M. — Meet with assigned department head",
+  "kind": "schedule",
+  "graphic": true,
+  "doc": {
+   "title": "Onboarding Schedule for David Rein — May 6: Paper Work and Orientation",
+   "rows": [
+    [
+     "9 A.M. to noon",
+     "Complete documentation, benefits presentation, and enrollment"
+    ],
+    [
+     "Noon to 1 P.M.",
+     "Lunch"
+    ],
+    [
+     "1 P.M. to 3 P.M.",
+     "Meet with assigned department head"
+    ],
+    [
+     "3 P.M. to 5 P.M.",
+     "Meet with Information Systems staff for laptop and profile setup"
+    ]
+   ]
+  }
+ },
+ "automotive parts": {
+  "example": "Malik Fadel: automotive parts",
+  "kind": "list",
+  "graphic": true,
+  "doc": {
+   "title": "Our team members",
+   "rows": [
+    [
+     "Margaret Giordano",
+     "agricultural products"
+    ],
+    [
+     "Jonah Woodrow",
+     "household appliances"
+    ],
+    [
+     "Felicity Wong",
+     "precious stones"
+    ],
+    [
+     "Malik Fadel",
+     "automotive parts"
+    ]
+   ]
+  }
+ },
+ "awards ceremony": {
+  "example": "9:00–9:30 P.M. — Dessert and awards ceremony — Regal Ballroom",
+  "kind": "schedule",
+  "graphic": true,
+  "doc": {
+   "title": "ICVA Conference — Day 1 Schedule: Monday, 17 April",
+   "rows": [
+    [
+     "10:00–11:00 A.M.",
+     "Welcome and keynote address",
+     "Jahn Conference Hall"
+    ],
+    [
+     "11:15 A.M.–1:15 P.M.",
+     "Session 1: New Technologies",
+     "Breakout rooms, as assigned"
+    ],
+    [
+     "3:45–5:45 P.M.",
+     "Session 2: Quality Eye Care",
+     "Breakout rooms, as assigned"
+    ],
+    [
+     "7:30–9:00 P.M.",
+     "Dinner",
+     "Regal Ballroom"
+    ],
+    [
+     "9:00–9:30 P.M.",
+     "Dessert and awards ceremony",
+     "Regal Ballroom"
+    ]
+   ]
+  }
+ },
+ "beverage": {
+  "example": "Beverages, baked goods, and snacks",
+  "kind": "list",
+  "graphic": true,
+  "doc": {
+   "title": "The Repose Lounge — amenities",
+   "rows": [
+    [
+     "A private conference room for meetings and calls"
+    ],
+    [
+     "Printing and copying services"
+    ],
+    [
+     "Wi-Fi and charging stations"
+    ],
+    [
+     "Beverages, baked goods, and snacks"
+    ],
+    [
+     "A selection of current newspapers and magazines"
+    ]
+   ]
+  }
+ },
+ "breakout room": {
+  "example": "11:15 A.M.–1:15 P.M. — Session 1: New Technologies — Breakout rooms, as assigned",
+  "kind": "schedule",
+  "graphic": true,
+  "doc": {
+   "title": "ICVA Conference — Day 1 Schedule: Monday, 17 April",
+   "rows": [
+    [
+     "10:00–11:00 A.M.",
+     "Welcome and keynote address",
+     "Jahn Conference Hall"
+    ],
+    [
+     "11:15 A.M.–1:15 P.M.",
+     "Session 1: New Technologies",
+     "Breakout rooms, as assigned"
+    ],
+    [
+     "3:45–5:45 P.M.",
+     "Session 2: Quality Eye Care",
+     "Breakout rooms, as assigned"
+    ],
+    [
+     "7:30–9:00 P.M.",
+     "Dinner",
+     "Regal Ballroom"
+    ],
+    [
+     "9:00–9:30 P.M.",
+     "Dessert and awards ceremony",
+     "Regal Ballroom"
+    ]
+   ]
+  }
+ },
+ "buffet": {
+  "example": "Participate in the burger and hot dog buffet for $15 on-site.",
+  "kind": "form",
+  "graphic": false
+ },
+ "carve": {
+  "example": "Elegant salad bowls, serving utensils, cutting boards, and related items lovingly carved from salvaged, purified wood",
+  "kind": "table",
+  "graphic": true,
+  "doc": {
+   "title": "Sixth Annual Arts and Crafts Festival",
+   "rows": [
+    [
+     "Vendor",
+     "Booth",
+     "Description"
+    ],
+    [
+     "Great Woods Crafts",
+     "101",
+     "Elegant salad bowls, serving utensils, cutting boards, and related items lovingly carved from salvaged, purified wood"
+    ],
+    [
+     "Folding Designs",
+     "102",
+     "Stunning paper art items, such as jewelry, greeting cards, bookmarks, and wall hangings"
+    ],
+    [
+     "Fairy Dust Pottery",
+     "103",
+     "Whimsical but functional ceramic mugs, bowls, plates, and water pitchers"
+    ],
+    [
+     "Franny's Sensational Scents",
+     "104",
+     "Natural, organic soaps in different colors, scents, and textures, all infused with herbs and flowers harvested from our own garden"
+    ],
+    [
+     "Charmed Glass",
+     "105",
+     "Unique handmade earrings, necklaces, pins, and other wearable art created from glass"
+    ]
+   ]
+  }
+ },
+ "ceramic": {
+  "example": "Whimsical but functional ceramic mugs, bowls, plates, and water pitchers",
+  "kind": "table",
+  "graphic": true,
+  "doc": {
+   "title": "Sixth Annual Arts and Crafts Festival",
+   "rows": [
+    [
+     "Vendor",
+     "Booth",
+     "Description"
+    ],
+    [
+     "Great Woods Crafts",
+     "101",
+     "Elegant salad bowls, serving utensils, cutting boards, and related items lovingly carved from salvaged, purified wood"
+    ],
+    [
+     "Folding Designs",
+     "102",
+     "Stunning paper art items, such as jewelry, greeting cards, bookmarks, and wall hangings"
+    ],
+    [
+     "Fairy Dust Pottery",
+     "103",
+     "Whimsical but functional ceramic mugs, bowls, plates, and water pitchers"
+    ],
+    [
+     "Franny's Sensational Scents",
+     "104",
+     "Natural, organic soaps in different colors, scents, and textures, all infused with herbs and flowers harvested from our own garden"
+    ],
+    [
+     "Charmed Glass",
+     "105",
+     "Unique handmade earrings, necklaces, pins, and other wearable art created from glass"
+    ]
+   ]
+  }
+ },
+ "charity": {
+  "example": "In addition to the picture books he has outgrown, I also have some newer science fiction paperbacks in good condition, two first-edition classic novels inherited from my great-grandmother, and three cookbooks filled with recipes submitted by members of a charity I run.",
+  "kind": "prose",
+  "graphic": false
+ },
+ "comfort-plus seat": {
+  "example": "Trip 2: Los Angeles to New York — August 15 — One way, 1 adult, comfort-plus seat",
+  "kind": "list",
+  "graphic": true,
+  "doc": {
+   "title": "Your Travel Today — fare alerts",
+   "rows": [
+    [
+     "Trip 1: Seattle to Chicago — July 28 — One way, 1 adult, economy seat",
+     "Nomata Airlines",
+     "1 stop (Houston)",
+     "$315"
+    ],
+    [
+     "Trip 2: Los Angeles to New York — August 15 — One way, 1 adult, comfort-plus seat",
+     "Nomata Airlines",
+     "1 stop (Denver)",
+     "$385"
+    ],
+    [
+     "Trip 2: Los Angeles to New York — August 15 — One way, 1 adult, comfort-plus seat",
+     "Blue Range Airways",
+     "Nonstop",
+     "$376"
+    ]
+   ]
+  }
+ },
+ "community garden": {
+  "example": "Ogunsanya and Bolden Law Firm is hosting our annual art auction, with all proceeds going to building a community garden.",
+  "kind": "email",
+  "graphic": false
+ },
+ "compound": {
+  "example": "The price increases are driven by reduced supply in countries that produce the metal, coupled with increasing worldwide demand for and manufacturing of electronics, whose components are joined together with tin compounds.",
+  "kind": "prose",
+  "graphic": false
+ },
+ "confirmation e-mail": {
+  "example": "I received a confirmation e-mail on June 15 that my 4-cubic-foot cement mixer would be delivered one week ago from JJ's Home and Garden Suppliers.",
+  "kind": "email",
+  "graphic": false
+ },
+ "consumer analysis": {
+  "example": "Consumer analysis giant Exelrate will soon begin construction of its new headquarters in Toronto.",
+  "kind": "prose",
+  "graphic": false
+ },
+ "critical eye": {
+  "example": "Maintains a critical eye for detail and precision",
+  "kind": "list",
+  "graphic": false
+ },
+ "debut (v.)": {
+  "example": "The arts commission has asked our Gradey City Choir to debut a special piece of music in November, the oratorio By the Meadow by Gradey City's own Jeffrey Stolartz.",
+  "kind": "email",
+  "graphic": false
+ },
+ "decade": {
+  "example": "Family-owned and operated for over two decades!",
+  "kind": "invoice",
+  "graphic": false
+ },
+ "diner (restaurant)": {
+  "example": "April 11 | Meals | Breakfast at Eileen's Diner | $23.85",
+  "kind": "form",
+  "graphic": true,
+  "doc": {
+   "title": "Expense report — Maya Rodriguez",
+   "rows": [
+    [
+     "Date",
+     "Category",
+     "Description",
+     "Total"
+    ],
+    [
+     "April 10",
+     "Transportation",
+     "Taxi to Valley Road Bed and Breakfast",
+     "$31.00"
+    ],
+    [
+     "April 11",
+     "Transportation",
+     "Taxi to the Ivor Hotel and Conference Center",
+     "$22.50"
+    ],
+    [
+     "April 11",
+     "Meals",
+     "Breakfast at Eileen's Diner",
+     "$23.85"
+    ],
+    [
+     "April 11",
+     "Other",
+     "Conference Registration",
+     "$175.00"
+    ],
+    [
+     "April 11",
+     "Meals",
+     "Dinner at Antonio's",
+     "$48.67"
+    ]
+   ]
+  }
+ },
+ "emergency program": {
+  "example": "The highway supervisor oversees all tasks related to the construction and maintenance of road-related structures throughout Dora County, including creating work objectives for all emergency program activities.",
+  "kind": "ad",
+  "graphic": false
+ },
+ "environmentally responsible": {
+  "example": "I am a documentary filmmaker working to tell the story of how Tottenton evolved from a decaying industrial town into a hub for environmentally responsible building initiatives and sustainable architectural design.",
+  "kind": "prose",
+  "graphic": false
+ },
+ "examiner": {
+  "example": "After you have successfully completed all required steps, your flight examiner will submit your results for processing.",
+  "kind": "notice",
+  "graphic": false
+ },
+ "exclude": {
+  "example": "Excludes nationally televised games",
+  "kind": "ad",
+  "graphic": true,
+  "doc": {
+   "title": "TBC streaming plans",
+   "rows": [
+    [
+     "Platinum Plan",
+     "All live games, commercial-free • Stream all games and commentary • Watch on up to three devices • Includes nationally televised games",
+     "$29/month or $149/year"
+    ],
+    [
+     "TBC Gold Plan",
+     "Most live games, commercial-free • Stream games for any team • Watch on up to three devices • Excludes nationally televised games",
+     "$19/month or $99/year"
+    ],
+    [
+     "TBC Silver Plan",
+     "Most live games played by a team of your choice • Stream games played by your favorite TBC team • Watch on up to two devices • Includes commercials • Excludes nationally televised games",
+     "$9/month or $49/year"
+    ],
+    [
+     "TBC Copper Plan",
+     "TBC game highlights • Weekly replays of game highlights • Watch or download commentary shows • Includes commercials • Watch on one device",
+     "$5/month or $29/year"
+    ]
+   ]
+  }
+ },
+ "expect (v.)": {
+  "example": "Was the cost of the service what you expected? — 5",
+  "kind": "form",
+  "graphic": true,
+  "doc": {
+   "title": "Customer: Geraldine Hwang — Other Information",
+   "rows": [
+    [
+     "Was it easy to make an appointment?",
+     "1 (Poor)"
+    ],
+    [
+     "Did our staff follow your specific instructions?",
+     "5"
+    ],
+    [
+     "Did our staff provide information before the visit?",
+     "4"
+    ],
+    [
+     "Was the cost of the service what you expected?",
+     "5"
+    ]
+   ]
+  }
+ },
+ "fantastic": {
+  "example": "My stay at the Sleepy Time Hotel was fantastic.",
+  "kind": "review",
+  "graphic": false
+ },
+ "faulty": {
+  "example": "Test 477: Faulty Baum X33 main switch",
+  "kind": "form",
+  "graphic": true,
+  "doc": {
+   "title": "Konner Services Inspection and Repair Report — Machine: Quinar 5000",
+   "rows": [
+    [
+     "Test 102",
+     "Acceptable"
+    ],
+    [
+     "Test 393",
+     "Cleaning needed"
+    ],
+    [
+     "Test 477",
+     "Faulty Baum X33 main switch"
+    ],
+    [
+     "Test 488",
+     "Worn belts and hoses"
+    ],
+    [
+     "Fluid levels",
+     "Good"
+    ],
+    [
+     "Gauges",
+     "Good"
+    ]
+   ]
+  }
+ },
+ "favorite": {
+  "example": "Stream games played by your favorite TBC team",
+  "kind": "ad",
+  "graphic": true,
+  "doc": {
+   "title": "TBC streaming plans",
+   "rows": [
+    [
+     "Platinum Plan",
+     "All live games, commercial-free • Stream all games and commentary • Watch on up to three devices • Includes nationally televised games",
+     "$29/month or $149/year"
+    ],
+    [
+     "TBC Gold Plan",
+     "Most live games, commercial-free • Stream games for any team • Watch on up to three devices • Excludes nationally televised games",
+     "$19/month or $99/year"
+    ],
+    [
+     "TBC Silver Plan",
+     "Most live games played by a team of your choice • Stream games played by your favorite TBC team • Watch on up to two devices • Includes commercials • Excludes nationally televised games",
+     "$9/month or $49/year"
+    ],
+    [
+     "TBC Copper Plan",
+     "TBC game highlights • Weekly replays of game highlights • Watch or download commentary shows • Includes commercials • Watch on one device",
+     "$5/month or $29/year"
+    ]
+   ]
+  }
+ },
+ "figure out": {
+  "example": "I made an online booking for a two-night stay at your hotel for this upcoming Friday, August 19, but I cannot figure out how to get to the hotel once I'm in Charlesville.",
+  "kind": "email",
+  "graphic": false
+ },
+ "fluid level": {
+  "example": "Fluid levels: Good",
+  "kind": "form",
+  "graphic": true,
+  "doc": {
+   "title": "Konner Services Inspection and Repair Report — Machine: Quinar 5000",
+   "rows": [
+    [
+     "Test 102",
+     "Acceptable"
+    ],
+    [
+     "Test 393",
+     "Cleaning needed"
+    ],
+    [
+     "Test 477",
+     "Faulty Baum X33 main switch"
+    ],
+    [
+     "Test 488",
+     "Worn belts and hoses"
+    ],
+    [
+     "Fluid levels",
+     "Good"
+    ],
+    [
+     "Gauges",
+     "Good"
+    ]
+   ]
+  }
+ },
+ "front entrance": {
+  "example": "From the staff parking area, you will find a walkway that leads around the side of the building to our front entrance.",
+  "kind": "notice",
+  "graphic": false
+ },
+ "frozen foods": {
+  "example": "Vimalo Brands, the large consumer goods company that markets popular nutritional-support and personal-care products, including Powerburst breakfast drinks and Honeysoft soaps and lotions, will soon offer something new for its customers: frozen foods.",
+  "kind": "prose",
+  "graphic": false
+ },
+ "green spaces": {
+  "example": "We have planned a fabulous night of food and fun in support of Portland Friends of the Wild, a nonprofit environmental organization working to preserve our city's parks and green spaces since 1981.",
+  "kind": "notice",
+  "graphic": false
+ },
+ "handmade": {
+  "example": "Unique handmade earrings, necklaces, pins, and other wearable art created from glass",
+  "kind": "table",
+  "graphic": true,
+  "doc": {
+   "title": "Sixth Annual Arts and Crafts Festival",
+   "rows": [
+    [
+     "Vendor",
+     "Booth",
+     "Description"
+    ],
+    [
+     "Great Woods Crafts",
+     "101",
+     "Elegant salad bowls, serving utensils, cutting boards, and related items lovingly carved from salvaged, purified wood"
+    ],
+    [
+     "Folding Designs",
+     "102",
+     "Stunning paper art items, such as jewelry, greeting cards, bookmarks, and wall hangings"
+    ],
+    [
+     "Fairy Dust Pottery",
+     "103",
+     "Whimsical but functional ceramic mugs, bowls, plates, and water pitchers"
+    ],
+    [
+     "Franny's Sensational Scents",
+     "104",
+     "Natural, organic soaps in different colors, scents, and textures, all infused with herbs and flowers harvested from our own garden"
+    ],
+    [
+     "Charmed Glass",
+     "105",
+     "Unique handmade earrings, necklaces, pins, and other wearable art created from glass"
+    ]
+   ]
+  }
+ },
+ "horticultural": {
+  "example": "The leaders and members of the Alamito Botanical Society cordially invite the public to attend its educational lectures, held at the horticultural department of Marfa Community College.",
+  "kind": "notice",
+  "graphic": false
+ },
+ "hose": {
+  "example": "Test 488: Worn belts and hoses",
+  "kind": "form",
+  "graphic": true,
+  "doc": {
+   "title": "Konner Services Inspection and Repair Report — Machine: Quinar 5000",
+   "rows": [
+    [
+     "Test 102",
+     "Acceptable"
+    ],
+    [
+     "Test 393",
+     "Cleaning needed"
+    ],
+    [
+     "Test 477",
+     "Faulty Baum X33 main switch"
+    ],
+    [
+     "Test 488",
+     "Worn belts and hoses"
+    ],
+    [
+     "Fluid levels",
+     "Good"
+    ],
+    [
+     "Gauges",
+     "Good"
+    ]
+   ]
+  }
+ },
+ "infused": {
+  "example": "Natural, organic soaps in different colors, scents, and textures, all infused with herbs and flowers harvested from our own garden",
+  "kind": "table",
+  "graphic": true,
+  "doc": {
+   "title": "Sixth Annual Arts and Crafts Festival",
+   "rows": [
+    [
+     "Vendor",
+     "Booth",
+     "Description"
+    ],
+    [
+     "Great Woods Crafts",
+     "101",
+     "Elegant salad bowls, serving utensils, cutting boards, and related items lovingly carved from salvaged, purified wood"
+    ],
+    [
+     "Folding Designs",
+     "102",
+     "Stunning paper art items, such as jewelry, greeting cards, bookmarks, and wall hangings"
+    ],
+    [
+     "Fairy Dust Pottery",
+     "103",
+     "Whimsical but functional ceramic mugs, bowls, plates, and water pitchers"
+    ],
+    [
+     "Franny's Sensational Scents",
+     "104",
+     "Natural, organic soaps in different colors, scents, and textures, all infused with herbs and flowers harvested from our own garden"
+    ],
+    [
+     "Charmed Glass",
+     "105",
+     "Unique handmade earrings, necklaces, pins, and other wearable art created from glass"
+    ]
+   ]
+  }
+ },
+ "introductory session": {
+  "example": "We offer a single introductory session for $329 per hour.",
+  "kind": "ad",
+  "graphic": false
+ },
+ "keynote address": {
+  "example": "10:00–11:00 A.M. — Welcome and keynote address — Jahn Conference Hall",
+  "kind": "schedule",
+  "graphic": true,
+  "doc": {
+   "title": "ICVA Conference — Day 1 Schedule: Monday, 17 April",
+   "rows": [
+    [
+     "10:00–11:00 A.M.",
+     "Welcome and keynote address",
+     "Jahn Conference Hall"
+    ],
+    [
+     "11:15 A.M.–1:15 P.M.",
+     "Session 1: New Technologies",
+     "Breakout rooms, as assigned"
+    ],
+    [
+     "3:45–5:45 P.M.",
+     "Session 2: Quality Eye Care",
+     "Breakout rooms, as assigned"
+    ],
+    [
+     "7:30–9:00 P.M.",
+     "Dinner",
+     "Regal Ballroom"
+    ],
+    [
+     "9:00–9:30 P.M.",
+     "Dessert and awards ceremony",
+     "Regal Ballroom"
+    ]
+   ]
+  }
+ },
+ "layout": {
+  "example": "We've gotten approval to increase the budget so that Mark Janskee's team can work overtime to review the pages with special layout components, in particular multiple photographs arranged in a photomontage.",
+  "kind": "list",
+  "graphic": false
+ },
+ "main switch": {
+  "example": "Test 477: Faulty Baum X33 main switch",
+  "kind": "form",
+  "graphic": true,
+  "doc": {
+   "title": "Konner Services Inspection and Repair Report — Machine: Quinar 5000",
+   "rows": [
+    [
+     "Test 102",
+     "Acceptable"
+    ],
+    [
+     "Test 393",
+     "Cleaning needed"
+    ],
+    [
+     "Test 477",
+     "Faulty Baum X33 main switch"
+    ],
+    [
+     "Test 488",
+     "Worn belts and hoses"
+    ],
+    [
+     "Fluid levels",
+     "Good"
+    ],
+    [
+     "Gauges",
+     "Good"
+    ]
+   ]
+  }
+ },
+ "malfunctioning": {
+  "example": "The technician cleaned the machinery and replaced the malfunctioning switch.",
+  "kind": "form",
+  "graphic": false
+ },
+ "mixed-media": {
+  "example": "This popular exhibit showcases contemporary works by local artists in various media, including oil and watercolor paintings, photographs, fiber art, and mixed-media works.",
+  "kind": "notice",
+  "graphic": false
+ },
+ "mobile app": {
+  "example": "As you all know, to coincide with the upcoming launch of the restaurant's new menu, we have made several changes to our mobile app.",
+  "kind": "email",
+  "graphic": false
+ },
+ "oratorio": {
+  "example": "The arts commission has asked our Gradey City Choir to debut a special piece of music in November, the oratorio By the Meadow by Gradey City's own Jeffrey Stolartz.",
+  "kind": "email",
+  "graphic": false
+ },
+ "outline (v.)": {
+  "example": "In response to residents' concerns about conditions on the hiking paths at East Core Park, the Hale City Parks Department offers an explanation and an outline of its plans for trail upkeep.",
+  "kind": "prose",
+  "graphic": false
+ },
+ "photomontage": {
+  "example": "We've gotten approval to increase the budget so that Mark Janskee's team can work overtime to review the pages with special layout components, in particular multiple photographs arranged in a photomontage.",
+  "kind": "list",
+  "graphic": false
+ },
+ "printing service": {
+  "example": "For this issue, we will use our alternate printing service, Sklarr Press, to meet our tight delivery deadline.",
+  "kind": "list",
+  "graphic": false
+ },
+ "profile setup": {
+  "example": "3 P.M. to 5 P.M. — Meet with Information Systems staff for laptop and profile setup",
+  "kind": "schedule",
+  "graphic": true,
+  "doc": {
+   "title": "Onboarding Schedule for David Rein — May 6: Paper Work and Orientation",
+   "rows": [
+    [
+     "9 A.M. to noon",
+     "Complete documentation, benefits presentation, and enrollment"
+    ],
+    [
+     "Noon to 1 P.M.",
+     "Lunch"
+    ],
+    [
+     "1 P.M. to 3 P.M.",
+     "Meet with assigned department head"
+    ],
+    [
+     "3 P.M. to 5 P.M.",
+     "Meet with Information Systems staff for laptop and profile setup"
+    ]
+   ]
+  }
+ },
+ "pruning shears": {
+  "example": "Jason Skoda, resident of the adjacent East Heights neighborhood, for lending his power trimmer, pruning shears, and rakes to our crew of volunteers",
+  "kind": "list",
+  "graphic": false
+ },
+ "rake": {
+  "example": "Jason Skoda, resident of the adjacent East Heights neighborhood, for lending his power trimmer, pruning shears, and rakes to our crew of volunteers",
+  "kind": "list",
+  "graphic": false
+ },
+ "relocate": {
+  "example": "Exelrate Relocates Main Office TORONTO (3 July)—Consumer analysis giant Exelrate will soon begin construction of its new headquarters in Toronto.",
+  "kind": "prose",
+  "graphic": false
+ },
+ "reorder": {
+  "example": "Subject: Reorder",
+  "kind": "email",
+  "graphic": true,
+  "doc": {
+   "title": "E-mail",
+   "rows": [
+    [
+     "To:",
+     "Michael Cheung <mcheung@stickersbeyours.com>"
+    ],
+    [
+     "From:",
+     "Janice Bledstone <jbledstone@nickbeatsband.com>"
+    ],
+    [
+     "Date:",
+     "August 4"
+    ],
+    [
+     "Subject:",
+     "Reorder"
+    ]
+   ]
+  }
+ },
+ "replay (n.)": {
+  "example": "Weekly replays of game highlights",
+  "kind": "ad",
+  "graphic": true,
+  "doc": {
+   "title": "TBC streaming plans",
+   "rows": [
+    [
+     "Platinum Plan",
+     "All live games, commercial-free • Stream all games and commentary • Watch on up to three devices • Includes nationally televised games",
+     "$29/month or $149/year"
+    ],
+    [
+     "TBC Gold Plan",
+     "Most live games, commercial-free • Stream games for any team • Watch on up to three devices • Excludes nationally televised games",
+     "$19/month or $99/year"
+    ],
+    [
+     "TBC Silver Plan",
+     "Most live games played by a team of your choice • Stream games played by your favorite TBC team • Watch on up to two devices • Includes commercials • Excludes nationally televised games",
+     "$9/month or $49/year"
+    ],
+    [
+     "TBC Copper Plan",
+     "TBC game highlights • Weekly replays of game highlights • Watch or download commentary shows • Includes commercials • Watch on one device",
+     "$5/month or $29/year"
+    ]
+   ]
+  }
+ },
+ "salvaged": {
+  "example": "Elegant salad bowls, serving utensils, cutting boards, and related items lovingly carved from salvaged, purified wood",
+  "kind": "table",
+  "graphic": true,
+  "doc": {
+   "title": "Sixth Annual Arts and Crafts Festival",
+   "rows": [
+    [
+     "Vendor",
+     "Booth",
+     "Description"
+    ],
+    [
+     "Great Woods Crafts",
+     "101",
+     "Elegant salad bowls, serving utensils, cutting boards, and related items lovingly carved from salvaged, purified wood"
+    ],
+    [
+     "Folding Designs",
+     "102",
+     "Stunning paper art items, such as jewelry, greeting cards, bookmarks, and wall hangings"
+    ],
+    [
+     "Fairy Dust Pottery",
+     "103",
+     "Whimsical but functional ceramic mugs, bowls, plates, and water pitchers"
+    ],
+    [
+     "Franny's Sensational Scents",
+     "104",
+     "Natural, organic soaps in different colors, scents, and textures, all infused with herbs and flowers harvested from our own garden"
+    ],
+    [
+     "Charmed Glass",
+     "105",
+     "Unique handmade earrings, necklaces, pins, and other wearable art created from glass"
+    ]
+   ]
+  }
+ },
+ "scent": {
+  "example": "Natural, organic soaps in different colors, scents, and textures, all infused with herbs and flowers harvested from our own garden",
+  "kind": "table",
+  "graphic": true,
+  "doc": {
+   "title": "Sixth Annual Arts and Crafts Festival",
+   "rows": [
+    [
+     "Vendor",
+     "Booth",
+     "Description"
+    ],
+    [
+     "Great Woods Crafts",
+     "101",
+     "Elegant salad bowls, serving utensils, cutting boards, and related items lovingly carved from salvaged, purified wood"
+    ],
+    [
+     "Folding Designs",
+     "102",
+     "Stunning paper art items, such as jewelry, greeting cards, bookmarks, and wall hangings"
+    ],
+    [
+     "Fairy Dust Pottery",
+     "103",
+     "Whimsical but functional ceramic mugs, bowls, plates, and water pitchers"
+    ],
+    [
+     "Franny's Sensational Scents",
+     "104",
+     "Natural, organic soaps in different colors, scents, and textures, all infused with herbs and flowers harvested from our own garden"
+    ],
+    [
+     "Charmed Glass",
+     "105",
+     "Unique handmade earrings, necklaces, pins, and other wearable art created from glass"
+    ]
+   ]
+  }
+ },
+ "session": {
+  "example": "3:45–5:45 P.M. — Session 2: Quality Eye Care — Breakout rooms, as assigned",
+  "kind": "schedule",
+  "graphic": true,
+  "doc": {
+   "title": "ICVA Conference — Day 1 Schedule: Monday, 17 April",
+   "rows": [
+    [
+     "10:00–11:00 A.M.",
+     "Welcome and keynote address",
+     "Jahn Conference Hall"
+    ],
+    [
+     "11:15 A.M.–1:15 P.M.",
+     "Session 1: New Technologies",
+     "Breakout rooms, as assigned"
+    ],
+    [
+     "3:45–5:45 P.M.",
+     "Session 2: Quality Eye Care",
+     "Breakout rooms, as assigned"
+    ],
+    [
+     "7:30–9:00 P.M.",
+     "Dinner",
+     "Regal Ballroom"
+    ],
+    [
+     "9:00–9:30 P.M.",
+     "Dessert and awards ceremony",
+     "Regal Ballroom"
+    ]
+   ]
+  }
+ },
+ "strictly": {
+  "example": "Graphic design or related experience is a plus but not strictly necessary.",
+  "kind": "ad",
+  "graphic": false
+ },
+ "striped": {
+  "example": "1035 | Tour Bus | The group's famous striped bus | $2.99",
+  "kind": "table",
+  "graphic": true,
+  "doc": {
+   "title": "Nick Beats Vinyl Stickers",
+   "rows": [
+    [
+     "Item Number",
+     "Sticker Name",
+     "Description",
+     "Retail Price"
+    ],
+    [
+     "1022",
+     "Signed Drum Set",
+     "Matt Grimm's drum set and signature",
+     "$1.99"
+    ],
+    [
+     "1028",
+     "Portrait Shots",
+     "Collage showing all five musicians",
+     "$2.25"
+    ],
+    [
+     "1035",
+     "Tour Bus",
+     "The group's famous striped bus",
+     "$2.99"
+    ],
+    [
+     "1042",
+     "Album Cover",
+     "Cover art from Laurel in Love",
+     "$3.45"
+    ],
+    [
+     "1056",
+     "Nick Beats Band",
+     "The group's logo and name in flaming colors",
+     "$4.99"
+    ]
+   ]
+  }
+ },
+ "through (date)": {
+  "example": "This offer is valid only at our Smithville and Parkertown locations through August 31.",
+  "kind": "ad",
+  "graphic": false
+ },
+ "tidy up": {
+  "example": "The ideal service for anyone who hosts guests but does not have time to tidy up beforehand.",
+  "kind": "ad",
+  "graphic": false
+ },
+ "tight (deadline)": {
+  "example": "For this issue, we will use our alternate printing service, Sklarr Press, to meet our tight delivery deadline.",
+  "kind": "list",
+  "graphic": false
+ },
+ "trail upkeep": {
+  "example": "In response to residents' concerns about conditions on the hiking paths at East Core Park, the Hale City Parks Department offers an explanation and an outline of its plans for trail upkeep.",
+  "kind": "prose",
+  "graphic": false
+ },
+ "under pressure": {
+  "example": "Consistently meets deadlines and can flourish under pressure",
+  "kind": "list",
+  "graphic": false
+ },
+ "valid for": {
+  "example": "Repose Lounge passes are available for $180 and are valid for one year from the date of purchase.",
+  "kind": "ad",
+  "graphic": false
+ },
+ "vat": {
+  "example": "Subtotal — £36.25 VAT — £7.25 Total — £43.50",
+  "kind": "invoice",
+  "graphic": true,
+  "doc": {
+   "title": "Order Number: 19842 — Fabric Samples",
+   "rows": [
+    [
+     "Cambridge",
+     "x1",
+     "£8.00"
+    ],
+    [
+     "Shipping",
+     "",
+     "£4.25"
+    ],
+    [
+     "Subtotal",
+     "",
+     "£36.25"
+    ],
+    [
+     "VAT",
+     "",
+     "£7.25"
+    ],
+    [
+     "Total",
+     "",
+     "£43.50"
+    ]
+   ]
+  }
+ },
+ "whimsical": {
+  "example": "Whimsical but functional ceramic mugs, bowls, plates, and water pitchers",
+  "kind": "table",
+  "graphic": true,
+  "doc": {
+   "title": "Sixth Annual Arts and Crafts Festival",
+   "rows": [
+    [
+     "Vendor",
+     "Booth",
+     "Description"
+    ],
+    [
+     "Great Woods Crafts",
+     "101",
+     "Elegant salad bowls, serving utensils, cutting boards, and related items lovingly carved from salvaged, purified wood"
+    ],
+    [
+     "Folding Designs",
+     "102",
+     "Stunning paper art items, such as jewelry, greeting cards, bookmarks, and wall hangings"
+    ],
+    [
+     "Fairy Dust Pottery",
+     "103",
+     "Whimsical but functional ceramic mugs, bowls, plates, and water pitchers"
+    ],
+    [
+     "Franny's Sensational Scents",
+     "104",
+     "Natural, organic soaps in different colors, scents, and textures, all infused with herbs and flowers harvested from our own garden"
+    ],
+    [
+     "Charmed Glass",
+     "105",
+     "Unique handmade earrings, necklaces, pins, and other wearable art created from glass"
+    ]
+   ]
+  }
+ },
+ "wilderness": {
+  "example": "With significant clearance from the ground and strong stabilization to protect from bumps, the Nibora XC-35 offers a smooth ride even on the roughest terrain and will give you the confidence to take it on any wilderness adventure.",
+  "kind": "ad",
+  "graphic": false
+ },
+ "worn": {
+  "example": "Test 488: Worn belts and hoses",
+  "kind": "form",
+  "graphic": true,
+  "doc": {
+   "title": "Konner Services Inspection and Repair Report — Machine: Quinar 5000",
+   "rows": [
+    [
+     "Test 102",
+     "Acceptable"
+    ],
+    [
+     "Test 393",
+     "Cleaning needed"
+    ],
+    [
+     "Test 477",
+     "Faulty Baum X33 main switch"
+    ],
+    [
+     "Test 488",
+     "Worn belts and hoses"
+    ],
+    [
+     "Fluid levels",
+     "Good"
+    ],
+    [
+     "Gauges",
+     "Good"
+    ]
+   ]
+  }
+ }
+}

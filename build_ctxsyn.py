@@ -10,11 +10,12 @@ câu, DUYỆT (subagent đọc câu) ra ctxsyn_review.json, sửa tay được:
   ok  = đồng nghĩa thay được đúng chữ token trong câu (đã chia đúng dạng của token), tối đa 3
   bad = đáp án nhiễu: ưu tiên nghĩa KHÁC của chính từ đó (bẫy kiểu Part 7), chắc chắn sai trong câu, đã chia dạng
   vi/en = giải thích chỉ chữ manh mối trong câu
+  use = {đáp án nhiễu: vì sao sai (tiếng Anh): nghĩa đó dùng ở ngữ cảnh nào + ví dụ / sai ngữ pháp, collocation / câu thiếu tự nhiên}
   ok rỗng = câu không có đồng nghĩa thay được → không ra câu đồng nghĩa cho từ này.
 
 Bước:
   python build_ctxsyn.py --export DIR   ghi DIR/syn_*.json: {id, word, token, syn, example}
-  python build_ctxsyn.py                ghi assets/ctxsyn.json = {"w": {id: [[ok...], [bad...], vi, en]}}
+  python build_ctxsyn.py                ghi assets/ctxsyn.json = {"w": {id: [[ok...], [bad...], vi, en, {bad: vì_sao_sai}?]}}
 Cột đồng nghĩa gốc (thẻ học) giữ nguyên; app chỉ dùng ctxsyn cho câu hỏi đặt trong câu.
 """
 from __future__ import annotations
@@ -90,7 +91,9 @@ def apply() -> None:
         bad = [x for x in clean(r.get("bad"), it["token"]) if x.lower() not in {o.lower() for o in ok}]
         if not ok:
             continue
-        res[it["id"]] = [ok, bad, str(r.get("vi") or "").strip(), str(r.get("en") or "").strip()]
+        use = {b: str(n).strip() for b, n in (r.get("use") or {}).items() if b in bad and str(n).strip()}
+        en = str(r.get("en") or "").strip()   # app hiện giải thích tiếng Anh; bản vi chỉ ghi khi thiếu en (giữ trong file duyệt)
+        res[it["id"]] = [ok, bad, "" if en else str(r.get("vi") or "").strip(), en] + ([use] if use else [])
         quiz += len(bad) >= 3
     OUT.write_text(json.dumps({"_src": "per-sentence synonyms reviewed against each TOEIC example", "w": res}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(res)} câu có đồng nghĩa theo câu, {quiz} câu đủ 3 đáp án nhiễu · {OUT.stat().st_size // 1024} KB")

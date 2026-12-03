@@ -110,3 +110,17 @@ Vấn đề: hỏi "nghĩa của từ" bằng một chùm đồng nghĩa không 
   tiêu đề); `.q-stem` đề 14px/1.5 đậm 500; `.q-fb` phần phản hồi 14px/1.6 cùng cấu trúc (kết quả · giải thích nghiêng · đồng nghĩa ·
   điểm nhớ). Tự ra đề: câu nằm trên đề như Gần nghĩa nhất. Nút đáp án sau khi trả lời không còn bị basecoat làm mờ 50%: đúng/sai rõ
   viền màu, đáp án khác nhạt đi.
+
+## 8. v1.23.2: giải thích từng lựa chọn, câu ví dụ bị cắt (03/12)
+
+- **Giải thích bằng tiếng Anh, cho TỪNG lựa chọn** (góp ý user): sau khi trả lời hiện ✓ đáp án đúng + chữ manh mối trong câu, rồi
+  ✗ mỗi đáp án sai một dòng nêu đúng lý do: nghĩa đó dùng ở ngữ cảnh nào (kèm ví dụ ngắn), sai ngữ pháp/collocation, hoặc câu thành
+  thiếu tự nhiên. Áp dụng cho Tự ra đề và Gần nghĩa nhất (`optLinesHtml`).
+  - Nghĩa trong ngữ cảnh: `gloss_review.json` thêm `use` {chỉ số nghĩa sai: "Used when …, e.g. '…'"} (1.564 ghi chú, 3 lô subagent);
+    bỏ 11 nghĩa WordNet là tên người (Wood = Natalie Wood…).
+  - Đồng nghĩa trong câu: `ctxsyn_review.json` thêm `use` {đáp án nhiễu: vì sao sai} (9.850 ghi chú, 12 lô); bỏ 3 nhiễu gần đúng
+    (excellent/high-quality, personally/in person, embed/insert); sửa đáp án sai của *entrance ticket*.
+  - Định nghĩa / Điền câu: đáp án sai là từ khác trong bộ → app tự ghi "This defines 'X', as in: <câu ETS của X>" / "X means '…', e.g. …".
+  - Asset chỉ giữ giải thích tiếng Anh (bản vi vẫn trong file duyệt): ctxsyn.json 1,47 MB (≈ 484 KB gzip), gloss.json 572 KB (≈ 173 KB gzip).
+- **Câu ví dụ bị cắt mất từ khoá** (71 từ, vd fantastic, hose, rake): sửa ở `build_vocab.py` + `vocab_example_fix.json`, chi tiết và
+  phần gom cho đồ họa bài học ở `docs/BACKLOG-do-hoa-bai-hoc.md`. 68 từ trong số đó vào được Đồng nghĩa trong câu, 7 từ vào Nghĩa trong ngữ cảnh.

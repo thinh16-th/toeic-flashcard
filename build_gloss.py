@@ -10,9 +10,9 @@ dùng thẳng; bản duyệt nằm ở gloss_review.json (sửa tay được, nh
 
 Bước:
   python build_gloss.py --export DIR   ghi DIR/cand_*.json: {id, word, pos, syn, example, g:[gloss...]}
-  (duyệt → gloss_review.json = {id: {"ok": i | -1, "bad": [j, ...], "vi": "...", "en": "..."}}; i, j là chỉ số trong g;
-   vi/en = giải thích chỉ ra chữ manh mối trong câu, hiện sau khi trả lời)
-  python build_gloss.py                ghi assets/gloss.json = {"_src", "w": {id: [gloss_đúng, [gloss_sai...], giải_thích_vi, giải_thích_en]}}
+  (duyệt → gloss_review.json = {id: {"ok": i | -1, "bad": [j, ...], "vi": "...", "en": "...", "use": {j: "..."}}}; i, j là chỉ số trong g;
+   vi/en = giải thích chỉ ra chữ manh mối trong câu, hiện sau khi trả lời; use = nghĩa sai j dùng trong ngữ cảnh nào (tiếng Anh, có ví dụ))
+  python build_gloss.py                ghi assets/gloss.json = {"_src", "w": {id: [gloss_đúng, [gloss_sai...], giải_thích_vi, giải_thích_en, {gloss_sai: dùng_khi}?]}}
 App tải assets/gloss.json khi mở Tự ra đề (fetch, không nhúng vào index.html).
 
 Cần: pip install nltk && python -c "import nltk; nltk.download('wordnet')"
@@ -92,7 +92,9 @@ def apply() -> None:
         if not r or not g or not isinstance(r.get("ok"), int) or not 0 <= r["ok"] < len(g):
             continue
         bad = [g[j] for j in r.get("bad", []) if isinstance(j, int) and 0 <= j < len(g) and j != r["ok"]]
-        res[e["id"]] = [g[r["ok"]], bad, str(r.get("vi") or "").strip(), str(r.get("en") or "").strip()]
+        use = {g[int(j)]: str(n).strip() for j, n in (r.get("use") or {}).items() if str(j).isdigit() and int(j) < len(g) and g[int(j)] in bad and str(n).strip()}
+        en = str(r.get("en") or "").strip()   # app hiện giải thích tiếng Anh; bản vi chỉ ghi khi thiếu en (giữ trong file duyệt)
+        res[e["id"]] = [g[r["ok"]], bad, "" if en else str(r.get("vi") or "").strip(), en] + ([use] if use else [])
         ctx += len(bad) >= 2
     data = {"_src": "WordNet 3.0, Princeton University (wordnet.princeton.edu), WordNet License; sense picked per TOEIC example sentence", "w": res}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

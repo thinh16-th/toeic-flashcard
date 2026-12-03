@@ -34,6 +34,7 @@ HF_XLSX = SRC / "High_Freq_316.xlsx"
 TESTS = [SRC / f"Boost_Vocab_TOEIC_Reading_TEST{i}.docx" for i in range(1, 11)]
 OUT_JSON = HERE / "vocab.json"
 EX_VI = HERE / "vocab_example_vi.json"  # bản dịch tiếng Việt câu ví dụ: {id: {en, vi}}; câu tiếng Anh đổi thì bỏ bản dịch cũ
+EX_FIX = HERE / "vocab_example_fix.json"  # câu ví dụ sửa tay (bài dạng bảng/lịch trình bị cắt mất từ khoá): {id: {example, kind, graphic, doc?}}; câu phải là đoạn nguyên văn trong bài và chứa từ khoá
 ENRICH = HERE / "vocab_enrich.json"   # lớp hiệu đính: loại từ, nghĩa tách theo loại từ, topic, IPA Mỹ (sửa tay được)
 OUT_HTML = HERE / "index.html"
 
@@ -99,15 +100,69 @@ def split_sentences(text: str) -> list[str]:
     return out
 
 
-def pick_example(cands: list[tuple[int, str]]) -> str:
-    """cands: (test_no, sentence). Ưu tiên câu ≤ EXAMPLE_MAX, độ dài gần 110; hết thì cắt câu ngắn nhất."""
+# ranh giới đoạn trong bài dạng bảng / lịch trình / danh sách (không có dấu chấm câu nên split_sentences không tách được)
+SEG_RE = re.compile(r"\s*(?:\s\|\s|•|\s[—–]\s|(?<=[.!?:;])\s+)\s*")
+
+
+def window_around(s: str, rx: re.Pattern) -> str:
+    """Đoạn ngắn chứa từ khoá trong một 'câu' quá dài (bài dạng bảng): ghép các đoạn kề quanh chỗ khớp tới ~EXAMPLE_MAX."""
+    m = rx.search(s)
+    if not m:
+        return ""
+    cuts = [0] + [x.end() for x in SEG_RE.finditer(s)] + [len(s)]
+    i = max(j for j in range(len(cuts) - 1) if cuts[j] <= m.start())          # đoạn chứa chỗ khớp
+    a, b = cuts[i], next(c for c in cuts if c >= m.end())
+    while b - a < 70:                                                            # đoạn quá ngắn ("Labor charges: 2.5"): mở rộng
+        right = next((c for c in cuts if c > b), None)
+        left = max((c for c in cuts if c < a), default=None)
+        if right is not None and right - a <= EXAMPLE_MAX:
+            b = right
+        elif left is not None and b - left <= EXAMPLE_MAX:
+            a = left
+        else:
+            break
+    mid_a = mid_b = False
+    if b - a > EXAMPLE_MAX:                                                      # đoạn vẫn dài: cắt theo chữ quanh chỗ khớp
+        na = max(a, m.start() - EXAMPLE_MAX // 2); mid_a, a = na > a, na
+        nb = min(b, a + EXAMPLE_MAX); mid_b, b = nb < b, nb
+    seg = s[a:b]
+    if mid_a:
+        seg = seg.split(" ", 1)[-1]
+    if mid_b:
+        seg = seg.rsplit(" ", 1)[0]
+    out = re.sub(r"^[\s|•—–:;,]+|[\s|•—–:;,]+$", "", seg)
+    return ("…" if mid_a else "") + out + ("…" if mid_b else "")
+
+
+def pick_example(cands: list[tuple[int, str]], rx: re.Pattern | None = None) -> str:
+    """cands: (test_no, sentence). Ưu tiên câu ≤ EXAMPLE_MAX, độ dài gần 110; hết thì cắt câu ngắn nhất.
+    Cắt đầu câu mà làm mất từ khoá (bài dạng bảng) thì lấy đoạn quanh từ khoá (window_around)."""
     if not cands:
         return ""
     ok = [s for _, s in cands if len(s) <= EXAMPLE_MAX]
     if ok:
         return min(ok, key=lambda s: abs(len(s) - 110))
     s = min((s for _, s in cands), key=len)
-    return s[: EXAMPLE_MAX - 1].rsplit(" ", 1)[0] + "…"
+    cut = s[: EXAMPLE_MAX - 1].rsplit(" ", 1)[0] + "…"
+    if rx is None or rx.search(cut):
+        return cut
+    w = [x for x in (window_around(c, rx) for _, c in cands) if x]
+    return min(w, key=lambda x: abs(len(x) - 110)) if w else cut
+
+
+def apply_example_fix(entries, cands) -> int:
+    """Ghi đè câu ví dụ bằng vocab_example_fix.json khi câu sửa là đoạn nguyên văn của một câu nguồn và chứa từ khoá (sai thì bỏ qua, báo)."""
+    if not EX_FIX.exists():
+        return 0
+    fix, n = json.loads(EX_FIX.read_text(encoding="utf-8")), 0
+    for k, f in fix.items():
+        ex = (f or {}).get("example", "").strip()
+        src = [s for _, s in cands.get(k, [])]
+        if k in entries and ex and word_regex(entries[k]["word"]).search(ex) and any(ex in s for s in src):
+            entries[k]["example"] = ex; n += 1
+        else:
+            print(f"  ! vocab_example_fix: bỏ qua {k} (không nguyên văn / thiếu từ khoá)", file=sys.stderr)
+    return n
 
 
 # ---------------------------------------------------------------- 1. SUMMARY A–Z + theme
@@ -281,7 +336,7 @@ def embed(json_text: str) -> bool:
         return False
     safe = json_text.replace("</", "<\\/")
     html = pat.sub(lambda m: m.group(1) + safe + m.group(3), html, count=1)
-    OUT_HTML.write_text(html, encoding="utf-8")
+    OUT_HTML.write_text(html, encoding="utf-8", newline="\n")   # giữ LF (Windows mặc định ghi CRLF)
     return True
 
 
@@ -312,7 +367,8 @@ def main(argv):
         else:
             e["hf"] = False
             e["count"] = len(e["tests"])
-        e["example"] = pick_example(cands.get(k, []))
+        e["example"] = pick_example(cands.get(k, []), word_regex(e["word"]))
+    n_fix = apply_example_fix(entries, cands)
 
     n_enrich, enrich_missing = apply_enrich(entries)
     exvi = json.loads(EX_VI.read_text(encoding="utf-8")) if EX_VI.exists() else {}
@@ -339,6 +395,7 @@ def main(argv):
     if unmatched:
         print("   mẫu không khớp  :", ", ".join(f"{w}" for w, _ in unmatched.most_common(12)))
     print("Theme              :", ", ".join(f"{t}={c}" for t, c in themes.most_common()))
+    print(f"Câu ví dụ sửa tay  : {n_fix} (vocab_example_fix.json)")
     print(f"Dịch câu ví dụ     : {n_vi}/{n_ex} câu có bản tiếng Việt (vocab_example_vi.json)")
     print(f"Enrichment         : {n - len(enrich_missing)}/{n} từ có loại từ + nghĩa tách + topic + IPA Mỹ"
           + (f" | CHƯA hiệu đính {len(enrich_missing)}: {enrich_missing[:10]}" if enrich_missing else ""))
