@@ -508,6 +508,12 @@
     .w-icon[hidden] { display: none; }
     .w-icon-lg { width: 88px; height: 88px; }
     .w-icon-sm { width: 48px; height: 48px; }
+    /* icon NHÓM khái niệm (từ trừu tượng, concepts.json): nền tròn + nhãn nhóm bên dưới để không lẫn với hình của chính từ */
+    .w-fig { display: flex; flex-direction: column; align-items: center; gap: .2rem; margin: 0; flex-shrink: 0; }
+    .w-fig[hidden] { display: none; }
+    .w-fig.is-concept .w-icon { padding: 14%; border-radius: 9999px; background: var(--muted); }
+    .w-cap { max-width: 96px; font-size: .6875rem; line-height: 1.2; text-align: center; color: var(--muted-foreground); }
+    .w-cap:empty { display: none; }
     /* Học từ (v1.24): thẻ Bài học hôm nay + màn học */
     .lc-step { display: inline-flex; align-items: center; gap: .3rem; font-size: .8125rem; color: var(--muted-foreground); }
     .lc-step.is-done { color: var(--foreground); font-weight: 500; }
@@ -2036,7 +2042,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.24.0";
+    const APP_VER = "1.24.1";
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
     const VERSION_CHECK_MS = 10 * 60 * 1000;
     const NEW_BATCH = 20;                       // "Học thêm 20 thẻ mới"
@@ -3171,14 +3177,26 @@
     // cho Điền câu (bẫy kiểu TOEIC Part 5 duyệt theo câu; build_cloze.py). Ba file tải một lần, song song, khi cần câu hỏi đặt trong câu.
     let GLOSS = null, CSYN = null, CLOZE = null, glossLoad = null;
     // icon minh hoạ từ (assets/words/manifest.json = {items: {id: đường dẫn}}, build_icons.py): tải một lần khi mở trang, nhỏ (~5 KB)
-    let ICONS = null;
+    // icon nhóm: manifest.labels = {đường dẫn icon nhóm: [nhãn vi, nhãn en]} — hiện nhãn dưới icon (từ trừu tượng chưa có hình riêng)
+    let ICONS = null, ICON_LABELS = {};
+    /** bọc <img> icon trong <figure> có chỗ cho nhãn nhóm (làm một lần, giữ vị trí trong bố cục) */
+    function iconFig(im) {
+      if (im.parentElement.classList.contains("w-fig")) return im.parentElement;
+      const fg = document.createElement("figure"); fg.className = "w-fig";
+      im.replaceWith(fg); fg.append(im);
+      const cap = document.createElement("figcaption"); cap.className = "w-cap"; fg.append(cap);
+      return fg;
+    }
     /** gắn icon của từ e vào <img id>; từ không có icon (hoặc show=false) thì ẩn, không để khung trống */
     function setIcon(id, e, show = true) {
-      const im = $(id), f = show && e && ICONS && ICONS[e.id];
+      const im = $(id), f = show && e && ICONS && ICONS[e.id], fg = iconFig(im), lab = f && ICON_LABELS[f];
       if (f) { im.src = "assets/words/" + f + "?v=" + APP_VER; im.hidden = false; } else { im.hidden = true; im.removeAttribute("src"); }
+      fg.hidden = !f; fg.classList.toggle("is-concept", !!lab);
+      fg.lastChild.textContent = lab ? L(lab[0], lab[1]) : "";
+      im.alt = lab ? L("Nhóm: ", "Group: ") + L(lab[0], lab[1]) : "";
     }
     fetch("assets/words/manifest.json?v=" + APP_VER).then((r) => (r.ok ? r.json() : null)).then((j) => {
-      ICONS = (j && j.items) || {};
+      ICONS = (j && j.items) || {}; ICON_LABELS = (j && j.labels) || {};
       const s = state.session, e = s && currentId() && BY_ID.get(currentId());   // thẻ đang mở trước khi tải xong
       if (e && !$("fc-scene").hidden) { setIcon("fc-icon", e, s.mode !== "reverse"); setIcon("fc-icon-b", e); }
     }).catch(() => { ICONS = {}; });

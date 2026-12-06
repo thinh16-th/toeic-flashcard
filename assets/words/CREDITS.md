@@ -9,3 +9,5 @@
 
 PNG từ Fluent/Noto đã được xử lý lại (căn ô 256, vật thể ~75 %, thêm viền sticker đậm cùng tông) cho đồng bộ với lô 1–2.
 Build lại: `python Visualize/_engine/word_icons_oss.py build [--gif]` (map từ → emoji ở `oss_map.json`; `fit: near` = hình gần nghĩa, `_skip` = chưa có emoji đúng nghĩa → để agy sinh).
+
+Theme `concept` (9 icon nhóm cho từ trừu tượng, `concepts.json`): Fluent Emoji Flat, MIT — như dòng Fluent ở trên.
