@@ -89,6 +89,8 @@ Lệnh con:
 - `settings.learnSlides` (tắt/bật A3/A5/A6).
 - Test: merge hooks, draft hết hạn qua ngày.
 
+> **Trạng thái 06/12/2026 [claude]: A3 XONG (v1.25.0, chưa push, chờ user QC bảng morph).** Slide A3 giữa A2 và A4 (256/316 từ có slide; 60 từ không morph/family tự bỏ qua). Ghép mảnh: SVG co theo bề rộng dùng `assets/learn/parts/*` (chữ viết trên mảnh, nghĩa bên dưới, mảnh tách ra rồi ghép khít, hiện `= từ thật`); vai trò mảnh suy theo `LN_PRE`/`LN_SUF` trong index.html vì `morph` không ghi vai trò. Cây họ từ: `assets/learn/tree/*`, từ đang học là nút trên thân (viền màu từ loại), tối đa 4 lá 2 bên, bấm lá/nút để nghe. Hiệu ứng WAAPI ≤ 480 ms mỗi cái, bỏ hẳn khi `reducedMotion()`; `learn-fx.css` không nạp (keyframe chép ý vào JS). Dữ liệu: áp 34 sửa morph/family đã 2 agent soát (refund (v.) bỏ morph; certification/operation/competitor tách lại; gloss hậu tố thành nghĩa ngắn). Kiểm: 1024 và 390, sáng/tối, không lỗi console, mem_core 19/19. **Còn:** `settings.learnSlides`, A5, học dở, Choco; chuỗi hậu tố liền nhau (automatic+al+ly) dùng hình hậu tố nên chỗ nối không khít.
+
 ## E2 / E3 — Đợt 2, 3
 
 Như E1. QC mẫu giảm còn 20 từ/đợt nếu tỉ lệ lỗi E1 < 5%. Đợt 3 có thể chỉ có `vi` + `colloc` (Học từ chỉ cần 2 trường này; slide A3 và C2 tự bỏ qua).

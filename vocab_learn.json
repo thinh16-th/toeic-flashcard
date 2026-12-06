@@ -786,7 +786,7 @@
    },
    {
     "p": "ment",
-    "m": "(danh từ)"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -1155,7 +1155,7 @@
    },
    {
     "p": "ance",
-    "m": "(danh từ)"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -1436,7 +1436,7 @@
    },
    {
     "p": "al",
-    "m": "(hậu tố)"
+    "m": "thuộc về"
    },
    {
     "p": "ly",
@@ -2012,7 +2012,7 @@
     "m": "chứng nhận"
    },
    {
-    "p": "cation",
+    "p": "ation",
     "m": "sự, việc"
    }
   ],
@@ -2574,7 +2574,7 @@
   ],
   "morph": [
    {
-    "p": "compet",
+    "p": "compete",
     "m": "cạnh tranh"
    },
    {
@@ -4498,7 +4498,7 @@
    },
    {
     "p": "ment",
-    "m": "(danh từ)"
+    "m": "sự, đồ vật"
    }
   ],
   "family": [
@@ -4773,10 +4773,6 @@
    {
     "w": "expedited",
     "pos": "adj"
-   },
-   {
-    "w": "expeditious",
-    "pos": "adj"
    }
   ],
   "colloc": [
@@ -4871,7 +4867,7 @@
    },
    {
     "p": "ise",
-    "m": "hậu tố danh từ"
+    "m": "năng lực, sự"
    }
   ],
   "family": [
@@ -5743,7 +5739,7 @@
    },
    {
     "p": "ance",
-    "m": "hậu tố danh từ"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -5843,7 +5839,7 @@
    },
    {
     "p": "quarters",
-    "m": "nơi đóng"
+    "m": "nơi đóng quân, trụ sở"
    }
   ],
   "family": [
@@ -6274,7 +6270,7 @@
    },
    {
     "p": "ion",
-    "m": "hậu tố danh từ"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -6422,7 +6418,7 @@
    },
    {
     "p": "ion",
-    "m": "(danh từ)"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -6670,7 +6666,7 @@
    },
    {
     "p": "tion",
-    "m": "hậu tố danh từ"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -6808,7 +6804,7 @@
    },
    {
     "p": "ing",
-    "m": "hậu tố tính từ"
+    "m": "gây, khiến"
    }
   ],
   "family": [
@@ -7264,7 +7260,7 @@
    },
    {
     "p": "ion",
-    "m": "(danh từ)"
+    "m": "nơi, sự"
    }
   ],
   "family": [
@@ -7742,7 +7738,7 @@
    },
    {
     "p": "ly",
-    "m": "hậu tố trạng từ"
+    "m": "mức, một cách"
    }
   ],
   "family": [
@@ -8170,7 +8166,7 @@
    },
    {
     "p": "ing",
-    "m": "(danh từ)"
+    "m": "thứ, việc"
    }
   ],
   "family": [
@@ -8295,7 +8291,7 @@
   ],
   "morph": [
    {
-    "p": "operat",
+    "p": "operate",
     "m": "vận hành"
    },
    {
@@ -8799,7 +8795,7 @@
    },
    {
     "p": "ance",
-    "m": "(danh từ)"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -9179,12 +9175,8 @@
     "pos": "n"
    },
    {
-    "w": "presence",
-    "pos": "n"
-   },
-   {
-    "w": "presently",
-    "pos": "adv"
+    "w": "presentable",
+    "pos": "adj"
    }
   ],
   "colloc": [
@@ -9326,7 +9318,7 @@
    },
    {
     "p": "ly",
-    "m": "(trạng từ)"
+    "m": "một cách"
    }
   ],
   "family": [
@@ -9666,7 +9658,7 @@
    },
    {
     "p": "ion",
-    "m": "(danh từ)"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -9721,7 +9713,7 @@
    },
    {
     "p": "ly",
-    "m": "(trạng từ)"
+    "m": "một cách"
    }
   ],
   "family": [
@@ -9772,7 +9764,7 @@
    },
    {
     "p": "al",
-    "m": "(danh từ)"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -9961,7 +9953,7 @@
    },
    {
     "p": "ed",
-    "m": "(tính từ)"
+    "m": "được (tính từ)"
    }
   ],
   "family": [
@@ -10565,6 +10557,10 @@
   "family": [
    {
     "w": "design",
+    "pos": "v"
+   },
+   {
+    "w": "design",
     "pos": "n"
    },
    {
@@ -10762,16 +10758,7 @@
     "m": "tiền hoàn lại, sự hoàn tiền"
    }
   ],
-  "morph": [
-   {
-    "p": "re",
-    "m": "lại"
-   },
-   {
-    "p": "fund",
-    "m": "tiền, quỹ"
-   }
-  ],
+  "morph": [],
   "family": [
    {
     "w": "refundable",
@@ -11279,7 +11266,7 @@
    },
    {
     "p": "ion",
-    "m": "(danh từ)"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -11477,7 +11464,7 @@
    },
    {
     "p": "ative",
-    "m": "người"
+    "m": "người (làm), có tính"
    }
   ],
   "family": [
@@ -11625,7 +11612,15 @@
   "family": [
    {
     "w": "schedule",
+    "pos": "v"
+   },
+   {
+    "w": "schedule",
     "pos": "n"
+   },
+   {
+    "w": "rescheduled",
+    "pos": "adj"
    }
   ],
   "colloc": [
@@ -11670,7 +11665,7 @@
    },
    {
     "p": "ation",
-    "m": "(danh từ)"
+    "m": "sự, việc"
    }
   ],
   "family": [
@@ -13774,7 +13769,7 @@
    },
    {
     "p": "ed",
-    "m": "(tính từ)"
+    "m": "bị, được (cảm xúc)"
    }
   ],
   "family": [
@@ -14010,7 +14005,7 @@
    },
    {
     "p": "avail",
-    "m": "sẵn có"
+    "m": "có ích, dùng được"
    },
    {
     "p": "able",
@@ -14427,12 +14422,12 @@
     "pos": "adj"
    },
    {
-    "w": "visual",
-    "pos": "adj"
+    "w": "visionary",
+    "pos": "n"
    },
    {
-    "w": "visible",
-    "pos": "adj"
+    "w": "envision",
+    "pos": "v"
    }
   ],
   "colloc": [

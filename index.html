@@ -523,6 +523,17 @@
     .ln-col svg { flex-shrink: 0; margin-top: .15rem; width: 18px; height: 18px; }
     @media (prefers-reduced-motion: no-preference) { #ln-body > * { animation: ln-in .28s ease-out both; } }
     @keyframes ln-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    /* A3 Cấu tạo (v1.25): mảnh ghép + cây họ từ, vẽ bằng SVG co theo bề rộng (asset assets/learn/parts|tree) */
+    .ln-a3-h { font-size: .8125rem; font-weight: 600; color: var(--muted-foreground); margin-bottom: .35rem; }
+    .ln-a3-art { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+    .ln-a3-art [data-say] { cursor: pointer; }
+    .ln-a3-art .t-in { fill: #1F2A44; font-weight: 600; }
+    html.dark .ln-a3-art { filter: drop-shadow(0 0 1.2px rgba(255, 255, 255, .5)); }
+    .ln-a3-ms { position: relative; min-height: 2.6em; }
+    .ln-a3-ms > span { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: .8125rem; line-height: 1.25; color: var(--muted-foreground); }
+    .ln-a3-eq { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; font-size: 1.25rem; }
+    .ln-a3-key { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem .8rem; font-size: .75rem; color: var(--muted-foreground); }
+    .ln-a3-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: 999px; margin-right: .3rem; vertical-align: -1px; background: var(--c); }
     .q-fb > * + * { margin-top: .375rem; }
     .q-fb .q-why { font-style: italic; }
     .q-fb .q-opts { list-style: none; padding: 0; }
@@ -2042,7 +2053,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.24.1";
+    const APP_VER = "1.25.0";
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
     const VERSION_CHECK_MS = 10 * 60 * 1000;
     const NEW_BATCH = 20;                       // "Học thêm 20 thẻ mới"
@@ -5958,7 +5969,7 @@
     // ================================================================
     // HỌC TỪ (v1.24 M1): học trước, chơi sau. Spec docs/SPEC-v1.24-hoc-tu.md, plan docs/PLAN-v1.24-hoc-tu.md
     // LEARN[id] = {vi: [{pos, m}], colloc: [{c, vi}], situ: {vi, en}, morph?, family?} (build_learn.py → assets/learn.json, tải khi vào app)
-    // Pha A (gặp): A1 đoán trước, A2 nghĩa + âm, A4 cụm từ, A6 nói. Pha B (củng cố): 4 vòng xen kẽ, câu sai chèn lại cách 3 câu.
+    // Pha A (gặp): A1 đoán trước, A2 nghĩa + âm, A3 cấu tạo (v1.25, bỏ nếu không có morph/family), A4 cụm từ, A6 nói. Pha B (củng cố): 4 vòng xen kẽ, câu sai chèn lại cách 3 câu.
     // Xong pha B mới tạo thẻ: không sai lần nào = nhớ (Hũ 2, ôn mai); có sai = quên (Hũ 1), hạn dời sang mai vì đã gỡ lại trong bài.
     // ================================================================
     let LEARN = null, learnLoadP = null;
@@ -5994,6 +6005,7 @@
         const e = BY_ID.get(id), l = learnOf(e);
         if (findToken(e.example, e.word)) st.push({ k: "a1", id });
         st.push({ k: "a2", id });
+        if ((l.morph && l.morph.length) || (l.family && l.family.length)) st.push({ k: "a3", id });
         if (l.colloc && l.colloc.length) st.push({ k: "a4", id });
         st.push({ k: "a6", id });
       }
@@ -6033,6 +6045,62 @@
       showStudyJar(g.phase === "A" ? g.steps[g.i].id : g.cur && g.cur.id);
       $("study-undo").hidden = true;
     }
+    // ---- A3 Cấu tạo: ghép mảnh (morph) + cây họ từ (family). morph không ghi vai trò mảnh → suy theo danh sách tiền tố / hậu tố.
+    const LN_PRE = new Set(["re", "en", "in", "over", "up", "un", "non", "inter", "on"]);
+    const LN_SUF = new Set(["ion", "ation", "tion", "ment", "ly", "ally", "al", "able", "ing", "ed", "er", "or", "itor", "ance", "ant", "ee", "y", "ive", "ative", "ise", "ize", "ity", "ian", "ship", "hood"]);
+    const LN_ROLE = { prefix: ["#EDA100", "Tiền tố", "Prefix"], root: ["#2A78D6", "Gốc", "Root"], suffix: ["#1BAF7A", "Hậu tố", "Suffix"] };
+    const LN_POSC = { n: "#2A78D6", v: "#EB6834", adj: "#1BAF7A", adv: "#9B59D0" };
+    const lnRole = (p, i, n) => (n > 1 && i === 0 && LN_PRE.has(p) ? "prefix" : i > 0 && LN_SUF.has(p.replace(/^-/, "")) ? "suffix" : "root");
+    const lnFit = (t, size, max) => (t.length * size * 0.58 > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : "");
+    const lnKey = (items) => `<p class="ln-a3-key">${items.map(([c, t]) => `<span><i style="--c:${c}"></i>${t}</span>`).join("")}</p>`;
+    function lnA3Html(e, l) {
+      const w = stripParen(e.word), A = (f) => `assets/learn/${f}.svg?v=${APP_VER}`;
+      let out = "";
+      const m = l.morph || [];
+      if (m.length) {   // mảnh 160x64 xếp bước 140 thì chốt phải khớp ổ trái mảnh sau
+        const n = m.length, W = 20 + 140 * n, roles = m.map((x, i) => lnRole(x.p, i, n)), cx = { prefix: 75, root: 80, suffix: 85 };
+        const g = m.map((x, i) => `<g class="ln-a3-pc" data-i="${i}"><image href="${A("parts/part_" + roles[i] + "_idle")}" x="${i * 140 + 2}" y="2" width="160" height="64"/>`
+          + `<text class="t-in" x="${i * 140 + 2 + cx[roles[i]]}" y="35" text-anchor="middle" dominant-baseline="central" font-size="22"${lnFit(x.p, 22, 108)}>${escapeHtml(x.p)}</text></g>`).join("");
+        out += `<section><p class="ln-a3-h">${L("Ghép mảnh", "Build the word")}</p>`
+          + `<div class="mx-auto" style="max-width:${n * 150}px"><svg class="ln-a3-art" viewBox="0 0 ${W} 68" role="img" aria-label="${escapeHtml(m.map((x) => x.p + ": " + x.m).join(" + "))}">${g}</svg>`
+          + `<div class="ln-a3-ms">${m.map((x, i) => `<span style="left:${((i * 140 + 2 + cx[roles[i]]) / W) * 100}%;width:${(130 / W) * 100}%">${escapeHtml(x.m)}</span>`).join("")}</div></div>`
+          + `<p class="ln-a3-eq" id="ln-a3-eq"><span class="text-muted-foreground">=</span><b>${escapeHtml(w)}</b>${lnSpk(w, L("Nghe", "Listen"))}</p>`
+          + lnKey([...new Set(roles)].map((r) => [LN_ROLE[r][0], L(LN_ROLE[r][1], LN_ROLE[r][2])])) + `</section>`;
+      }
+      const f = (l.family || []).slice(0, 4);
+      if (f.length) {   // viewBox 360x152: thân giữa (scale 2/3), từ đang học trên thân, tối đa 2 hàng lá mỗi bên
+        const pc = LN_POSC[posOf(e)[0]] || "#2F3E66", pw = Math.min(140, Math.max(90, w.length * 9 + 28));
+        let br = "", lv = "";
+        f.forEach((x, i) => {
+          const right = i % 2 === 1, py = 56 + Math.floor(i / 2) * 52, ly = py - 45, lx = right ? 244 : 8, d = 0;
+          br += right
+            ? `<g class="ln-a3-br" data-k="${i}" style="transform-origin:${178}px ${py}px"><image href="${A("tree/tree_branch_R")}" x="173" y="${py - 28}" width="80" height="40"/></g>`
+            : `<g class="ln-a3-br" data-k="${i}" style="transform-origin:${182}px ${py}px"><image href="${A("tree/tree_branch_L")}" x="107" y="${py - 28}" width="80" height="40"/></g>`;
+          const img = right ? `<image href="${A("tree/tree_leaf_" + x.pos)}" x="${lx}" y="${ly}" width="108" height="50.4"/>`
+            : `<g transform="translate(${lx + 108} ${ly}) scale(-1 1)"><image href="${A("tree/tree_leaf_" + x.pos)}" width="108" height="50.4"/></g>`;
+          lv += `<g class="ln-a3-lf" data-k="${i}" data-say="${escapeHtml(x.w)}" style="transform-origin:${right ? lx : lx + 108}px ${ly + 28.8}px"><title>${escapeHtml(x.w)} (${POS_LABEL[x.pos] || x.pos})</title>${img}`
+            + `<text class="t-in" x="${right ? lx + 57.6 : lx + 50.4}" y="${ly + 25.2}" text-anchor="middle" dominant-baseline="central" font-size="13"${lnFit(x.w, 13, 64)}>${escapeHtml(x.w)}</text></g>`;
+        });
+        const plate = `<g data-say="${escapeHtml(w)}"><title>${escapeHtml(w)}</title><rect x="${180 - pw / 2}" y="6" width="${pw}" height="32" rx="16" fill="#FFFFFF" stroke="${pc}" stroke-width="3.5"/>`
+          + `<text class="t-in" x="180" y="22.5" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="700"${lnFit(w, 15, pw - 20)}>${escapeHtml(w)}</text></g>`;
+        const pos = [...new Set([posOf(e)[0], ...f.map((x) => x.pos)])].filter((p) => LN_POSC[p]);
+        out += `<section><p class="ln-a3-h">${L("Họ từ", "Word family")}</p>`
+          + `<div class="mx-auto" style="max-width:420px"><svg class="ln-a3-art" viewBox="0 0 360 152" role="img" aria-label="${escapeHtml(w + ": " + f.map((x) => x.w + " (" + x.pos + ")").join(", "))}">`
+          + br + `<image href="${A("tree/tree_trunk")}" x="100" y="12" width="160" height="133.3"/>` + lv + plate + `</svg></div>`
+          + lnKey(pos.map((p) => [LN_POSC[p], POS_LABEL[p]])) + `</section>`;
+      }
+      return out;
+    }
+    /** hiệu ứng A3 (mỗi cái ≤ 600 ms, không chặn nút Tiếp): mảnh tách ra rồi ghép khít → hiện từ thật; nhánh mọc, lá nảy lần lượt */
+    function lnA3Play(body) {
+      const pcs = [...body.querySelectorAll(".ln-a3-pc")], n = pcs.length, ease = "cubic-bezier(.34,1.56,.64,1)";
+      pcs.forEach((el, i) => el.animate([{ transform: `translateX(${(i - (n - 1) / 2) * 30}px)` }, { transform: "none" }], { duration: 420, delay: 500, easing: ease, fill: "backwards" }));
+      const eq = body.querySelector("#ln-a3-eq");
+      if (eq) eq.animate([{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 950, easing: "ease-out", fill: "backwards" });
+      const t0 = n ? 1250 : 250;
+      body.querySelectorAll(".ln-a3-br").forEach((el) => el.animate([{ transform: "scaleX(.2) scaleY(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 480, delay: t0 + el.dataset.k * 220, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+      body.querySelectorAll(".ln-a3-lf").forEach((el) => el.animate([{ transform: "scale(.45)", opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: 0.65 }, { transform: "none", opacity: 1 }], { duration: 420, delay: t0 + 260 + el.dataset.k * 220, easing: "ease-out", fill: "backwards" }));
+    }
     function lnNextBtn(label, enabled) { const b = $("ln-next"); b.textContent = label; b.disabled = !enabled; }
     function renderLearn() {
       const s = state.session, g = s.learn; g.ans = false; clearTimeout(g.timer);
@@ -6060,6 +6128,11 @@
             + `<div class="flex flex-wrap gap-2">${lnSpk(w, L("Nghe", "Listen"))}${lnSpk(w, L("Nghe chậm", "Slow"), 0.7)}</div>`;
           speak(w); g.timer = setTimeout(() => speak(w, { rate: 0.7 }), 1300);
           lnNextBtn(L("Tiếp", "Next"), true);
+        } else if (st.k === "a3") {
+          tag.textContent = L("Cấu tạo", "Word parts");
+          body.innerHTML = lnHead(e, false) + lnA3Html(e, l);
+          lnNextBtn(L("Tiếp", "Next"), true);
+          if (!reducedMotion()) lnA3Play(body);
         } else if (st.k === "a4") {
           tag.textContent = L("Cụm từ hay đi kèm", "Common phrases");
           body.innerHTML = lnHead(e, false)
