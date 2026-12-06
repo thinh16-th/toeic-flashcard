@@ -10,11 +10,21 @@
   "family": [
    {
     "w": "acceptance",
-    "pos": "n"
+    "pos": "n",
+    "en": "act of accepting",
+    "vi": "sự chấp nhận, sự chấp thuận"
    },
    {
     "w": "acceptable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "good enough to accept",
+    "vi": "có thể chấp nhận"
+   },
+   {
+    "w": "unacceptable",
+    "pos": "adj",
+    "en": "not good enough",
+    "vi": "không thể chấp nhận"
    }
   ],
   "colloc": [
@@ -60,11 +70,21 @@
   "family": [
    {
     "w": "accessible",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "easy to reach or use",
+    "vi": "dễ tiếp cận, dễ sử dụng"
    },
    {
     "w": "accessibility",
-    "pos": "n"
+    "pos": "n",
+    "en": "ease of reaching or using",
+    "vi": "khả năng tiếp cận"
+   },
+   {
+    "w": "inaccessible",
+    "pos": "adj",
+    "en": "impossible to reach",
+    "vi": "không thể tiếp cận"
    }
   ],
   "colloc": [
@@ -106,11 +126,15 @@
   "family": [
    {
     "w": "accommodation",
-    "pos": "n"
+    "pos": "n",
+    "en": "place to stay",
+    "vi": "chỗ ở, chỗ lưu trú"
    },
    {
     "w": "accommodating",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "willing to help",
+    "vi": "dễ chiều, sẵn lòng giúp"
    }
   ],
   "colloc": [
@@ -161,11 +185,21 @@
   "family": [
    {
     "w": "achieve",
-    "pos": "v"
+    "pos": "v",
+    "en": "succeed in reaching a goal",
+    "vi": "đạt được, hoàn thành"
    },
    {
     "w": "achievable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "possible to reach",
+    "vi": "có thể đạt được"
+   },
+   {
+    "w": "achiever",
+    "pos": "n",
+    "en": "person who succeeds",
+    "vi": "người thành đạt"
    }
   ],
   "colloc": [
@@ -207,7 +241,15 @@
   "family": [
    {
     "w": "acquisition",
-    "pos": "n"
+    "pos": "n",
+    "en": "buying another company",
+    "vi": "sự mua lại, sự thâu tóm"
+   },
+   {
+    "w": "acquirer",
+    "pos": "n",
+    "en": "company that buys another",
+    "vi": "bên mua lại"
    }
   ],
   "colloc": [
@@ -246,7 +288,14 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "address",
+    "pos": "n",
+    "en": "location; formal speech",
+    "vi": "địa chỉ, bài phát biểu"
+   }
+  ],
   "colloc": [
    {
     "c": "address this problem",
@@ -286,11 +335,15 @@
   "family": [
    {
     "w": "admit",
-    "pos": "v"
+    "pos": "v",
+    "en": "let in; agree it is true",
+    "vi": "cho vào, thừa nhận"
    },
    {
     "w": "admittance",
-    "pos": "n"
+    "pos": "n",
+    "en": "right to enter",
+    "vi": "sự cho phép vào"
    }
   ],
   "colloc": [
@@ -341,11 +394,21 @@
   "family": [
    {
     "w": "advance",
-    "pos": "v"
+    "pos": "v",
+    "en": "move forward; progress",
+    "vi": "tiến lên, thăng tiến"
+   },
+   {
+    "w": "advance",
+    "pos": "n",
+    "en": "progress; early payment",
+    "vi": "sự tiến bộ, tiền ứng trước"
    },
    {
     "w": "advanced",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "modern; high level",
+    "vi": "tiên tiến, nâng cao"
    }
   ],
   "colloc": [
@@ -392,11 +455,21 @@
   "family": [
    {
     "w": "afford",
-    "pos": "v"
+    "pos": "v",
+    "en": "have enough money for",
+    "vi": "đủ khả năng chi trả"
    },
    {
     "w": "affordability",
-    "pos": "n"
+    "pos": "n",
+    "en": "being reasonably priced",
+    "vi": "khả năng chi trả"
+   },
+   {
+    "w": "unaffordable",
+    "pos": "adj",
+    "en": "too expensive",
+    "vi": "quá đắt, không kham nổi"
    }
   ],
   "colloc": [
@@ -447,15 +520,21 @@
   "family": [
    {
     "w": "alternative",
-    "pos": "n"
+    "pos": "n",
+    "en": "another possible choice",
+    "vi": "sự lựa chọn khác, phương án thay thế"
    },
    {
     "w": "alternative",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "available as another choice",
+    "vi": "thay thế, khác"
    },
    {
     "w": "alternate",
-    "pos": "v"
+    "pos": "v",
+    "en": "take turns",
+    "vi": "luân phiên, xen kẽ"
    }
   ],
   "colloc": [
@@ -493,7 +572,15 @@
   "family": [
    {
     "w": "announcement",
-    "pos": "n"
+    "pos": "n",
+    "en": "official public statement",
+    "vi": "thông báo, lời công bố"
+   },
+   {
+    "w": "announcer",
+    "pos": "n",
+    "en": "person who reads announcements",
+    "vi": "người thông báo, phát thanh viên"
    }
   ],
   "colloc": [
@@ -535,7 +622,9 @@
   "family": [
    {
     "w": "annually",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "once every year",
+    "vi": "hằng năm"
    }
   ],
   "colloc": [
@@ -586,11 +675,15 @@
   "family": [
    {
     "w": "apply",
-    "pos": "v"
+    "pos": "v",
+    "en": "make a formal request",
+    "vi": "nộp đơn, ứng tuyển"
    },
    {
     "w": "application",
-    "pos": "n"
+    "pos": "n",
+    "en": "formal written request",
+    "vi": "đơn xin, hồ sơ ứng tuyển"
    }
   ],
   "colloc": [
@@ -641,15 +734,15 @@
   "family": [
    {
     "w": "apply",
-    "pos": "v"
+    "pos": "v",
+    "en": "make a formal request",
+    "vi": "nộp đơn, ứng tuyển"
    },
    {
     "w": "applicant",
-    "pos": "n"
-   },
-   {
-    "w": "applicable",
-    "pos": "adj"
+    "pos": "n",
+    "en": "person who applies",
+    "vi": "người nộp đơn, ứng viên"
    }
   ],
   "colloc": [
@@ -691,15 +784,21 @@
   "family": [
    {
     "w": "application",
-    "pos": "n"
-   },
-   {
-    "w": "applicant",
-    "pos": "n"
+    "pos": "n",
+    "en": "use; formal request",
+    "vi": "sự áp dụng, đơn xin"
    },
    {
     "w": "applicable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "relevant to a situation",
+    "vi": "có thể áp dụng"
+   },
+   {
+    "w": "applicant",
+    "pos": "n",
+    "en": "person who applies",
+    "vi": "người nộp đơn, ứng viên"
    }
   ],
   "colloc": [
@@ -741,11 +840,15 @@
   "family": [
    {
     "w": "appointment",
-    "pos": "n"
+    "pos": "n",
+    "en": "meeting time; job given",
+    "vi": "cuộc hẹn, sự bổ nhiệm"
    },
    {
     "w": "appointee",
-    "pos": "n"
+    "pos": "n",
+    "en": "person given a position",
+    "vi": "người được bổ nhiệm"
    }
   ],
   "colloc": [
@@ -792,7 +895,15 @@
   "family": [
    {
     "w": "appoint",
-    "pos": "v"
+    "pos": "v",
+    "en": "choose for a job",
+    "vi": "bổ nhiệm, chỉ định"
+   },
+   {
+    "w": "appointee",
+    "pos": "n",
+    "en": "person given a position",
+    "vi": "người được bổ nhiệm"
    }
   ],
   "colloc": [
@@ -834,11 +945,15 @@
   "family": [
    {
     "w": "appreciation",
-    "pos": "n"
+    "pos": "n",
+    "en": "gratitude; rise in value",
+    "vi": "sự cảm kích, sự tăng giá"
    },
    {
     "w": "appreciative",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "showing thanks",
+    "vi": "biết ơn, cảm kích"
    }
   ],
   "colloc": [
@@ -884,7 +999,9 @@
   "family": [
    {
     "w": "approachable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "friendly and easy to talk to",
+    "vi": "dễ gần, dễ tiếp cận"
    }
   ],
   "colloc": [
@@ -935,15 +1052,27 @@
   "family": [
    {
     "w": "approve",
-    "pos": "v"
+    "pos": "v",
+    "en": "officially agree to",
+    "vi": "phê duyệt, chấp thuận"
    },
    {
     "w": "approved",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "officially accepted",
+    "vi": "đã được phê duyệt"
    },
    {
     "w": "disapproval",
-    "pos": "n"
+    "pos": "n",
+    "en": "feeling something is wrong",
+    "vi": "sự không tán thành"
+   },
+   {
+    "w": "disapprove",
+    "pos": "v",
+    "en": "think something is wrong",
+    "vi": "không tán thành"
    }
   ],
   "colloc": [
@@ -985,15 +1114,27 @@
   "family": [
    {
     "w": "approval",
-    "pos": "n"
+    "pos": "n",
+    "en": "official permission",
+    "vi": "sự phê duyệt, sự chấp thuận"
    },
    {
     "w": "approved",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "officially accepted",
+    "vi": "đã được phê duyệt"
    },
    {
     "w": "disapprove",
-    "pos": "v"
+    "pos": "v",
+    "en": "think something is wrong",
+    "vi": "không tán thành"
+   },
+   {
+    "w": "disapproval",
+    "pos": "n",
+    "en": "feeling something is wrong",
+    "vi": "sự không tán thành"
    }
   ],
   "colloc": [
@@ -1031,7 +1172,15 @@
   "family": [
    {
     "w": "arrangement",
-    "pos": "n"
+    "pos": "n",
+    "en": "plan; agreement",
+    "vi": "sự sắp xếp, thỏa thuận"
+   },
+   {
+    "w": "rearrange",
+    "pos": "v",
+    "en": "change the order or time",
+    "vi": "sắp xếp lại, dời lịch"
    }
   ],
   "colloc": [
@@ -1070,7 +1219,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "a real asset",
@@ -1110,11 +1258,15 @@
   "family": [
    {
     "w": "assistance",
-    "pos": "n"
+    "pos": "n",
+    "en": "help given",
+    "vi": "sự hỗ trợ, sự giúp đỡ"
    },
    {
     "w": "assistant",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who helps",
+    "vi": "trợ lý, phụ tá"
    }
   ],
   "colloc": [
@@ -1161,11 +1313,15 @@
   "family": [
    {
     "w": "assist",
-    "pos": "v"
+    "pos": "v",
+    "en": "help someone",
+    "vi": "hỗ trợ, giúp đỡ"
    },
    {
     "w": "assistant",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who helps",
+    "vi": "trợ lý, phụ tá"
    }
   ],
   "colloc": [
@@ -1207,11 +1363,15 @@
   "family": [
    {
     "w": "attachment",
-    "pos": "n"
+    "pos": "n",
+    "en": "file sent with email",
+    "vi": "tệp đính kèm"
    },
    {
     "w": "attached",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "joined or included",
+    "vi": "được đính kèm"
    }
   ],
   "colloc": [
@@ -1253,11 +1413,21 @@
   "family": [
    {
     "w": "attendance",
-    "pos": "n"
+    "pos": "n",
+    "en": "being present; number present",
+    "vi": "sự tham dự, số người dự"
    },
    {
     "w": "attendee",
-    "pos": "n"
+    "pos": "n",
+    "en": "person at an event",
+    "vi": "người tham dự"
+   },
+   {
+    "w": "attendant",
+    "pos": "n",
+    "en": "person who serves others",
+    "vi": "nhân viên phục vụ, tiếp viên"
    }
   ],
   "colloc": [
@@ -1308,11 +1478,15 @@
   "family": [
    {
     "w": "attend",
-    "pos": "v"
+    "pos": "v",
+    "en": "be present at",
+    "vi": "tham dự, có mặt"
    },
    {
     "w": "attendance",
-    "pos": "n"
+    "pos": "n",
+    "en": "number of people present",
+    "vi": "sự tham dự, số người dự"
    }
   ],
   "colloc": [
@@ -1350,15 +1524,27 @@
   "family": [
    {
     "w": "attraction",
-    "pos": "n"
+    "pos": "n",
+    "en": "interesting place; appeal",
+    "vi": "điểm tham quan, sức hút"
    },
    {
     "w": "attractive",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "pleasing; appealing",
+    "vi": "hấp dẫn, lôi cuốn"
    },
    {
     "w": "attractively",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in an appealing way",
+    "vi": "một cách hấp dẫn"
+   },
+   {
+    "w": "unattractive",
+    "pos": "adj",
+    "en": "not appealing",
+    "vi": "kém hấp dẫn"
    }
   ],
   "colloc": [
@@ -1397,7 +1583,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "reach a wider audience",
@@ -1446,19 +1631,27 @@
   "family": [
    {
     "w": "automatic",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "working by itself",
+    "vi": "tự động"
    },
    {
     "w": "automate",
-    "pos": "v"
+    "pos": "v",
+    "en": "make work by machine",
+    "vi": "tự động hóa"
    },
    {
     "w": "automation",
-    "pos": "n"
+    "pos": "n",
+    "en": "use of machines",
+    "vi": "sự tự động hóa"
    },
    {
     "w": "automated",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "done by machines",
+    "vi": "được tự động hóa"
    }
   ],
   "colloc": [
@@ -1509,11 +1702,15 @@
   "family": [
    {
     "w": "availability",
-    "pos": "n"
+    "pos": "n",
+    "en": "being free or in stock",
+    "vi": "tình trạng còn hàng, sự sẵn có"
    },
    {
     "w": "unavailable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "not free or in stock",
+    "vi": "không có sẵn, bận"
    }
   ],
   "colloc": [
@@ -1559,7 +1756,9 @@
   "family": [
    {
     "w": "award-winning",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "has won a prize",
+    "vi": "từng đoạt giải"
    }
   ],
   "colloc": [
@@ -1607,7 +1806,14 @@
     "m": "giành được"
    }
   ],
-  "family": [],
+  "family": [
+   {
+    "w": "award",
+    "pos": "n",
+    "en": "prize for achievement",
+    "vi": "giải thưởng"
+   }
+  ],
   "colloc": [
    {
     "c": "award-winning app",
@@ -1651,11 +1857,15 @@
   "family": [
    {
     "w": "beneficial",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "helpful; good for",
+    "vi": "có lợi, hữu ích"
    },
    {
     "w": "beneficiary",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who receives benefits",
+    "vi": "người thụ hưởng"
    }
   ],
   "colloc": [
@@ -1694,7 +1904,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "the company's board of directors",
@@ -1734,7 +1943,9 @@
   "family": [
    {
     "w": "borderline",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "almost in another group",
+    "vi": "sát ranh giới, lưng chừng"
    }
   ],
   "colloc": [
@@ -1769,7 +1980,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "travel brochure",
@@ -1808,8 +2018,22 @@
   "morph": [],
   "family": [
    {
+    "w": "budget",
+    "pos": "v",
+    "en": "plan how to spend money",
+    "vi": "lập ngân sách, dự trù"
+   },
+   {
     "w": "budgetary",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "about a budget",
+    "vi": "thuộc ngân sách"
+   },
+   {
+    "w": "budgeting",
+    "pos": "n",
+    "en": "planning spending",
+    "vi": "việc lập ngân sách"
    }
   ],
   "colloc": [
@@ -1848,7 +2072,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "the next business day",
@@ -1884,7 +2107,15 @@
   "family": [
    {
     "w": "cancellation",
-    "pos": "n"
+    "pos": "n",
+    "en": "act of canceling",
+    "vi": "sự hủy bỏ"
+   },
+   {
+    "w": "canceled",
+    "pos": "adj",
+    "en": "called off, not happening",
+    "vi": "bị hủy"
    }
   ],
   "colloc": [
@@ -1926,7 +2157,9 @@
   "family": [
    {
     "w": "candidacy",
-    "pos": "n"
+    "pos": "n",
+    "en": "being a candidate",
+    "vi": "sự ứng cử, tư cách ứng viên"
    }
   ],
   "colloc": [
@@ -1968,11 +2201,21 @@
   "family": [
    {
     "w": "celebration",
-    "pos": "n"
+    "pos": "n",
+    "en": "special event or party",
+    "vi": "lễ kỷ niệm, buổi tiệc mừng"
+   },
+   {
+    "w": "celebrated",
+    "pos": "adj",
+    "en": "famous and admired",
+    "vi": "nổi tiếng, lừng danh"
    },
    {
     "w": "celebratory",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "for a celebration",
+    "vi": "mang tính ăn mừng"
    }
   ],
   "colloc": [
@@ -2019,15 +2262,21 @@
   "family": [
    {
     "w": "certify",
-    "pos": "v"
+    "pos": "v",
+    "en": "officially confirm",
+    "vi": "chứng nhận, xác nhận"
    },
    {
     "w": "certificate",
-    "pos": "n"
+    "pos": "n",
+    "en": "official document",
+    "vi": "giấy chứng nhận, chứng chỉ"
    },
    {
     "w": "certified",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "officially qualified",
+    "vi": "được chứng nhận"
    }
   ],
   "colloc": [
@@ -2069,7 +2318,21 @@
   "family": [
    {
     "w": "challenging",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "difficult but interesting",
+    "vi": "đầy thử thách, khó khăn"
+   },
+   {
+    "w": "challenge",
+    "pos": "v",
+    "en": "question; test someone",
+    "vi": "thách thức, chất vấn"
+   },
+   {
+    "w": "challenger",
+    "pos": "n",
+    "en": "competitor trying to win",
+    "vi": "người thách đấu, đối thủ"
    }
   ],
   "colloc": [
@@ -2116,11 +2379,15 @@
   "family": [
    {
     "w": "challenge",
-    "pos": "n"
+    "pos": "n",
+    "en": "difficult task",
+    "vi": "thử thách, thách thức"
    },
    {
     "w": "challenge",
-    "pos": "v"
+    "pos": "v",
+    "en": "question; test someone",
+    "vi": "thách thức, chất vấn"
    }
   ],
   "colloc": [
@@ -2165,12 +2432,28 @@
   "morph": [],
   "family": [
    {
-    "w": "charger",
-    "pos": "n"
+    "w": "surcharge",
+    "pos": "n",
+    "en": "extra fee",
+    "vi": "phụ phí, phụ thu"
    },
    {
-    "w": "rechargeable",
-    "pos": "adj"
+    "w": "chargeable",
+    "pos": "adj",
+    "en": "must be paid for",
+    "vi": "phải trả phí"
+   },
+   {
+    "w": "recharge",
+    "pos": "v",
+    "en": "fill a battery again",
+    "vi": "sạc lại, nạp lại"
+   },
+   {
+    "w": "charger",
+    "pos": "n",
+    "en": "device for charging batteries",
+    "vi": "bộ sạc"
    }
   ],
   "colloc": [
@@ -2209,7 +2492,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "member of the city council",
@@ -2245,7 +2527,9 @@
   "family": [
    {
     "w": "clientele",
-    "pos": "n"
+    "pos": "n",
+    "en": "all of a firm's customers",
+    "vi": "tập khách hàng"
    }
   ],
   "colloc": [
@@ -2287,15 +2571,21 @@
   "family": [
    {
     "w": "closure",
-    "pos": "n"
+    "pos": "n",
+    "en": "closing of a place",
+    "vi": "sự đóng cửa"
    },
    {
     "w": "closed",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "not open",
+    "vi": "đóng cửa, đã đóng"
    },
    {
     "w": "closing",
-    "pos": "n"
+    "pos": "n",
+    "en": "end; shutting down",
+    "vi": "sự kết thúc, sự đóng cửa"
    }
   ],
   "colloc": [
@@ -2334,7 +2624,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "my colleagues",
@@ -2374,15 +2663,21 @@
   "family": [
    {
     "w": "collection",
-    "pos": "n"
+    "pos": "n",
+    "en": "group of items; gathering",
+    "vi": "bộ sưu tập, sự thu gom"
    },
    {
     "w": "collector",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who collects",
+    "vi": "người sưu tầm, người thu"
    },
    {
     "w": "collective",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "shared by a group",
+    "vi": "tập thể, chung"
    }
   ],
   "colloc": [
@@ -2433,15 +2728,21 @@
   "family": [
    {
     "w": "collect",
-    "pos": "v"
+    "pos": "v",
+    "en": "gather together",
+    "vi": "thu thập, thu gom"
    },
    {
     "w": "collector",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who collects",
+    "vi": "người sưu tầm, người thu"
    },
    {
     "w": "collective",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "shared by a group",
+    "vi": "tập thể, chung"
    }
   ],
   "colloc": [
@@ -2483,7 +2784,9 @@
   "family": [
    {
     "w": "commencement",
-    "pos": "n"
+    "pos": "n",
+    "en": "beginning; graduation",
+    "vi": "sự bắt đầu, lễ tốt nghiệp"
    }
   ],
   "colloc": [
@@ -2530,11 +2833,15 @@
   "family": [
    {
     "w": "commit",
-    "pos": "v"
+    "pos": "v",
+    "en": "promise; dedicate",
+    "vi": "cam kết, tận tâm"
    },
    {
     "w": "committed",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "dedicated; loyal",
+    "vi": "tận tâm, tận tụy"
    }
   ],
   "colloc": [
@@ -2585,15 +2892,27 @@
   "family": [
    {
     "w": "compete",
-    "pos": "v"
+    "pos": "v",
+    "en": "try to win",
+    "vi": "cạnh tranh, thi đấu"
    },
    {
     "w": "competition",
-    "pos": "n"
+    "pos": "n",
+    "en": "rivalry; contest",
+    "vi": "sự cạnh tranh, cuộc thi"
    },
    {
     "w": "competitive",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "able to compete well",
+    "vi": "cạnh tranh, có sức cạnh tranh"
+   },
+   {
+    "w": "competitiveness",
+    "pos": "n",
+    "en": "ability to compete",
+    "vi": "sức cạnh tranh"
    }
   ],
   "colloc": [
@@ -2631,11 +2950,27 @@
   "family": [
    {
     "w": "completion",
-    "pos": "n"
+    "pos": "n",
+    "en": "act of finishing",
+    "vi": "sự hoàn thành"
+   },
+   {
+    "w": "complete",
+    "pos": "adj",
+    "en": "whole; finished",
+    "vi": "đầy đủ, hoàn tất"
    },
    {
     "w": "completely",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "totally",
+    "vi": "hoàn toàn"
+   },
+   {
+    "w": "incomplete",
+    "pos": "adj",
+    "en": "not finished",
+    "vi": "chưa hoàn chỉnh, thiếu"
    }
   ],
   "colloc": [
@@ -2677,11 +3012,15 @@
   "family": [
    {
     "w": "complicate",
-    "pos": "v"
+    "pos": "v",
+    "en": "make more difficult",
+    "vi": "làm phức tạp"
    },
    {
     "w": "complication",
-    "pos": "n"
+    "pos": "n",
+    "en": "new problem",
+    "vi": "sự rắc rối, biến chứng"
    }
   ],
   "colloc": [
@@ -2719,7 +3058,15 @@
   "family": [
    {
     "w": "compliment",
-    "pos": "n"
+    "pos": "n",
+    "en": "words of praise",
+    "vi": "lời khen"
+   },
+   {
+    "w": "compliment",
+    "pos": "v",
+    "en": "praise someone",
+    "vi": "khen ngợi"
    }
   ],
   "colloc": [
@@ -2758,7 +3105,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "every component of",
@@ -2797,12 +3143,16 @@
   "morph": [],
   "family": [
    {
-    "w": "concerned",
-    "pos": "adj"
+    "w": "concern",
+    "pos": "v",
+    "en": "worry; be about",
+    "vi": "làm lo lắng, liên quan đến"
    },
    {
-    "w": "concerning",
-    "pos": "adj"
+    "w": "concerned",
+    "pos": "adj",
+    "en": "worried; involved",
+    "vi": "lo lắng, có liên quan"
    }
   ],
   "colloc": [
@@ -2841,7 +3191,14 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "conduct",
+    "pos": "n",
+    "en": "way of behaving",
+    "vi": "hạnh kiểm, cách hành xử"
+   }
+  ],
   "colloc": [
    {
     "c": "conduct a survey",
@@ -2881,7 +3238,9 @@
   "family": [
    {
     "w": "confer",
-    "pos": "v"
+    "pos": "v",
+    "en": "discuss together; grant",
+    "vi": "bàn bạc, trao tặng"
    }
   ],
   "colloc": [
@@ -2920,7 +3279,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "in conference room B",
@@ -2965,11 +3323,21 @@
   "family": [
    {
     "w": "consistent",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "always the same",
+    "vi": "nhất quán, ổn định"
    },
    {
     "w": "consistency",
-    "pos": "n"
+    "pos": "n",
+    "en": "being the same over time",
+    "vi": "tính nhất quán"
+   },
+   {
+    "w": "inconsistent",
+    "pos": "adj",
+    "en": "changing; not regular",
+    "vi": "không nhất quán"
    }
   ],
   "colloc": [
@@ -3016,11 +3384,21 @@
   "family": [
    {
     "w": "construct",
-    "pos": "v"
+    "pos": "v",
+    "en": "build",
+    "vi": "xây dựng"
    },
    {
     "w": "constructive",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "helpful and useful",
+    "vi": "mang tính xây dựng"
+   },
+   {
+    "w": "reconstruction",
+    "pos": "n",
+    "en": "rebuilding",
+    "vi": "sự tái thiết, xây dựng lại"
    }
   ],
   "colloc": [
@@ -3071,11 +3449,21 @@
   "family": [
    {
     "w": "consult",
-    "pos": "v"
+    "pos": "v",
+    "en": "ask for advice",
+    "vi": "tham khảo, hỏi ý kiến"
    },
    {
     "w": "consultant",
-    "pos": "n"
+    "pos": "n",
+    "en": "expert who advises",
+    "vi": "chuyên gia tư vấn"
+   },
+   {
+    "w": "consulting",
+    "pos": "n",
+    "en": "advice business",
+    "vi": "ngành tư vấn, dịch vụ tư vấn"
    }
   ],
   "colloc": [
@@ -3110,7 +3498,14 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "contact",
+    "pos": "n",
+    "en": "person you know; communication",
+    "vi": "người liên hệ, sự liên lạc"
+   }
+  ],
   "colloc": [
    {
     "c": "contact me directly",
@@ -3154,11 +3549,15 @@
   "family": [
    {
     "w": "contractor",
-    "pos": "n"
+    "pos": "n",
+    "en": "company hired for work",
+    "vi": "nhà thầu"
    },
    {
     "w": "contractual",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "in a contract",
+    "vi": "theo hợp đồng"
    }
   ],
   "colloc": [
@@ -3200,15 +3599,27 @@
   "family": [
    {
     "w": "convenient",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "easy and suitable",
+    "vi": "thuận tiện, tiện lợi"
    },
    {
     "w": "conveniently",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a handy way",
+    "vi": "một cách thuận tiện"
    },
    {
     "w": "inconvenience",
-    "pos": "n"
+    "pos": "n",
+    "en": "trouble or problem",
+    "vi": "sự bất tiện, phiền phức"
+   },
+   {
+    "w": "inconvenient",
+    "pos": "adj",
+    "en": "causing trouble",
+    "vi": "bất tiện"
    }
   ],
   "colloc": [
@@ -3246,15 +3657,27 @@
   "family": [
    {
     "w": "convenience",
-    "pos": "n"
+    "pos": "n",
+    "en": "ease; usefulness",
+    "vi": "sự tiện lợi"
    },
    {
     "w": "conveniently",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a handy way",
+    "vi": "một cách thuận tiện"
    },
    {
     "w": "inconvenient",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "causing trouble",
+    "vi": "bất tiện"
+   },
+   {
+    "w": "inconvenience",
+    "pos": "n",
+    "en": "trouble or problem",
+    "vi": "sự bất tiện, phiền phức"
    }
   ],
   "colloc": [
@@ -3292,11 +3715,15 @@
   "family": [
    {
     "w": "coordinator",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who organizes",
+    "vi": "điều phối viên"
    },
    {
     "w": "coordination",
-    "pos": "n"
+    "pos": "n",
+    "en": "organizing work together",
+    "vi": "sự phối hợp, điều phối"
    }
   ],
   "colloc": [
@@ -3331,7 +3758,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "present this coupon",
@@ -3368,7 +3794,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "construction crew",
@@ -3407,8 +3832,16 @@
   "morph": [],
   "family": [
    {
+    "w": "delay",
+    "pos": "v",
+    "en": "make late; postpone",
+    "vi": "trì hoãn, làm chậm"
+   },
+   {
     "w": "delayed",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "late",
+    "vi": "bị trễ, bị hoãn"
    }
   ],
   "colloc": [
@@ -3450,7 +3883,9 @@
   "family": [
    {
     "w": "deliciously",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a tasty way",
+    "vi": "một cách ngon lành"
    }
   ],
   "colloc": [
@@ -3488,7 +3923,15 @@
   "family": [
    {
     "w": "delivery",
-    "pos": "n"
+    "pos": "n",
+    "en": "bringing goods",
+    "vi": "sự giao hàng"
+   },
+   {
+    "w": "deliverable",
+    "pos": "n",
+    "en": "result to hand over",
+    "vi": "sản phẩm bàn giao"
    }
   ],
   "colloc": [
@@ -3539,7 +3982,15 @@
   "family": [
    {
     "w": "deliver",
-    "pos": "v"
+    "pos": "v",
+    "en": "bring goods to someone",
+    "vi": "giao hàng, chuyển phát"
+   },
+   {
+    "w": "deliverable",
+    "pos": "n",
+    "en": "result to hand over",
+    "vi": "sản phẩm bàn giao"
    }
   ],
   "colloc": [
@@ -3580,8 +4031,16 @@
   "morph": [],
   "family": [
    {
+    "w": "demand",
+    "pos": "v",
+    "en": "ask for firmly",
+    "vi": "yêu cầu, đòi hỏi"
+   },
+   {
     "w": "demanding",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "needing much effort",
+    "vi": "đòi hỏi cao, khắt khe"
    }
   ],
   "colloc": [
@@ -3623,7 +4082,9 @@
   "family": [
    {
     "w": "departmental",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "relating to a department",
+    "vi": "thuộc phòng ban"
    }
   ],
   "colloc": [
@@ -3669,7 +4130,15 @@
   "family": [
    {
     "w": "designer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who designs things",
+    "vi": "nhà thiết kế"
+   },
+   {
+    "w": "redesign",
+    "pos": "v",
+    "en": "design again in a new way",
+    "vi": "thiết kế lại"
    }
   ],
   "colloc": [
@@ -3708,7 +4177,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "despite the rain",
@@ -3748,11 +4216,15 @@
   "family": [
    {
     "w": "determination",
-    "pos": "n"
+    "pos": "n",
+    "en": "firm decision or finding out",
+    "vi": "sự quyết tâm, sự xác định"
    },
    {
     "w": "determined",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "having a firm decision",
+    "vi": "quyết tâm, kiên quyết"
    }
   ],
   "colloc": [
@@ -3794,11 +4266,21 @@
   "family": [
    {
     "w": "development",
-    "pos": "n"
+    "pos": "n",
+    "en": "process of creating or growing",
+    "vi": "sự phát triển, sự xây dựng"
    },
    {
     "w": "developer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person or company that develops",
+    "vi": "nhà phát triển, chủ đầu tư"
+   },
+   {
+    "w": "developing",
+    "pos": "adj",
+    "en": "still growing or changing",
+    "vi": "đang phát triển"
    }
   ],
   "colloc": [
@@ -3840,15 +4322,33 @@
   "family": [
    {
     "w": "director",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who manages a company",
+    "vi": "giám đốc, người chỉ đạo"
    },
    {
     "w": "direction",
-    "pos": "n"
+    "pos": "n",
+    "en": "guidance or way to go",
+    "vi": "sự chỉ đạo, phương hướng"
    },
    {
     "w": "directly",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "without anyone in between",
+    "vi": "trực tiếp"
+   },
+   {
+    "w": "direct",
+    "pos": "adj",
+    "en": "going straight, no middle step",
+    "vi": "trực tiếp, thẳng"
+   },
+   {
+    "w": "directive",
+    "pos": "n",
+    "en": "official order or instruction",
+    "vi": "chỉ thị"
    }
   ],
   "colloc": [
@@ -3895,11 +4395,15 @@
   "family": [
    {
     "w": "direct",
-    "pos": "v"
+    "pos": "v",
+    "en": "manage or be in charge",
+    "vi": "điều hành, chỉ đạo"
    },
    {
     "w": "direction",
-    "pos": "n"
+    "pos": "n",
+    "en": "guidance or management",
+    "vi": "sự chỉ đạo, phương hướng"
    }
   ],
   "colloc": [
@@ -3941,11 +4445,15 @@
   "family": [
    {
     "w": "distribution",
-    "pos": "n"
+    "pos": "n",
+    "en": "act of giving out or supplying",
+    "vi": "sự phân phối, sự phân phát"
    },
    {
     "w": "distributor",
-    "pos": "n"
+    "pos": "n",
+    "en": "company that supplies goods to sellers",
+    "vi": "nhà phân phối"
    }
   ],
   "colloc": [
@@ -3987,11 +4495,15 @@
   "family": [
    {
     "w": "divide",
-    "pos": "v"
+    "pos": "v",
+    "en": "separate into parts",
+    "vi": "chia, phân chia"
    },
    {
     "w": "divisional",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "relating to a company division",
+    "vi": "thuộc bộ phận, thuộc khối"
    }
   ],
   "colloc": [
@@ -4029,11 +4541,15 @@
   "family": [
    {
     "w": "donation",
-    "pos": "n"
+    "pos": "n",
+    "en": "money or goods given freely",
+    "vi": "khoản quyên góp, sự tặng"
    },
    {
     "w": "donor",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who gives money or goods",
+    "vi": "nhà tài trợ, người quyên góp"
    }
   ],
   "colloc": [
@@ -4068,7 +4584,14 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "downtown",
+    "pos": "adv",
+    "en": "to or in the city center",
+    "vi": "ở trung tâm thành phố"
+   }
+  ],
   "colloc": [
    {
     "c": "downtown location",
@@ -4109,7 +4632,14 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "redraft",
+    "pos": "v",
+    "en": "write a new version",
+    "vi": "soạn lại, viết lại"
+   }
+  ],
   "colloc": [
    {
     "c": "a draft of the report",
@@ -4149,11 +4679,15 @@
   "family": [
    {
     "w": "eagerly",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "with strong interest",
+    "vi": "một cách háo hức"
    },
    {
     "w": "eagerness",
-    "pos": "n"
+    "pos": "n",
+    "en": "strong wish to do something",
+    "vi": "sự háo hức, sự hăng hái"
    }
   ],
   "colloc": [
@@ -4191,15 +4725,21 @@
   "family": [
    {
     "w": "editor",
-    "pos": "n"
-   },
-   {
-    "w": "edition",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who edits texts",
+    "vi": "biên tập viên"
    },
    {
     "w": "editorial",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "relating to editing",
+    "vi": "thuộc biên tập"
+   },
+   {
+    "w": "edition",
+    "pos": "n",
+    "en": "one version of a publication",
+    "vi": "ấn bản, phiên bản"
    }
   ],
   "colloc": [
@@ -4245,20 +4785,28 @@
   ],
   "family": [
    {
-    "w": "effect",
-    "pos": "n"
-   },
-   {
     "w": "effectively",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a way that works well",
+    "vi": "một cách hiệu quả"
    },
    {
     "w": "effectiveness",
-    "pos": "n"
+    "pos": "n",
+    "en": "how well something works",
+    "vi": "tính hiệu quả"
    },
    {
     "w": "ineffective",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "not producing good results",
+    "vi": "không hiệu quả"
+   },
+   {
+    "w": "effect",
+    "pos": "n",
+    "en": "result or change caused",
+    "vi": "tác động, hiệu lực"
    }
   ],
   "colloc": [
@@ -4309,11 +4857,15 @@
   "family": [
    {
     "w": "electronic",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "using computers or electricity",
+    "vi": "điện tử"
    },
    {
     "w": "electronics",
-    "pos": "n"
+    "pos": "n",
+    "en": "electronic devices as a group",
+    "vi": "đồ điện tử"
    }
   ],
   "colloc": [
@@ -4360,11 +4912,21 @@
   "family": [
    {
     "w": "encouragement",
-    "pos": "n"
+    "pos": "n",
+    "en": "words or acts that give support",
+    "vi": "sự khuyến khích, sự động viên"
    },
    {
     "w": "encouraging",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "giving hope or confidence",
+    "vi": "đáng khích lệ"
+   },
+   {
+    "w": "discourage",
+    "pos": "v",
+    "en": "try to stop someone doing",
+    "vi": "ngăn cản, làm nản lòng"
    }
   ],
   "colloc": [
@@ -4402,11 +4964,15 @@
   "family": [
    {
     "w": "enhancement",
-    "pos": "n"
+    "pos": "n",
+    "en": "an improvement or upgrade",
+    "vi": "sự nâng cao, sự cải tiến"
    },
    {
     "w": "enhanced",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "improved, made better",
+    "vi": "được nâng cấp, được cải thiện"
    }
   ],
   "colloc": [
@@ -4453,7 +5019,9 @@
   "family": [
    {
     "w": "sure",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "certain, without doubt",
+    "vi": "chắc chắn"
    }
   ],
   "colloc": [
@@ -4504,11 +5072,15 @@
   "family": [
    {
     "w": "equip",
-    "pos": "v"
+    "pos": "v",
+    "en": "provide the needed tools",
+    "vi": "trang bị"
    },
    {
     "w": "equipped",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "having the needed tools",
+    "vi": "được trang bị"
    }
   ],
   "colloc": [
@@ -4550,11 +5122,15 @@
   "family": [
    {
     "w": "ergonomics",
-    "pos": "n"
+    "pos": "n",
+    "en": "study of comfortable work design",
+    "vi": "công thái học"
    },
    {
     "w": "ergonomically",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a comfortable work design",
+    "vi": "theo công thái học"
    }
   ],
   "colloc": [
@@ -4591,8 +5167,16 @@
   "morph": [],
   "family": [
    {
+    "w": "exchange",
+    "pos": "n",
+    "en": "act of trading one thing",
+    "vi": "sự trao đổi, sự đổi hàng"
+   },
+   {
     "w": "exchangeable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "able to be swapped",
+    "vi": "có thể đổi được"
    }
   ],
   "colloc": [
@@ -4634,11 +5218,21 @@
   "family": [
    {
     "w": "execute",
-    "pos": "v"
+    "pos": "v",
+    "en": "carry out a plan",
+    "vi": "thực hiện, thi hành"
    },
    {
     "w": "execution",
-    "pos": "n"
+    "pos": "n",
+    "en": "carrying out a plan",
+    "vi": "sự thực hiện, sự thi hành"
+   },
+   {
+    "w": "executive",
+    "pos": "adj",
+    "en": "relating to top management",
+    "vi": "điều hành, cấp cao"
    }
   ],
   "colloc": [
@@ -4684,11 +5278,15 @@
   "family": [
    {
     "w": "exhibition",
-    "pos": "n"
+    "pos": "n",
+    "en": "public show of items",
+    "vi": "cuộc triển lãm"
    },
    {
     "w": "exhibitor",
-    "pos": "n"
+    "pos": "n",
+    "en": "company showing at an exhibition",
+    "vi": "đơn vị trưng bày"
    }
   ],
   "colloc": [
@@ -4730,7 +5328,9 @@
   "family": [
    {
     "w": "expansion",
-    "pos": "n"
+    "pos": "n",
+    "en": "growth in size or scope",
+    "vi": "sự mở rộng"
    }
   ],
   "colloc": [
@@ -4772,7 +5372,9 @@
   "family": [
    {
     "w": "expedited",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "handled faster than usual",
+    "vi": "cấp tốc, được đẩy nhanh"
    }
   ],
   "colloc": [
@@ -4818,11 +5420,15 @@
   "family": [
    {
     "w": "expertise",
-    "pos": "n"
+    "pos": "n",
+    "en": "special skill or knowledge",
+    "vi": "chuyên môn"
    },
    {
     "w": "expertly",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "with great skill",
+    "vi": "một cách thành thạo"
    }
   ],
   "colloc": [
@@ -4873,15 +5479,21 @@
   "family": [
    {
     "w": "expert",
-    "pos": "n"
+    "pos": "n",
+    "en": "person with special skill",
+    "vi": "chuyên gia"
    },
    {
     "w": "expert",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "having special skill",
+    "vi": "thành thạo, lành nghề"
    },
    {
     "w": "expertly",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "with great skill",
+    "vi": "một cách thành thạo"
    }
   ],
   "colloc": [
@@ -4923,15 +5535,21 @@
   "family": [
    {
     "w": "expiration",
-    "pos": "n"
+    "pos": "n",
+    "en": "end of a valid period",
+    "vi": "sự hết hạn"
    },
    {
     "w": "expiry",
-    "pos": "n"
+    "pos": "n",
+    "en": "end of a valid period",
+    "vi": "sự hết hạn"
    },
    {
     "w": "expired",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "no longer valid",
+    "vi": "đã hết hạn"
    }
   ],
   "colloc": [
@@ -4969,15 +5587,21 @@
   "family": [
    {
     "w": "exploration",
-    "pos": "n"
+    "pos": "n",
+    "en": "act of looking into something",
+    "vi": "sự khảo sát, sự thăm dò"
    },
    {
     "w": "exploratory",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "done to find out more",
+    "vi": "mang tính thăm dò"
    },
    {
     "w": "explorer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who explores",
+    "vi": "nhà thám hiểm"
    }
   ],
   "colloc": [
@@ -5019,11 +5643,9 @@
   "family": [
    {
     "w": "extend",
-    "pos": "v"
-   },
-   {
-    "w": "extensive",
-    "pos": "adj"
+    "pos": "v",
+    "en": "make longer or larger",
+    "vi": "gia hạn, mở rộng"
    }
   ],
   "colloc": [
@@ -5060,16 +5682,28 @@
   "morph": [],
   "family": [
    {
+    "w": "extensively",
+    "pos": "adv",
+    "en": "to a large degree",
+    "vi": "một cách rộng rãi"
+   },
+   {
     "w": "extend",
-    "pos": "v"
+    "pos": "v",
+    "en": "make longer or larger",
+    "vi": "gia hạn, mở rộng"
    },
    {
     "w": "extension",
-    "pos": "n"
+    "pos": "n",
+    "en": "extra time or added part",
+    "vi": "sự gia hạn, phần mở rộng"
    },
    {
-    "w": "extensively",
-    "pos": "adv"
+    "w": "extent",
+    "pos": "n",
+    "en": "size or degree of something",
+    "vi": "mức độ, phạm vi"
    }
   ],
   "colloc": [
@@ -5112,7 +5746,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "exterior walls",
@@ -5152,11 +5785,15 @@
   "family": [
    {
     "w": "facilitate",
-    "pos": "v"
+    "pos": "v",
+    "en": "make a process easier",
+    "vi": "tạo điều kiện, hỗ trợ"
    },
    {
     "w": "facilitator",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who leads a session",
+    "vi": "người điều phối"
    }
   ],
   "colloc": [
@@ -5195,7 +5832,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "fast-paced environment",
@@ -5235,7 +5871,9 @@
   "family": [
    {
     "w": "featured",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "shown as special or main",
+    "vi": "nổi bật, được giới thiệu"
    }
   ],
   "colloc": [
@@ -5274,7 +5912,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "a fee of",
@@ -5320,7 +5957,6 @@
     "m": "ngược lại"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "provide feedback on",
@@ -5369,11 +6005,15 @@
   "family": [
    {
     "w": "final",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "last, coming at the end",
+    "vi": "cuối cùng"
    },
    {
     "w": "finally",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "at last, in the end",
+    "vi": "cuối cùng, sau cùng"
    }
   ],
   "colloc": [
@@ -5412,7 +6052,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "with a focus on",
@@ -5448,11 +6087,21 @@
   "family": [
    {
     "w": "founder",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who starts a company",
+    "vi": "người sáng lập"
    },
    {
     "w": "foundation",
-    "pos": "n"
+    "pos": "n",
+    "en": "base or charity organization",
+    "vi": "nền tảng, quỹ"
+   },
+   {
+    "w": "founding",
+    "pos": "adj",
+    "en": "present at the start",
+    "vi": "sáng lập"
    }
   ],
   "colloc": [
@@ -5487,7 +6136,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "full-time position",
@@ -5532,15 +6180,21 @@
   "family": [
    {
     "w": "function",
-    "pos": "n"
+    "pos": "n",
+    "en": "purpose or official event",
+    "vi": "chức năng, buổi tiệc"
    },
    {
     "w": "functionality",
-    "pos": "n"
+    "pos": "n",
+    "en": "features a product offers",
+    "vi": "tính năng"
    },
    {
     "w": "functionally",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in terms of how it works",
+    "vi": "về mặt chức năng"
    }
   ],
   "colloc": [
@@ -5575,7 +6229,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "furnace ductwork",
@@ -5608,7 +6261,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "celebrate the grand opening",
@@ -5644,11 +6296,15 @@
   "family": [
    {
     "w": "grateful",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "feeling thankful",
+    "vi": "biết ơn"
    },
    {
     "w": "gratefully",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a thankful way",
+    "vi": "một cách biết ơn"
    }
   ],
   "colloc": [
@@ -5694,7 +6350,9 @@
   "family": [
    {
     "w": "guaranteed",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "certain to happen",
+    "vi": "được bảo đảm"
    }
   ],
   "colloc": [
@@ -5745,15 +6403,21 @@
   "family": [
    {
     "w": "guide",
-    "pos": "v"
+    "pos": "v",
+    "en": "show the way, advise",
+    "vi": "hướng dẫn, dẫn đường"
    },
    {
     "w": "guide",
-    "pos": "n"
+    "pos": "n",
+    "en": "person or book that guides",
+    "vi": "hướng dẫn viên, sách hướng dẫn"
    },
    {
     "w": "guideline",
-    "pos": "n"
+    "pos": "n",
+    "en": "rule on how to act",
+    "vi": "hướng dẫn, nguyên tắc"
    }
   ],
   "colloc": [
@@ -5796,7 +6460,14 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "heading",
+    "pos": "n",
+    "en": "title at the top of text",
+    "vi": "tiêu đề, đề mục"
+   }
+  ],
   "colloc": [
    {
     "c": "the new head of",
@@ -5845,7 +6516,9 @@
   "family": [
    {
     "w": "headquartered",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "having its main office in",
+    "vi": "có trụ sở chính tại"
    }
   ],
   "colloc": [
@@ -5891,7 +6564,9 @@
   "family": [
    {
     "w": "highlighter",
-    "pos": "n"
+    "pos": "n",
+    "en": "pen for marking text",
+    "vi": "bút dạ quang"
    }
   ],
   "colloc": [
@@ -5933,7 +6608,15 @@
   "family": [
    {
     "w": "hiring",
-    "pos": "n"
+    "pos": "n",
+    "en": "process of employing people",
+    "vi": "việc tuyển dụng"
+   },
+   {
+    "w": "hire",
+    "pos": "n",
+    "en": "newly employed person",
+    "vi": "nhân viên mới tuyển"
    }
   ],
   "colloc": [
@@ -5968,7 +6651,14 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "host",
+    "pos": "n",
+    "en": "person who holds an event",
+    "vi": "chủ nhà, người dẫn chương trình"
+   }
+  ],
   "colloc": [
    {
     "c": "host a party",
@@ -6008,11 +6698,15 @@
   "family": [
    {
     "w": "implication",
-    "pos": "n"
+    "pos": "n",
+    "en": "possible effect or meaning",
+    "vi": "hệ quả, hàm ý"
    },
    {
     "w": "implied",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "suggested but not said",
+    "vi": "ngầm hiểu, được ngụ ý"
    }
   ],
   "colloc": [
@@ -6047,7 +6741,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "in-person meeting",
@@ -6092,15 +6785,21 @@
   "family": [
    {
     "w": "inconvenient",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "causing trouble or difficulty",
+    "vi": "bất tiện"
    },
    {
     "w": "convenience",
-    "pos": "n"
+    "pos": "n",
+    "en": "being easy and useful",
+    "vi": "sự tiện lợi"
    },
    {
     "w": "convenient",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "easy and suitable",
+    "vi": "tiện lợi, thuận tiện"
    }
   ],
   "colloc": [
@@ -6142,11 +6841,15 @@
   "family": [
    {
     "w": "indication",
-    "pos": "n"
+    "pos": "n",
+    "en": "sign that shows something",
+    "vi": "dấu hiệu, sự cho thấy"
    },
    {
     "w": "indicator",
-    "pos": "n"
+    "pos": "n",
+    "en": "sign or measure of something",
+    "vi": "chỉ số, chỉ báo"
    }
   ],
   "colloc": [
@@ -6185,7 +6888,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "fresh ingredients",
@@ -6221,11 +6923,15 @@
   "family": [
    {
     "w": "initiate",
-    "pos": "v"
+    "pos": "v",
+    "en": "start a plan or process",
+    "vi": "khởi xướng, bắt đầu"
    },
    {
     "w": "initiation",
-    "pos": "n"
+    "pos": "n",
+    "en": "start of a process",
+    "vi": "sự khởi xướng"
    }
   ],
   "colloc": [
@@ -6275,16 +6981,22 @@
   ],
   "family": [
    {
-    "w": "innovate",
-    "pos": "v"
+    "w": "innovative",
+    "pos": "adj",
+    "en": "using new ideas",
+    "vi": "đổi mới, sáng tạo"
    },
    {
-    "w": "innovative",
-    "pos": "adj"
+    "w": "innovate",
+    "pos": "v",
+    "en": "bring in new ideas",
+    "vi": "đổi mới, cải tiến"
    },
    {
     "w": "innovator",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who brings new ideas",
+    "vi": "người đổi mới"
    }
   ],
   "colloc": [
@@ -6322,7 +7034,9 @@
   "family": [
    {
     "w": "inquire",
-    "pos": "v"
+    "pos": "v",
+    "en": "ask for information",
+    "vi": "hỏi, hỏi thăm"
    }
   ],
   "colloc": [
@@ -6373,7 +7087,9 @@
   "family": [
    {
     "w": "insightful",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "showing deep understanding",
+    "vi": "sâu sắc"
    }
   ],
   "colloc": [
@@ -6424,11 +7140,15 @@
   "family": [
    {
     "w": "inspect",
-    "pos": "v"
+    "pos": "v",
+    "en": "check something carefully",
+    "vi": "kiểm tra, thanh tra"
    },
    {
     "w": "inspector",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who checks officially",
+    "vi": "thanh tra viên"
    }
   ],
   "colloc": [
@@ -6470,7 +7190,15 @@
   "family": [
    {
     "w": "installation",
-    "pos": "n"
+    "pos": "n",
+    "en": "act of setting up equipment",
+    "vi": "sự lắp đặt, sự cài đặt"
+   },
+   {
+    "w": "installer",
+    "pos": "n",
+    "en": "person who installs equipment",
+    "vi": "thợ lắp đặt"
    }
   ],
   "colloc": [
@@ -6509,7 +7237,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "instead of",
@@ -6553,16 +7280,22 @@
   ],
   "family": [
    {
-    "w": "instruct",
-    "pos": "v"
+    "w": "instruction",
+    "pos": "n",
+    "en": "direction on what to do",
+    "vi": "hướng dẫn, chỉ dẫn"
    },
    {
-    "w": "instruction",
-    "pos": "n"
+    "w": "instruct",
+    "pos": "v",
+    "en": "tell or teach someone",
+    "vi": "hướng dẫn, chỉ thị"
    },
    {
     "w": "instructional",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "made for teaching",
+    "vi": "mang tính hướng dẫn"
    }
   ],
   "colloc": [
@@ -6617,11 +7350,15 @@
   "family": [
    {
     "w": "interviewer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person asking the questions",
+    "vi": "người phỏng vấn"
    },
    {
     "w": "interviewee",
-    "pos": "n"
+    "pos": "n",
+    "en": "person being interviewed",
+    "vi": "người được phỏng vấn"
    }
   ],
   "colloc": [
@@ -6672,11 +7409,15 @@
   "family": [
    {
     "w": "introduce",
-    "pos": "v"
+    "pos": "v",
+    "en": "present someone or something new",
+    "vi": "giới thiệu, đưa vào"
    },
    {
     "w": "introductory",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "first, for beginners",
+    "vi": "mở đầu, giới thiệu"
    }
   ],
   "colloc": [
@@ -6715,7 +7456,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "take inventory",
@@ -6755,11 +7495,15 @@
   "family": [
    {
     "w": "invitation",
-    "pos": "n"
+    "pos": "n",
+    "en": "request to come",
+    "vi": "lời mời, thư mời"
    },
    {
     "w": "inviting",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "attractive and welcoming",
+    "vi": "hấp dẫn, mời gọi"
    }
   ],
   "colloc": [
@@ -6810,15 +7554,21 @@
   "family": [
    {
     "w": "invite",
-    "pos": "v"
+    "pos": "v",
+    "en": "ask someone to come",
+    "vi": "mời"
    },
    {
     "w": "invitation",
-    "pos": "n"
+    "pos": "n",
+    "en": "request to come",
+    "vi": "lời mời, thư mời"
    },
    {
     "w": "invitingly",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a welcoming way",
+    "vi": "một cách mời gọi"
    }
   ],
   "colloc": [
@@ -6860,7 +7610,15 @@
   "family": [
    {
     "w": "joint",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "shared by two or more",
+    "vi": "chung, cùng hợp tác"
+   },
+   {
+    "w": "jointly",
+    "pos": "adv",
+    "en": "together with others",
+    "vi": "cùng nhau, chung"
    }
   ],
   "colloc": [
@@ -6911,15 +7669,21 @@
   "family": [
    {
     "w": "landscape",
-    "pos": "n"
+    "pos": "n",
+    "en": "view of an area of land",
+    "vi": "cảnh quan, phong cảnh"
    },
    {
     "w": "landscape",
-    "pos": "v"
+    "pos": "v",
+    "en": "design a garden area",
+    "vi": "thiết kế cảnh quan"
    },
    {
     "w": "landscaper",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who designs gardens",
+    "vi": "thợ làm cảnh quan"
    }
   ],
   "colloc": [
@@ -6958,7 +7722,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "launch a new product",
@@ -7002,15 +7765,27 @@
   "family": [
    {
     "w": "leader",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who leads a group",
+    "vi": "người lãnh đạo, trưởng nhóm"
    },
    {
     "w": "leadership",
-    "pos": "n"
+    "pos": "n",
+    "en": "ability or group that leads",
+    "vi": "khả năng lãnh đạo, ban lãnh đạo"
    },
    {
     "w": "leading",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "most important or successful",
+    "vi": "hàng đầu, chủ chốt"
+   },
+   {
+    "w": "lead",
+    "pos": "n",
+    "en": "possible new customer",
+    "vi": "khách hàng tiềm năng"
    }
   ],
   "colloc": [
@@ -7060,16 +7835,22 @@
   ],
   "family": [
    {
-    "w": "lead",
-    "pos": "v"
+    "w": "leader",
+    "pos": "n",
+    "en": "person who leads a group",
+    "vi": "người lãnh đạo, trưởng nhóm"
    },
    {
-    "w": "leader",
-    "pos": "n"
+    "w": "lead",
+    "pos": "v",
+    "en": "be in charge, guide",
+    "vi": "dẫn dắt, lãnh đạo"
    },
    {
     "w": "leading",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "most important or successful",
+    "vi": "hàng đầu, chủ chốt"
    }
   ],
   "colloc": [
@@ -7111,11 +7892,27 @@
   "family": [
    {
     "w": "limited",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "small in amount",
+    "vi": "có hạn, hạn chế"
+   },
+   {
+    "w": "limit",
+    "pos": "v",
+    "en": "keep within a set amount",
+    "vi": "giới hạn, hạn chế"
    },
    {
     "w": "limitation",
-    "pos": "n"
+    "pos": "n",
+    "en": "rule or weakness that restricts",
+    "vi": "sự hạn chế, giới hạn"
+   },
+   {
+    "w": "unlimited",
+    "pos": "adj",
+    "en": "without any limit",
+    "vi": "không giới hạn"
    }
   ],
   "colloc": [
@@ -7166,19 +7963,27 @@
   "family": [
    {
     "w": "limit",
-    "pos": "n"
+    "pos": "n",
+    "en": "highest amount allowed",
+    "vi": "giới hạn, hạn mức"
    },
    {
     "w": "limit",
-    "pos": "v"
-   },
-   {
-    "w": "limitation",
-    "pos": "n"
+    "pos": "v",
+    "en": "keep within a set amount",
+    "vi": "giới hạn, hạn chế"
    },
    {
     "w": "unlimited",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "without any limit",
+    "vi": "không giới hạn"
+   },
+   {
+    "w": "limitation",
+    "pos": "n",
+    "en": "rule or weakness that restricts",
+    "vi": "sự hạn chế, giới hạn"
    }
   ],
   "colloc": [
@@ -7217,7 +8022,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "hotel lobby",
@@ -7266,11 +8070,27 @@
   "family": [
    {
     "w": "locate",
-    "pos": "v"
+    "pos": "v",
+    "en": "find or place something",
+    "vi": "xác định vị trí, đặt ở"
    },
    {
     "w": "located",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "situated in a place",
+    "vi": "nằm ở, tọa lạc"
+   },
+   {
+    "w": "relocate",
+    "pos": "v",
+    "en": "move to a new place",
+    "vi": "di dời, chuyển địa điểm"
+   },
+   {
+    "w": "relocation",
+    "pos": "n",
+    "en": "moving to a new place",
+    "vi": "sự di dời, chuyển công tác"
    }
   ],
   "colloc": [
@@ -7309,7 +8129,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "company logo",
@@ -7342,7 +8161,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "look forward to hearing from you",
@@ -7378,7 +8196,15 @@
   "family": [
    {
     "w": "maintenance",
-    "pos": "n"
+    "pos": "n",
+    "en": "keeping things in good condition",
+    "vi": "sự bảo trì, sự duy trì"
+   },
+   {
+    "w": "well-maintained",
+    "pos": "adj",
+    "en": "kept in good condition",
+    "vi": "được bảo dưỡng tốt"
    }
   ],
   "colloc": [
@@ -7420,7 +8246,15 @@
   "family": [
    {
     "w": "maintain",
-    "pos": "v"
+    "pos": "v",
+    "en": "keep in good condition",
+    "vi": "bảo trì, duy trì"
+   },
+   {
+    "w": "well-maintained",
+    "pos": "adj",
+    "en": "kept in good condition",
+    "vi": "được bảo dưỡng tốt"
    }
   ],
   "colloc": [
@@ -7471,11 +8305,21 @@
   "family": [
    {
     "w": "manufacture",
-    "pos": "v"
+    "pos": "v",
+    "en": "make goods in a factory",
+    "vi": "sản xuất, chế tạo"
    },
    {
     "w": "manufacturing",
-    "pos": "n"
+    "pos": "n",
+    "en": "the industry of making goods",
+    "vi": "ngành sản xuất"
+   },
+   {
+    "w": "manufactured",
+    "pos": "adj",
+    "en": "made in a factory",
+    "vi": "được sản xuất"
    }
   ],
   "colloc": [
@@ -7517,11 +8361,21 @@
   "family": [
    {
     "w": "matching",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "the same or going well together",
+    "vi": "khớp, đồng bộ"
+   },
+   {
+    "w": "match",
+    "pos": "n",
+    "en": "a good fit or pairing",
+    "vi": "sự phù hợp, sự tương xứng"
    },
    {
     "w": "mismatch",
-    "pos": "n"
+    "pos": "n",
+    "en": "things that do not fit",
+    "vi": "sự không khớp"
    }
   ],
   "colloc": [
@@ -7559,7 +8413,9 @@
   "family": [
    {
     "w": "memorandum",
-    "pos": "n"
+    "pos": "n",
+    "en": "formal word for memo",
+    "vi": "bản ghi nhớ, công văn"
    }
   ],
   "colloc": [
@@ -7605,11 +8461,21 @@
   "family": [
    {
     "w": "mentorship",
-    "pos": "n"
+    "pos": "n",
+    "en": "guidance from a mentor",
+    "vi": "sự cố vấn, sự kèm cặp"
    },
    {
     "w": "mentee",
-    "pos": "n"
+    "pos": "n",
+    "en": "person being mentored",
+    "vi": "người được kèm cặp"
+   },
+   {
+    "w": "mentoring",
+    "pos": "n",
+    "en": "the act of guiding someone",
+    "vi": "việc hướng dẫn, kèm cặp"
    }
   ],
   "colloc": [
@@ -7647,7 +8513,9 @@
   "family": [
    {
     "w": "merge",
-    "pos": "v"
+    "pos": "v",
+    "en": "combine into one",
+    "vi": "sáp nhập, hợp nhất"
    }
   ],
   "colloc": [
@@ -7695,7 +8563,6 @@
     "m": "cột đá"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "reach a milestone",
@@ -7744,11 +8611,15 @@
   "family": [
    {
     "w": "near",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "close in distance or time",
+    "vi": "gần"
    },
    {
-    "w": "near",
-    "pos": "adv"
+    "w": "nearby",
+    "pos": "adj",
+    "en": "not far away",
+    "vi": "ở gần đó, lân cận"
    }
   ],
   "colloc": [
@@ -7799,11 +8670,15 @@
   "family": [
    {
     "w": "neighbor",
-    "pos": "n"
+    "pos": "n",
+    "en": "person living next door",
+    "vi": "hàng xóm"
    },
    {
     "w": "neighboring",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "next to or near",
+    "vi": "lân cận, kế bên"
    }
   ],
   "colloc": [
@@ -7851,7 +8726,6 @@
     "m": "thư"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "sign up for our newsletter",
@@ -7897,7 +8771,6 @@
     "m": "dừng"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "nonstop flight",
@@ -7932,16 +8805,28 @@
   "morph": [],
   "family": [
    {
+    "w": "notice",
+    "pos": "v",
+    "en": "see or become aware of",
+    "vi": "nhận thấy, để ý"
+   },
+   {
     "w": "noticeable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "easy to see",
+    "vi": "dễ nhận thấy"
+   },
+   {
+    "w": "noticeably",
+    "pos": "adv",
+    "en": "in a clearly visible way",
+    "vi": "một cách rõ rệt"
    },
    {
     "w": "notify",
-    "pos": "v"
-   },
-   {
-    "w": "notification",
-    "pos": "n"
+    "pos": "v",
+    "en": "formally inform someone",
+    "vi": "thông báo, báo cho"
    }
   ],
   "colloc": [
@@ -7983,7 +8868,15 @@
   "family": [
    {
     "w": "notification",
-    "pos": "n"
+    "pos": "n",
+    "en": "a message that informs",
+    "vi": "thông báo, sự thông báo"
+   },
+   {
+    "w": "notice",
+    "pos": "n",
+    "en": "written announcement or warning",
+    "vi": "thông báo, giấy báo"
    }
   ],
   "colloc": [
@@ -8029,11 +8922,15 @@
   "family": [
    {
     "w": "objectively",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "without personal feelings",
+    "vi": "một cách khách quan"
    },
    {
     "w": "objectivity",
-    "pos": "n"
+    "pos": "n",
+    "en": "being fair and unbiased",
+    "vi": "tính khách quan"
    }
   ],
   "colloc": [
@@ -8075,7 +8972,9 @@
   "family": [
    {
     "w": "obtainable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "able to be got",
+    "vi": "có thể đạt được"
    }
   ],
   "colloc": [
@@ -8121,7 +9020,9 @@
   "family": [
    {
     "w": "offering",
-    "pos": "n"
+    "pos": "n",
+    "en": "product or service offered",
+    "vi": "sản phẩm cung cấp, dịch vụ"
    }
   ],
   "colloc": [
@@ -8172,7 +9073,15 @@
   "family": [
    {
     "w": "offer",
-    "pos": "v"
+    "pos": "v",
+    "en": "make something available",
+    "vi": "đề nghị, cung cấp"
+   },
+   {
+    "w": "offer",
+    "pos": "n",
+    "en": "a proposal or deal",
+    "vi": "lời đề nghị, ưu đãi"
    }
   ],
   "colloc": [
@@ -8211,7 +9120,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "be on hand to help",
@@ -8253,7 +9161,6 @@
     "m": "đang đi"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "ongoing project",
@@ -8302,15 +9209,27 @@
   "family": [
    {
     "w": "operate",
-    "pos": "v"
+    "pos": "v",
+    "en": "run or work a machine/business",
+    "vi": "vận hành, hoạt động"
    },
    {
     "w": "operational",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "working and ready to use",
+    "vi": "đang hoạt động, vận hành"
+   },
+   {
+    "w": "operating",
+    "pos": "adj",
+    "en": "related to running a business",
+    "vi": "(thuộc) vận hành, hoạt động"
    },
    {
     "w": "operator",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who runs a machine",
+    "vi": "người vận hành, tổng đài viên"
    }
   ],
   "colloc": [
@@ -8361,19 +9280,27 @@
   "family": [
    {
     "w": "operate",
-    "pos": "v"
+    "pos": "v",
+    "en": "run or work a machine/business",
+    "vi": "vận hành, hoạt động"
    },
    {
     "w": "operation",
-    "pos": "n"
-   },
-   {
-    "w": "operationally",
-    "pos": "adv"
+    "pos": "n",
+    "en": "running of a business",
+    "vi": "sự vận hành, hoạt động"
    },
    {
     "w": "operator",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who runs a machine",
+    "vi": "người vận hành, tổng đài viên"
+   },
+   {
+    "w": "operationally",
+    "pos": "adv",
+    "en": "in terms of operations",
+    "vi": "về mặt vận hành"
    }
   ],
   "colloc": [
@@ -8412,7 +9339,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "job opportunity",
@@ -8452,11 +9378,21 @@
   "family": [
    {
     "w": "optional",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "not required, by choice",
+    "vi": "tùy chọn, không bắt buộc"
+   },
+   {
+    "w": "opt",
+    "pos": "v",
+    "en": "choose to do something",
+    "vi": "chọn, lựa chọn"
    },
    {
     "w": "optionally",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "if you choose",
+    "vi": "tùy ý"
    }
   ],
   "colloc": [
@@ -8507,11 +9443,15 @@
   "family": [
    {
     "w": "oversight",
-    "pos": "n"
+    "pos": "n",
+    "en": "supervision of work",
+    "vi": "sự giám sát"
    },
    {
     "w": "overseer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who supervises others",
+    "vi": "người giám sát"
    }
   ],
   "colloc": [
@@ -8559,7 +9499,6 @@
     "m": "thời gian"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "work overtime",
@@ -8607,12 +9546,28 @@
   ],
   "family": [
    {
-    "w": "pack",
-    "pos": "v"
+    "w": "package",
+    "pos": "n",
+    "en": "parcel or set of things",
+    "vi": "gói hàng, bưu kiện"
    },
    {
     "w": "package",
-    "pos": "n"
+    "pos": "v",
+    "en": "put into a box or wrapping",
+    "vi": "đóng gói"
+   },
+   {
+    "w": "pack",
+    "pos": "v",
+    "en": "put things into a container",
+    "vi": "đóng gói, xếp đồ"
+   },
+   {
+    "w": "packing",
+    "pos": "n",
+    "en": "putting goods into boxes",
+    "vi": "việc đóng gói"
    }
   ],
   "colloc": [
@@ -8663,11 +9618,15 @@
   "family": [
    {
     "w": "participate",
-    "pos": "v"
+    "pos": "v",
+    "en": "take part",
+    "vi": "tham gia"
    },
    {
     "w": "participation",
-    "pos": "n"
+    "pos": "n",
+    "en": "taking part",
+    "vi": "sự tham gia"
    }
   ],
   "colloc": [
@@ -8706,7 +9665,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "a party of four",
@@ -8746,11 +9704,15 @@
   "family": [
    {
     "w": "performance",
-    "pos": "n"
+    "pos": "n",
+    "en": "how well something works; a show",
+    "vi": "hiệu suất, buổi biểu diễn"
    },
    {
     "w": "performer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who entertains",
+    "vi": "người biểu diễn"
    }
   ],
   "colloc": [
@@ -8801,11 +9763,15 @@
   "family": [
    {
     "w": "perform",
-    "pos": "v"
+    "pos": "v",
+    "en": "do a task; give a show",
+    "vi": "thực hiện, biểu diễn"
    },
    {
     "w": "performer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who entertains",
+    "vi": "người biểu diễn"
    }
   ],
   "colloc": [
@@ -8856,15 +9822,27 @@
   "family": [
    {
     "w": "photographer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who takes photos",
+    "vi": "nhiếp ảnh gia"
    },
    {
     "w": "photography",
-    "pos": "n"
+    "pos": "n",
+    "en": "the art of taking photos",
+    "vi": "nhiếp ảnh"
+   },
+   {
+    "w": "photograph",
+    "pos": "v",
+    "en": "take a photo of",
+    "vi": "chụp ảnh"
    },
    {
     "w": "photographic",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "related to photos",
+    "vi": "thuộc nhiếp ảnh"
    }
   ],
   "colloc": [
@@ -8903,7 +9881,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "company policy",
@@ -8943,15 +9920,21 @@
   "family": [
    {
     "w": "popularity",
-    "pos": "n"
+    "pos": "n",
+    "en": "being liked by many",
+    "vi": "sự phổ biến, sự ưa chuộng"
+   },
+   {
+    "w": "unpopular",
+    "pos": "adj",
+    "en": "not liked by many",
+    "vi": "không được ưa chuộng"
    },
    {
     "w": "popularly",
-    "pos": "adv"
-   },
-   {
-    "w": "popularize",
-    "pos": "v"
+    "pos": "adv",
+    "en": "by most people",
+    "vi": "một cách phổ biến"
    }
   ],
   "colloc": [
@@ -8990,7 +9973,20 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "position",
+    "pos": "v",
+    "en": "put in a place or market",
+    "vi": "đặt vị trí, định vị"
+   },
+   {
+    "w": "positioning",
+    "pos": "n",
+    "en": "how a product is placed",
+    "vi": "sự định vị"
+   }
+  ],
   "colloc": [
    {
     "c": "apply for a position",
@@ -9030,11 +10026,21 @@
   "family": [
    {
     "w": "posting",
-    "pos": "n"
+    "pos": "n",
+    "en": "job ad or online message",
+    "vi": "tin tuyển dụng, bài đăng"
+   },
+   {
+    "w": "post",
+    "pos": "n",
+    "en": "message put online",
+    "vi": "bài đăng"
    },
    {
     "w": "poster",
-    "pos": "n"
+    "pos": "n",
+    "en": "large printed notice",
+    "vi": "áp phích"
    }
   ],
   "colloc": [
@@ -9076,7 +10082,9 @@
   "family": [
    {
     "w": "postponement",
-    "pos": "n"
+    "pos": "n",
+    "en": "delay to a later time",
+    "vi": "sự hoãn lại"
    }
   ],
   "colloc": [
@@ -9122,7 +10130,9 @@
   "family": [
    {
     "w": "praiseworthy",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "deserving praise",
+    "vi": "đáng khen ngợi"
    }
   ],
   "colloc": [
@@ -9168,15 +10178,15 @@
   "family": [
    {
     "w": "presentation",
-    "pos": "n"
+    "pos": "n",
+    "en": "a talk showing information",
+    "vi": "bài thuyết trình, sự trình bày"
    },
    {
     "w": "presenter",
-    "pos": "n"
-   },
-   {
-    "w": "presentable",
-    "pos": "adj"
+    "pos": "n",
+    "en": "person who gives a talk",
+    "vi": "người thuyết trình"
    }
   ],
   "colloc": [
@@ -9227,11 +10237,15 @@
   "family": [
    {
     "w": "present",
-    "pos": "v"
+    "pos": "v",
+    "en": "show or give a talk",
+    "vi": "trình bày, giới thiệu"
    },
    {
     "w": "presenter",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who gives a talk",
+    "vi": "người thuyết trình"
    }
   ],
   "colloc": [
@@ -9273,7 +10287,9 @@
   "family": [
    {
     "w": "previously",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "before now",
+    "vi": "trước đây, trước đó"
    }
   ],
   "colloc": [
@@ -9324,7 +10340,9 @@
   "family": [
    {
     "w": "previous",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "happening before",
+    "vi": "trước, trước đó"
    }
   ],
   "colloc": [
@@ -9374,12 +10392,16 @@
   ],
   "family": [
    {
-    "w": "prior",
-    "pos": "adj"
+    "w": "prioritize",
+    "pos": "v",
+    "en": "deal with first",
+    "vi": "ưu tiên"
    },
    {
-    "w": "prioritize",
-    "pos": "v"
+    "w": "prior",
+    "pos": "adj",
+    "en": "happening earlier, before",
+    "vi": "trước, trước đó"
    }
   ],
   "colloc": [
@@ -9421,7 +10443,15 @@
   "family": [
    {
     "w": "privileged",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "having special rights; honored",
+    "vi": "có đặc quyền, vinh dự"
+   },
+   {
+    "w": "underprivileged",
+    "pos": "adj",
+    "en": "poor, lacking chances",
+    "vi": "thiệt thòi, kém may mắn"
    }
   ],
   "colloc": [
@@ -9463,11 +10493,15 @@
   "family": [
    {
     "w": "procedure",
-    "pos": "n"
+    "pos": "n",
+    "en": "official way of doing things",
+    "vi": "thủ tục, quy trình"
    },
    {
-    "w": "proceedings",
-    "pos": "n"
+    "w": "proceeds",
+    "pos": "n",
+    "en": "money earned from a sale",
+    "vi": "tiền thu được"
    }
   ],
   "colloc": [
@@ -9522,15 +10556,27 @@
   "family": [
    {
     "w": "profession",
-    "pos": "n"
+    "pos": "n",
+    "en": "a skilled job",
+    "vi": "nghề nghiệp"
    },
    {
     "w": "professionally",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a skilled, proper way",
+    "vi": "một cách chuyên nghiệp"
    },
    {
     "w": "professionalism",
-    "pos": "n"
+    "pos": "n",
+    "en": "skill and good behavior at work",
+    "vi": "tính chuyên nghiệp"
+   },
+   {
+    "w": "unprofessional",
+    "pos": "adj",
+    "en": "not proper at work",
+    "vi": "thiếu chuyên nghiệp"
    }
   ],
   "colloc": [
@@ -9569,7 +10615,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "online profile",
@@ -9609,11 +10654,21 @@
   "family": [
    {
     "w": "promotion",
-    "pos": "n"
+    "pos": "n",
+    "en": "job advancement; advertising",
+    "vi": "sự thăng chức, khuyến mãi"
    },
    {
     "w": "promotional",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "used for advertising",
+    "vi": "mang tính quảng cáo, khuyến mãi"
+   },
+   {
+    "w": "promoter",
+    "pos": "n",
+    "en": "person who promotes events",
+    "vi": "người quảng bá, nhà tổ chức"
    }
   ],
   "colloc": [
@@ -9664,11 +10719,21 @@
   "family": [
    {
     "w": "promote",
-    "pos": "v"
+    "pos": "v",
+    "en": "raise in rank; advertise",
+    "vi": "thăng chức, quảng bá"
    },
    {
     "w": "promotional",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "used for advertising",
+    "vi": "mang tính quảng cáo, khuyến mãi"
+   },
+   {
+    "w": "promoter",
+    "pos": "n",
+    "en": "person who promotes events",
+    "vi": "người quảng bá, nhà tổ chức"
    }
   ],
   "colloc": [
@@ -9719,7 +10784,15 @@
   "family": [
    {
     "w": "prompt",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "quick and on time",
+    "vi": "nhanh chóng, đúng giờ"
+   },
+   {
+    "w": "promptness",
+    "pos": "n",
+    "en": "being quick and on time",
+    "vi": "sự nhanh chóng, đúng giờ"
    }
   ],
   "colloc": [
@@ -9770,7 +10843,15 @@
   "family": [
    {
     "w": "propose",
-    "pos": "v"
+    "pos": "v",
+    "en": "suggest a plan",
+    "vi": "đề xuất, đề nghị"
+   },
+   {
+    "w": "proposed",
+    "pos": "adj",
+    "en": "suggested but not final",
+    "vi": "được đề xuất"
    }
   ],
   "colloc": [
@@ -9818,7 +10899,6 @@
     "m": "mẫu, kiểu"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "create a prototype",
@@ -9858,11 +10938,15 @@
   "family": [
    {
     "w": "provider",
-    "pos": "n"
+    "pos": "n",
+    "en": "company that supplies something",
+    "vi": "nhà cung cấp"
    },
    {
     "w": "provision",
-    "pos": "n"
+    "pos": "n",
+    "en": "the act of supplying",
+    "vi": "sự cung cấp"
    }
   ],
   "colloc": [
@@ -9908,7 +10992,15 @@
   "family": [
    {
     "w": "purchaser",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who buys",
+    "vi": "người mua"
+   },
+   {
+    "w": "purchasing",
+    "pos": "n",
+    "en": "buying goods for a company",
+    "vi": "việc mua hàng, thu mua"
    }
   ],
   "colloc": [
@@ -9958,16 +11050,22 @@
   ],
   "family": [
    {
-    "w": "qualify",
-    "pos": "v"
+    "w": "qualification",
+    "pos": "n",
+    "en": "skill or certificate for a job",
+    "vi": "bằng cấp, trình độ"
    },
    {
-    "w": "qualification",
-    "pos": "n"
+    "w": "qualify",
+    "pos": "v",
+    "en": "meet the requirements",
+    "vi": "đủ điều kiện, đủ tư cách"
    },
    {
     "w": "unqualified",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "lacking needed skills",
+    "vi": "không đủ trình độ"
    }
   ],
   "colloc": [
@@ -10009,7 +11107,9 @@
   "family": [
    {
     "w": "qualitative",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "about quality, not numbers",
+    "vi": "định tính"
    }
   ],
   "colloc": [
@@ -10051,7 +11151,15 @@
   "family": [
    {
     "w": "question",
-    "pos": "n"
+    "pos": "n",
+    "en": "something you ask",
+    "vi": "câu hỏi, vấn đề"
+   },
+   {
+    "w": "question",
+    "pos": "v",
+    "en": "ask or doubt",
+    "vi": "hỏi, chất vấn"
    }
   ],
   "colloc": [
@@ -10090,7 +11198,14 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "range",
+    "pos": "v",
+    "en": "vary between two limits",
+    "vi": "dao động, trải từ"
+   }
+  ],
   "colloc": [
    {
     "c": "a wide range of",
@@ -10134,7 +11249,15 @@
   "family": [
    {
     "w": "rating",
-    "pos": "n"
+    "pos": "n",
+    "en": "a score or ranking",
+    "vi": "sự xếp hạng, đánh giá"
+   },
+   {
+    "w": "rated",
+    "pos": "adj",
+    "en": "given a score or grade",
+    "vi": "được đánh giá, được xếp hạng"
    }
   ],
   "colloc": [
@@ -10173,7 +11296,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "online rather than in person",
@@ -10209,7 +11331,15 @@
   "family": [
    {
     "w": "reachable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "able to be contacted",
+    "vi": "có thể liên lạc được"
+   },
+   {
+    "w": "reach",
+    "pos": "n",
+    "en": "how far something extends",
+    "vi": "phạm vi tiếp cận"
    }
   ],
   "colloc": [
@@ -10248,7 +11378,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "real estate agent",
@@ -10288,11 +11417,15 @@
   "family": [
    {
     "w": "receive",
-    "pos": "v"
+    "pos": "v",
+    "en": "get something given or sent",
+    "vi": "nhận"
    },
    {
     "w": "recipient",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who receives",
+    "vi": "người nhận"
    }
   ],
   "colloc": [
@@ -10334,19 +11467,33 @@
   "family": [
    {
     "w": "receipt",
-    "pos": "n"
-   },
-   {
-    "w": "reception",
-    "pos": "n"
+    "pos": "n",
+    "en": "proof of payment; receiving",
+    "vi": "biên lai, sự nhận"
    },
    {
     "w": "recipient",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who receives",
+    "vi": "người nhận"
+   },
+   {
+    "w": "reception",
+    "pos": "n",
+    "en": "front desk; formal party",
+    "vi": "quầy lễ tân, tiệc chiêu đãi"
+   },
+   {
+    "w": "receptionist",
+    "pos": "n",
+    "en": "person at the front desk",
+    "vi": "nhân viên lễ tân"
    },
    {
     "w": "receivable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "money still to be paid",
+    "vi": "phải thu"
    }
   ],
   "colloc": [
@@ -10388,11 +11535,15 @@
   "family": [
    {
     "w": "recommendation",
-    "pos": "n"
+    "pos": "n",
+    "en": "advice or suggestion",
+    "vi": "sự giới thiệu, lời khuyên"
    },
    {
     "w": "recommended",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "advised as good",
+    "vi": "được khuyên dùng"
    }
   ],
   "colloc": [
@@ -10443,11 +11594,15 @@
   "family": [
    {
     "w": "recommend",
-    "pos": "v"
+    "pos": "v",
+    "en": "advise or suggest",
+    "vi": "giới thiệu, đề xuất"
    },
    {
     "w": "recommended",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "advised as good",
+    "vi": "được khuyên dùng"
    }
   ],
   "colloc": [
@@ -10498,15 +11653,21 @@
   "family": [
    {
     "w": "recycling",
-    "pos": "n"
+    "pos": "n",
+    "en": "processing used things again",
+    "vi": "sự tái chế"
    },
    {
     "w": "recyclable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "able to be recycled",
+    "vi": "có thể tái chế"
    },
    {
     "w": "recycled",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "made from used material",
+    "vi": "được tái chế"
    }
   ],
   "colloc": [
@@ -10557,15 +11718,27 @@
   "family": [
    {
     "w": "design",
-    "pos": "v"
+    "pos": "n",
+    "en": "plan or look of something",
+    "vi": "thiết kế, mẫu"
    },
    {
     "w": "design",
-    "pos": "n"
+    "pos": "v",
+    "en": "plan how something looks",
+    "vi": "thiết kế"
    },
    {
     "w": "redesigned",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "given a new design",
+    "vi": "được thiết kế lại"
+   },
+   {
+    "w": "designer",
+    "pos": "n",
+    "en": "person who designs",
+    "vi": "nhà thiết kế"
    }
   ],
   "colloc": [
@@ -10620,11 +11793,15 @@
   "family": [
    {
     "w": "redesign",
-    "pos": "v"
+    "pos": "v",
+    "en": "design again",
+    "vi": "thiết kế lại"
    },
    {
     "w": "design",
-    "pos": "n"
+    "pos": "n",
+    "en": "plan or look of something",
+    "vi": "thiết kế, mẫu"
    }
   ],
   "colloc": [
@@ -10666,11 +11843,15 @@
   "family": [
    {
     "w": "reduction",
-    "pos": "n"
+    "pos": "n",
+    "en": "a decrease",
+    "vi": "sự giảm, sự cắt giảm"
    },
    {
     "w": "reduced",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "made lower or smaller",
+    "vi": "đã giảm, giảm giá"
    }
   ],
   "colloc": [
@@ -10712,11 +11893,15 @@
   "family": [
    {
     "w": "reflection",
-    "pos": "n"
+    "pos": "n",
+    "en": "sign or result of something",
+    "vi": "sự phản ánh, sự thể hiện"
    },
    {
     "w": "reflective",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "showing or typical of something",
+    "vi": "phản ánh, thể hiện"
    }
   ],
   "colloc": [
@@ -10762,7 +11947,15 @@
   "family": [
    {
     "w": "refundable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "money can be returned",
+    "vi": "có thể hoàn tiền"
+   },
+   {
+    "w": "non-refundable",
+    "pos": "adj",
+    "en": "money cannot be returned",
+    "vi": "không hoàn tiền"
    }
   ],
   "colloc": [
@@ -10817,11 +12010,15 @@
   "family": [
    {
     "w": "refurbish",
-    "pos": "v"
+    "pos": "v",
+    "en": "repair and redecorate",
+    "vi": "tân trang, sửa sang"
    },
    {
     "w": "refurbishment",
-    "pos": "n"
+    "pos": "n",
+    "en": "work to renovate",
+    "vi": "sự tân trang"
    }
   ],
   "colloc": [
@@ -10872,11 +12069,15 @@
   "family": [
    {
     "w": "region",
-    "pos": "n"
+    "pos": "n",
+    "en": "an area of a country",
+    "vi": "vùng, khu vực"
    },
    {
     "w": "regionally",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "by region",
+    "vi": "theo khu vực"
    }
   ],
   "colloc": [
@@ -10918,11 +12119,21 @@
   "family": [
    {
     "w": "registration",
-    "pos": "n"
+    "pos": "n",
+    "en": "signing up officially",
+    "vi": "sự đăng ký"
+   },
+   {
+    "w": "register",
+    "pos": "n",
+    "en": "official list; cash machine",
+    "vi": "sổ đăng ký, máy tính tiền"
    },
    {
     "w": "registered",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "officially recorded",
+    "vi": "đã đăng ký"
    }
   ],
   "colloc": [
@@ -10972,20 +12183,34 @@
   ],
   "family": [
    {
-    "w": "rely",
-    "pos": "v"
-   },
-   {
     "w": "reliability",
-    "pos": "n"
+    "pos": "n",
+    "en": "being dependable",
+    "vi": "độ tin cậy"
    },
    {
-    "w": "reliably",
-    "pos": "adv"
+    "w": "rely",
+    "pos": "v",
+    "en": "depend on",
+    "vi": "dựa vào, tin cậy"
    },
    {
     "w": "unreliable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "not dependable",
+    "vi": "không đáng tin cậy"
+   },
+   {
+    "w": "reliably",
+    "pos": "adv",
+    "en": "in a dependable way",
+    "vi": "một cách đáng tin cậy"
+   },
+   {
+    "w": "reliance",
+    "pos": "n",
+    "en": "dependence on someone",
+    "vi": "sự phụ thuộc"
    }
   ],
   "colloc": [
@@ -11036,7 +12261,21 @@
   "family": [
    {
     "w": "relocation",
-    "pos": "n"
+    "pos": "n",
+    "en": "moving to a new place",
+    "vi": "sự di dời, sự chuyển chỗ"
+   },
+   {
+    "w": "location",
+    "pos": "n",
+    "en": "place where something is",
+    "vi": "địa điểm, chi nhánh"
+   },
+   {
+    "w": "locate",
+    "pos": "v",
+    "en": "find or place something",
+    "vi": "xác định vị trí, đặt ở"
    }
   ],
   "colloc": [
@@ -11075,7 +12314,32 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "reliable",
+    "pos": "adj",
+    "en": "able to be trusted",
+    "vi": "đáng tin cậy"
+   },
+   {
+    "w": "reliability",
+    "pos": "n",
+    "en": "quality of being dependable",
+    "vi": "sự đáng tin cậy"
+   },
+   {
+    "w": "reliance",
+    "pos": "n",
+    "en": "depending on something",
+    "vi": "sự phụ thuộc, sự tin cậy"
+   },
+   {
+    "w": "unreliable",
+    "pos": "adj",
+    "en": "not able to be trusted",
+    "vi": "không đáng tin cậy"
+   }
+  ],
   "colloc": [
    {
     "c": "rely on your qualities",
@@ -11120,7 +12384,9 @@
   "family": [
    {
     "w": "remind",
-    "pos": "v"
+    "pos": "v",
+    "en": "make someone remember",
+    "vi": "nhắc nhở, nhắc lại"
    }
   ],
   "colloc": [
@@ -11162,11 +12428,15 @@
   "family": [
    {
     "w": "removal",
-    "pos": "n"
+    "pos": "n",
+    "en": "taking something away",
+    "vi": "sự loại bỏ, sự dọn đi"
    },
    {
     "w": "removable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "can be taken off",
+    "vi": "có thể tháo rời"
    }
   ],
   "colloc": [
@@ -11217,11 +12487,15 @@
   "family": [
    {
     "w": "renewal",
-    "pos": "n"
+    "pos": "n",
+    "en": "extending a contract or plan",
+    "vi": "sự gia hạn, sự đổi mới"
    },
    {
     "w": "renewable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "able to be extended",
+    "vi": "có thể gia hạn"
    }
   ],
   "colloc": [
@@ -11272,7 +12546,15 @@
   "family": [
    {
     "w": "renovate",
-    "pos": "v"
+    "pos": "v",
+    "en": "repair and improve a building",
+    "vi": "cải tạo, sửa sang"
+   },
+   {
+    "w": "renovated",
+    "pos": "adj",
+    "en": "recently repaired and improved",
+    "vi": "đã được cải tạo"
    }
   ],
   "colloc": [
@@ -11318,7 +12600,15 @@
   "family": [
    {
     "w": "repairable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "can be fixed",
+    "vi": "có thể sửa chữa"
+   },
+   {
+    "w": "repairman",
+    "pos": "n",
+    "en": "person who fixes things",
+    "vi": "thợ sửa chữa"
    }
   ],
   "colloc": [
@@ -11369,11 +12659,21 @@
   "family": [
    {
     "w": "replacement",
-    "pos": "n"
+    "pos": "n",
+    "en": "new thing or person instead",
+    "vi": "sự thay thế, người thay thế"
    },
    {
     "w": "replaceable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "can be replaced",
+    "vi": "có thể thay thế"
+   },
+   {
+    "w": "irreplaceable",
+    "pos": "adj",
+    "en": "too valuable to replace",
+    "vi": "không thể thay thế"
    }
   ],
   "colloc": [
@@ -11415,11 +12715,15 @@
   "family": [
    {
     "w": "representative",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who acts for others",
+    "vi": "người đại diện, nhân viên"
    },
    {
     "w": "representation",
-    "pos": "n"
+    "pos": "n",
+    "en": "acting or speaking for others",
+    "vi": "sự đại diện, sự thể hiện"
    }
   ],
   "colloc": [
@@ -11470,11 +12774,15 @@
   "family": [
    {
     "w": "represent",
-    "pos": "v"
+    "pos": "v",
+    "en": "act or speak for others",
+    "vi": "đại diện cho, tiêu biểu cho"
    },
    {
     "w": "representation",
-    "pos": "n"
+    "pos": "n",
+    "en": "acting or speaking for others",
+    "vi": "sự đại diện, sự thể hiện"
    }
   ],
   "colloc": [
@@ -11516,11 +12824,9 @@
   "family": [
    {
     "w": "reputable",
-    "pos": "adj"
-   },
-   {
-    "w": "reputed",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "having a good reputation",
+    "vi": "có uy tín, có tiếng tốt"
    }
   ],
   "colloc": [
@@ -11563,7 +12869,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "data request",
@@ -11612,15 +12917,27 @@
   "family": [
    {
     "w": "schedule",
-    "pos": "v"
+    "pos": "n",
+    "en": "plan of times and events",
+    "vi": "lịch trình, thời gian biểu"
    },
    {
     "w": "schedule",
-    "pos": "n"
+    "pos": "v",
+    "en": "plan for a certain time",
+    "vi": "lên lịch, sắp xếp"
    },
    {
-    "w": "rescheduled",
-    "pos": "adj"
+    "w": "scheduled",
+    "pos": "adj",
+    "en": "planned for a certain time",
+    "vi": "theo lịch, dự kiến"
+   },
+   {
+    "w": "unscheduled",
+    "pos": "adj",
+    "en": "not planned in advance",
+    "vi": "ngoài lịch trình, đột xuất"
    }
   ],
   "colloc": [
@@ -11671,11 +12988,15 @@
   "family": [
    {
     "w": "reserve",
-    "pos": "v"
+    "pos": "v",
+    "en": "book something in advance",
+    "vi": "đặt trước, giữ chỗ"
    },
    {
     "w": "reserved",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "booked for someone",
+    "vi": "đã được đặt trước"
    }
   ],
   "colloc": [
@@ -11716,16 +13037,22 @@
   "morph": [],
   "family": [
    {
-    "w": "reside",
-    "pos": "v"
+    "w": "residential",
+    "pos": "adj",
+    "en": "for people to live in",
+    "vi": "thuộc khu dân cư"
    },
    {
     "w": "residence",
-    "pos": "n"
+    "pos": "n",
+    "en": "place where someone lives",
+    "vi": "nơi cư trú, nhà ở"
    },
    {
-    "w": "residential",
-    "pos": "adj"
+    "w": "reside",
+    "pos": "v",
+    "en": "live in a place",
+    "vi": "cư trú, sinh sống"
    }
   ],
   "colloc": [
@@ -11767,15 +13094,21 @@
   "family": [
    {
     "w": "response",
-    "pos": "n"
+    "pos": "n",
+    "en": "answer or reaction",
+    "vi": "sự phản hồi, câu trả lời"
    },
    {
     "w": "responsive",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "reacting quickly and helpfully",
+    "vi": "phản hồi nhanh, nhiệt tình"
    },
    {
     "w": "respondent",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who answers a survey",
+    "vi": "người trả lời khảo sát"
    }
   ],
   "colloc": [
@@ -11817,15 +13150,21 @@
   "family": [
    {
     "w": "respond",
-    "pos": "v"
+    "pos": "v",
+    "en": "answer or react",
+    "vi": "trả lời, phản hồi"
    },
    {
     "w": "responsive",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "reacting quickly and helpfully",
+    "vi": "phản hồi nhanh, nhiệt tình"
    },
    {
     "w": "respondent",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who answers a survey",
+    "vi": "người trả lời khảo sát"
    }
   ],
   "colloc": [
@@ -11876,7 +13215,15 @@
   "family": [
    {
     "w": "retail",
-    "pos": "n"
+    "pos": "n",
+    "en": "selling goods to the public",
+    "vi": "sự bán lẻ, ngành bán lẻ"
+   },
+   {
+    "w": "retail",
+    "pos": "v",
+    "en": "sell to the public",
+    "vi": "bán lẻ"
    }
   ],
   "colloc": [
@@ -11918,15 +13265,21 @@
   "family": [
    {
     "w": "retirement",
-    "pos": "n"
+    "pos": "n",
+    "en": "stopping work at old age",
+    "vi": "sự nghỉ hưu"
    },
    {
     "w": "retired",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "no longer working",
+    "vi": "đã nghỉ hưu"
    },
    {
     "w": "retiree",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who has retired",
+    "vi": "người về hưu"
    }
   ],
   "colloc": [
@@ -11977,15 +13330,21 @@
   "family": [
    {
     "w": "retire",
-    "pos": "v"
+    "pos": "v",
+    "en": "stop working at old age",
+    "vi": "nghỉ hưu, về hưu"
    },
    {
     "w": "retired",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "no longer working",
+    "vi": "đã nghỉ hưu"
    },
    {
     "w": "retiree",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who has retired",
+    "vi": "người về hưu"
    }
   ],
   "colloc": [
@@ -12027,7 +13386,9 @@
   "family": [
    {
     "w": "revelation",
-    "pos": "n"
+    "pos": "n",
+    "en": "surprising fact made known",
+    "vi": "sự tiết lộ, điều được tiết lộ"
    }
   ],
   "colloc": [
@@ -12082,7 +13443,9 @@
   "family": [
    {
     "w": "reviewer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who evaluates something",
+    "vi": "người đánh giá, người nhận xét"
    }
   ],
   "colloc": [
@@ -12124,11 +13487,9 @@
   "family": [
    {
     "w": "reroute",
-    "pos": "v"
-   },
-   {
-    "w": "routing",
-    "pos": "n"
+    "pos": "v",
+    "en": "send by a different way",
+    "vi": "đổi tuyến, chuyển hướng"
    }
   ],
   "colloc": [
@@ -12167,7 +13528,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "submit a résumé",
@@ -12206,12 +13566,16 @@
   "morph": [],
   "family": [
    {
-    "w": "sampling",
-    "pos": "n"
+    "w": "sample",
+    "pos": "v",
+    "en": "try a small amount",
+    "vi": "dùng thử, nếm thử"
    },
    {
-    "w": "sampler",
-    "pos": "n"
+    "w": "sampling",
+    "pos": "n",
+    "en": "taking samples to test",
+    "vi": "việc lấy mẫu, sự dùng thử"
    }
   ],
   "colloc": [
@@ -12252,20 +13616,22 @@
   "morph": [],
   "family": [
    {
-    "w": "satisfaction",
-    "pos": "n"
-   },
-   {
-    "w": "satisfied",
-    "pos": "adj"
-   },
-   {
     "w": "satisfactory",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "good enough, meeting requirements",
+    "vi": "đạt yêu cầu, thỏa đáng"
    },
    {
-    "w": "dissatisfied",
-    "pos": "adj"
+    "w": "unsatisfactory",
+    "pos": "adj",
+    "en": "not good enough",
+    "vi": "không đạt yêu cầu"
+   },
+   {
+    "w": "satisfaction",
+    "pos": "n",
+    "en": "the meeting of a need",
+    "vi": "sự đáp ứng, sự thỏa mãn"
    }
   ],
   "colloc": [
@@ -12310,8 +13676,22 @@
   "morph": [],
   "family": [
    {
+    "w": "scheduled",
+    "pos": "adj",
+    "en": "planned for a certain time",
+    "vi": "theo lịch, dự kiến"
+   },
+   {
     "w": "reschedule",
-    "pos": "v"
+    "pos": "v",
+    "en": "change the planned time",
+    "vi": "dời lịch, đổi lịch"
+   },
+   {
+    "w": "unscheduled",
+    "pos": "adj",
+    "en": "not planned in advance",
+    "vi": "ngoài lịch trình, đột xuất"
    }
   ],
   "colloc": [
@@ -12353,19 +13733,27 @@
   "family": [
    {
     "w": "schedule",
-    "pos": "n"
+    "pos": "n",
+    "en": "plan of times and events",
+    "vi": "lịch trình, thời gian biểu"
    },
    {
     "w": "schedule",
-    "pos": "v"
+    "pos": "v",
+    "en": "plan for a certain time",
+    "vi": "lên lịch, sắp xếp"
    },
    {
     "w": "reschedule",
-    "pos": "v"
+    "pos": "v",
+    "en": "change the planned time",
+    "vi": "dời lịch, đổi lịch"
    },
    {
     "w": "unscheduled",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "not planned in advance",
+    "vi": "ngoài lịch trình, đột xuất"
    }
   ],
   "colloc": [
@@ -12411,15 +13799,21 @@
   "family": [
    {
     "w": "security",
-    "pos": "n"
+    "pos": "n",
+    "en": "protection from danger",
+    "vi": "an ninh, sự bảo mật"
    },
    {
     "w": "securely",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a safe way",
+    "vi": "một cách an toàn, chắc chắn"
    },
    {
     "w": "insecure",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "not safe or protected",
+    "vi": "không an toàn"
    }
   ],
   "colloc": [
@@ -12460,8 +13854,16 @@
   "morph": [],
   "family": [
    {
+    "w": "sought-after",
+    "pos": "adj",
+    "en": "wanted by many people",
+    "vi": "được săn đón, được ưa chuộng"
+   },
+   {
     "w": "seeker",
-    "pos": "n"
+    "pos": "n",
+    "en": "person looking for something",
+    "vi": "người tìm kiếm"
    }
   ],
   "colloc": [
@@ -12512,11 +13914,15 @@
   "family": [
    {
     "w": "select",
-    "pos": "v"
+    "pos": "v",
+    "en": "choose carefully",
+    "vi": "lựa chọn, chọn lọc"
    },
    {
     "w": "selective",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "choosing carefully",
+    "vi": "có chọn lọc, kén chọn"
    }
   ],
   "colloc": [
@@ -12555,7 +13961,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "attend a seminar",
@@ -12595,11 +14000,15 @@
   "family": [
    {
     "w": "set",
-    "pos": "v"
+    "pos": "v",
+    "en": "put or arrange something",
+    "vi": "đặt, thiết lập"
    },
    {
     "w": "setup",
-    "pos": "n"
+    "pos": "n",
+    "en": "way something is arranged",
+    "vi": "sự thiết lập, cách bố trí"
    }
   ],
   "colloc": [
@@ -12640,12 +14049,22 @@
   "morph": [],
   "family": [
    {
+    "w": "share",
+    "pos": "n",
+    "en": "a part or portion owned",
+    "vi": "phần, cổ phần"
+   },
+   {
     "w": "shared",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "used by several people",
+    "vi": "dùng chung"
    },
    {
     "w": "shareholder",
-    "pos": "n"
+    "pos": "n",
+    "en": "owner of company shares",
+    "vi": "cổ đông"
    }
   ],
   "colloc": [
@@ -12687,15 +14106,21 @@
   "family": [
    {
     "w": "shipment",
-    "pos": "n"
+    "pos": "n",
+    "en": "goods sent together",
+    "vi": "lô hàng, chuyến hàng"
    },
    {
     "w": "shipping",
-    "pos": "n"
+    "pos": "n",
+    "en": "sending goods",
+    "vi": "việc vận chuyển, phí gửi hàng"
    },
    {
     "w": "shipper",
-    "pos": "n"
+    "pos": "n",
+    "en": "company that sends goods",
+    "vi": "bên gửi hàng, hãng vận chuyển"
    }
   ],
   "colloc": [
@@ -12747,7 +14172,6 @@
     "m": "tủ kính"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "a musical showcase",
@@ -12784,7 +14208,14 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "sign-up",
+    "pos": "n",
+    "en": "act of registering",
+    "vi": "sự đăng ký"
+   }
+  ],
   "colloc": [
    {
     "c": "sign up to receive newsletters",
@@ -12820,15 +14251,21 @@
   "family": [
    {
     "w": "significantly",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "by a large amount",
+    "vi": "đáng kể, rõ rệt"
    },
    {
     "w": "significance",
-    "pos": "n"
+    "pos": "n",
+    "en": "importance",
+    "vi": "tầm quan trọng, ý nghĩa"
    },
    {
     "w": "insignificant",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "too small to matter",
+    "vi": "không đáng kể"
    }
   ],
   "colloc": [
@@ -12870,11 +14307,21 @@
   "family": [
    {
     "w": "significant",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "large or important",
+    "vi": "đáng kể, quan trọng"
    },
    {
     "w": "significance",
-    "pos": "n"
+    "pos": "n",
+    "en": "importance",
+    "vi": "tầm quan trọng, ý nghĩa"
+   },
+   {
+    "w": "insignificant",
+    "pos": "adj",
+    "en": "too small to matter",
+    "vi": "không đáng kể"
    }
   ],
   "colloc": [
@@ -12917,7 +14364,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "view and sketch",
@@ -12961,11 +14407,9 @@
   "family": [
    {
     "w": "smoothly",
-    "pos": "adv"
-   },
-   {
-    "w": "smoothness",
-    "pos": "n"
+    "pos": "adv",
+    "en": "without problems",
+    "vi": "suôn sẻ, trôi chảy"
    }
   ],
   "colloc": [
@@ -13004,7 +14448,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "a popular snack",
@@ -13041,7 +14484,38 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "specialist",
+    "pos": "n",
+    "en": "expert in one area",
+    "vi": "chuyên gia, chuyên viên"
+   },
+   {
+    "w": "specialized",
+    "pos": "adj",
+    "en": "for one specific purpose",
+    "vi": "chuyên biệt, chuyên dụng"
+   },
+   {
+    "w": "specialty",
+    "pos": "n",
+    "en": "main product or skill",
+    "vi": "đặc sản, chuyên môn"
+   },
+   {
+    "w": "special",
+    "pos": "adj",
+    "en": "different from usual",
+    "vi": "đặc biệt"
+   },
+   {
+    "w": "specialization",
+    "pos": "n",
+    "en": "focusing on one area",
+    "vi": "sự chuyên môn hóa"
+   }
+  ],
   "colloc": [
    {
     "c": "specialize in French food",
@@ -13074,7 +14548,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "began as a start-up",
@@ -13111,7 +14584,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "a state-of-the-art sound system",
@@ -13151,7 +14623,9 @@
   "family": [
    {
     "w": "submission",
-    "pos": "n"
+    "pos": "n",
+    "en": "something handed in",
+    "vi": "sự nộp, bài nộp"
    }
   ],
   "colloc": [
@@ -13202,11 +14676,15 @@
   "family": [
    {
     "w": "subscribe",
-    "pos": "v"
+    "pos": "v",
+    "en": "sign up for a service",
+    "vi": "đăng ký, đặt mua"
    },
    {
     "w": "subscription",
-    "pos": "n"
+    "pos": "n",
+    "en": "paid regular service",
+    "vi": "gói đăng ký, sự đặt mua"
    }
   ],
   "colloc": [
@@ -13248,11 +14726,15 @@
   "family": [
    {
     "w": "subscribe",
-    "pos": "v"
+    "pos": "v",
+    "en": "sign up for a service",
+    "vi": "đăng ký, đặt mua"
    },
    {
     "w": "subscriber",
-    "pos": "n"
+    "pos": "n",
+    "en": "person who subscribes",
+    "vi": "người đăng ký, thuê bao"
    }
   ],
   "colloc": [
@@ -13303,15 +14785,21 @@
   "family": [
    {
     "w": "supervise",
-    "pos": "v"
+    "pos": "v",
+    "en": "watch and manage work",
+    "vi": "giám sát, quản lý"
    },
    {
     "w": "supervision",
-    "pos": "n"
+    "pos": "n",
+    "en": "watching and managing work",
+    "vi": "sự giám sát"
    },
    {
     "w": "supervisory",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "related to managing staff",
+    "vi": "thuộc giám sát, quản lý"
    }
   ],
   "colloc": [
@@ -13362,11 +14850,15 @@
   "family": [
    {
     "w": "supply",
-    "pos": "v"
+    "pos": "v",
+    "en": "provide goods",
+    "vi": "cung cấp, cung ứng"
    },
    {
     "w": "supply",
-    "pos": "n"
+    "pos": "n",
+    "en": "amount available to use",
+    "vi": "nguồn cung, đồ dùng"
    }
   ],
   "colloc": [
@@ -13412,7 +14904,9 @@
   "family": [
    {
     "w": "supplier",
-    "pos": "n"
+    "pos": "n",
+    "en": "company that provides goods",
+    "vi": "nhà cung cấp"
    }
   ],
   "colloc": [
@@ -13455,7 +14949,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "customer satisfaction survey",
@@ -13503,20 +14996,28 @@
   ],
   "family": [
    {
-    "w": "sustain",
-    "pos": "v"
+    "w": "sustainability",
+    "pos": "n",
+    "en": "not harming the environment",
+    "vi": "tính bền vững"
    },
    {
-    "w": "sustainability",
-    "pos": "n"
+    "w": "sustain",
+    "pos": "v",
+    "en": "keep something going",
+    "vi": "duy trì, chống đỡ"
    },
    {
     "w": "sustainably",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a lasting, eco-friendly way",
+    "vi": "một cách bền vững"
    },
    {
     "w": "unsustainable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "cannot continue long",
+    "vi": "không bền vững"
    }
   ],
   "colloc": [
@@ -13555,7 +15056,26 @@
    }
   ],
   "morph": [],
-  "family": [],
+  "family": [
+   {
+    "w": "advantage",
+    "pos": "n",
+    "en": "something that helps you",
+    "vi": "lợi thế, ưu điểm"
+   },
+   {
+    "w": "advantageous",
+    "pos": "adj",
+    "en": "giving a benefit",
+    "vi": "có lợi"
+   },
+   {
+    "w": "disadvantage",
+    "pos": "n",
+    "en": "something that causes problems",
+    "vi": "bất lợi, nhược điểm"
+   }
+  ],
   "colloc": [
    {
     "c": "take advantage of this offer",
@@ -13588,7 +15108,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "the party will take place",
@@ -13633,11 +15152,27 @@
   "family": [
    {
     "w": "technical",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "about machines or methods",
+    "vi": "thuộc kỹ thuật"
    },
    {
     "w": "technique",
-    "pos": "n"
+    "pos": "n",
+    "en": "way of doing something",
+    "vi": "kỹ thuật, phương pháp"
+   },
+   {
+    "w": "technology",
+    "pos": "n",
+    "en": "science used in industry",
+    "vi": "công nghệ"
+   },
+   {
+    "w": "technically",
+    "pos": "adv",
+    "en": "in a technical way",
+    "vi": "về mặt kỹ thuật"
    }
   ],
   "colloc": [
@@ -13679,15 +15214,21 @@
   "family": [
    {
     "w": "technical",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "about machines or methods",
+    "vi": "thuộc kỹ thuật"
    },
    {
     "w": "technically",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a technical way",
+    "vi": "về mặt kỹ thuật"
    },
    {
     "w": "technician",
-    "pos": "n"
+    "pos": "n",
+    "en": "skilled worker for equipment",
+    "vi": "kỹ thuật viên"
    }
   ],
   "colloc": [
@@ -13726,7 +15267,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "begin her tenure",
@@ -13774,12 +15314,16 @@
   ],
   "family": [
    {
-    "w": "thrill",
-    "pos": "n"
+    "w": "thrilling",
+    "pos": "adj",
+    "en": "very exciting",
+    "vi": "gây hứng thú, hồi hộp"
    },
    {
-    "w": "thrilling",
-    "pos": "adj"
+    "w": "thrill",
+    "pos": "n",
+    "en": "strong feeling of excitement",
+    "vi": "sự phấn khích"
    }
   ],
   "colloc": [
@@ -13821,7 +15365,9 @@
   "family": [
    {
     "w": "transferable",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "can be moved or used elsewhere",
+    "vi": "có thể chuyển nhượng"
    }
   ],
   "colloc": [
@@ -13867,7 +15413,9 @@
   "family": [
    {
     "w": "transitional",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "during a change",
+    "vi": "chuyển tiếp, quá độ"
    }
   ],
   "colloc": [
@@ -13918,7 +15466,15 @@
   "family": [
    {
     "w": "transport",
-    "pos": "v"
+    "pos": "v",
+    "en": "move people or goods",
+    "vi": "vận chuyển, chở"
+   },
+   {
+    "w": "transport",
+    "pos": "n",
+    "en": "system for moving people",
+    "vi": "phương tiện, sự vận chuyển"
    }
   ],
   "colloc": [
@@ -13960,7 +15516,9 @@
   "family": [
    {
     "w": "trendy",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "fashionable now",
+    "vi": "hợp thời, thời thượng"
    }
   ],
   "colloc": [
@@ -14015,15 +15573,21 @@
   "family": [
    {
     "w": "available",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "ready to use or buy",
+    "vi": "có sẵn, rảnh"
    },
    {
     "w": "availability",
-    "pos": "n"
+    "pos": "n",
+    "en": "being ready to use",
+    "vi": "tình trạng còn hàng, sự sẵn có"
    },
    {
     "w": "unavailability",
-    "pos": "n"
+    "pos": "n",
+    "en": "not being available",
+    "vi": "sự không có sẵn"
    }
   ],
   "colloc": [
@@ -14062,7 +15626,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "undergo renovation",
@@ -14102,11 +15665,15 @@
   "family": [
    {
     "w": "uniquely",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "in a special way",
+    "vi": "một cách độc đáo"
    },
    {
     "w": "uniqueness",
-    "pos": "n"
+    "pos": "n",
+    "en": "being one of a kind",
+    "vi": "sự độc đáo"
    }
   ],
   "colloc": [
@@ -14154,7 +15721,6 @@
     "m": "đang đến"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "upcoming events",
@@ -14198,7 +15764,9 @@
   "family": [
    {
     "w": "updated",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "newest version",
+    "vi": "đã cập nhật, mới nhất"
    }
   ],
   "colloc": [
@@ -14246,7 +15814,6 @@
     "m": "tải"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "upload your own artwork",
@@ -14286,7 +15853,9 @@
   "family": [
    {
     "w": "vacationer",
-    "pos": "n"
+    "pos": "n",
+    "en": "person on holiday",
+    "vi": "người đi nghỉ, du khách"
    }
   ],
   "colloc": [
@@ -14327,20 +15896,28 @@
   "morph": [],
   "family": [
    {
-    "w": "vary",
-    "pos": "v"
+    "w": "various",
+    "pos": "adj",
+    "en": "several different",
+    "vi": "khác nhau, đa dạng"
    },
    {
-    "w": "various",
-    "pos": "adj"
+    "w": "vary",
+    "pos": "v",
+    "en": "be different or change",
+    "vi": "thay đổi, khác nhau"
    },
    {
     "w": "varied",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "of many different types",
+    "vi": "đa dạng, phong phú"
    },
    {
     "w": "variation",
-    "pos": "n"
+    "pos": "n",
+    "en": "change or difference",
+    "vi": "sự biến đổi, sự khác biệt"
    }
   ],
   "colloc": [
@@ -14379,7 +15956,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "event venue",
@@ -14419,15 +15995,21 @@
   "family": [
    {
     "w": "visionary",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "having bold ideas for the future",
+    "vi": "có tầm nhìn xa"
    },
    {
     "w": "visionary",
-    "pos": "n"
+    "pos": "n",
+    "en": "person with bold future ideas",
+    "vi": "người có tầm nhìn"
    },
    {
     "w": "envision",
-    "pos": "v"
+    "pos": "v",
+    "en": "imagine a future situation",
+    "vi": "hình dung, mường tượng"
    }
   ],
   "colloc": [
@@ -14473,11 +16055,15 @@
   "family": [
    {
     "w": "voluntary",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "done by choice, unpaid",
+    "vi": "tự nguyện, tình nguyện"
    },
    {
     "w": "voluntarily",
-    "pos": "adv"
+    "pos": "adv",
+    "en": "by your own choice",
+    "vi": "một cách tự nguyện"
    }
   ],
   "colloc": [
@@ -14528,7 +16114,9 @@
   "family": [
    {
     "w": "warehousing",
-    "pos": "n"
+    "pos": "n",
+    "en": "storing goods in warehouses",
+    "vi": "dịch vụ kho bãi, lưu kho"
    }
   ],
   "colloc": [
@@ -14570,7 +16158,9 @@
   "family": [
    {
     "w": "warrant",
-    "pos": "v"
+    "pos": "v",
+    "en": "justify or guarantee",
+    "vi": "đảm bảo, biện minh"
    }
   ],
   "colloc": [
@@ -14616,7 +16206,15 @@
   "family": [
    {
     "w": "welcoming",
-    "pos": "adj"
+    "pos": "adj",
+    "en": "friendly to visitors",
+    "vi": "thân thiện, niềm nở"
+   },
+   {
+    "w": "unwelcome",
+    "pos": "adj",
+    "en": "not wanted",
+    "vi": "không được chào đón"
    }
   ],
   "colloc": [
@@ -14664,7 +16262,6 @@
     "m": "nơi"
    }
   ],
-  "family": [],
   "colloc": [
    {
     "c": "workplace problems",
@@ -14701,7 +16298,6 @@
    }
   ],
   "morph": [],
-  "family": [],
   "colloc": [
    {
     "c": "a jewelry-making workshop",

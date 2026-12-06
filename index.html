@@ -533,6 +533,8 @@
     .ln-a3-ms > span { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: .8125rem; line-height: 1.25; color: var(--muted-foreground); }
     .ln-a3-eq { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; font-size: 1.25rem; }
     .ln-a3-key { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem .8rem; font-size: .75rem; color: var(--muted-foreground); }
+    .ln-fam-pos { font-size: .75rem; font-weight: 600; color: var(--c); }
+    html.dark .ln-fam-pos { filter: brightness(1.35); }
     .ln-a3-key i { display: inline-block; width: .7rem; height: .7rem; border-radius: 999px; margin-right: .3rem; vertical-align: -1px; background: var(--c); }
     .q-fb > * + * { margin-top: .375rem; }
     .q-fb .q-why { font-style: italic; }
@@ -2053,7 +2055,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.25.0";
+    const APP_VER = "1.25.1";
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
     const VERSION_CHECK_MS = 10 * 60 * 1000;
     const NEW_BATCH = 20;                       // "Học thêm 20 thẻ mới"
@@ -6067,7 +6069,7 @@
           + `<p class="ln-a3-eq" id="ln-a3-eq"><span class="text-muted-foreground">=</span><b>${escapeHtml(w)}</b>${lnSpk(w, L("Nghe", "Listen"))}</p>`
           + lnKey([...new Set(roles)].map((r) => [LN_ROLE[r][0], L(LN_ROLE[r][1], LN_ROLE[r][2])])) + `</section>`;
       }
-      const f = (l.family || []).slice(0, 4);
+      const fa = l.family || [], f = fa.slice(0, 4);
       if (f.length) {   // viewBox 360x152: thân giữa (scale 2/3), từ đang học trên thân, tối đa 2 hàng lá mỗi bên
         const pc = LN_POSC[posOf(e)[0]] || "#2F3E66", pw = Math.min(140, Math.max(90, w.length * 9 + 28));
         let br = "", lv = "";
@@ -6087,7 +6089,8 @@
         out += `<section><p class="ln-a3-h">${L("Họ từ", "Word family")}</p>`
           + `<div class="mx-auto" style="max-width:420px"><svg class="ln-a3-art" viewBox="0 0 360 152" role="img" aria-label="${escapeHtml(w + ": " + f.map((x) => x.w + " (" + x.pos + ")").join(", "))}">`
           + br + `<image href="${A("tree/tree_trunk")}" x="100" y="12" width="160" height="133.3"/>` + lv + plate + `</svg></div>`
-          + lnKey(pos.map((p) => [LN_POSC[p], POS_LABEL[p]])) + `</section>`;
+          + lnKey(pos.map((p) => [LN_POSC[p], POS_LABEL[p]]))
+          + `<div class="grid gap-2 mt-3">` + fa.map((x) => `<button type="button" class="ln-col" data-say="${escapeHtml(x.w)}">${ICON_SPK}<span class="min-w-0"><span class="flex flex-wrap items-baseline gap-x-2"><b>${escapeHtml(x.w)}</b><span class="ln-fam-pos" style="--c:${LN_POSC[x.pos] || "#2F3E66"}">${POS_LABEL[x.pos] || x.pos}</span>${x.vi ? `<span>${escapeHtml(x.vi)}</span>` : ""}</span>${x.en ? `<span class="q-sub block">${escapeHtml(x.en)}</span>` : ""}</span></button>`).join("") + `</div></section>`;
       }
       return out;
     }

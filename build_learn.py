@@ -43,8 +43,9 @@ RULES = """Sinh dữ liệu học từ TOEIC cho người Việt (trình độ ~
 - morph: [{"p": "<mảnh chữ>", "m": "<nghĩa Việt ngắn>"}] CHỈ khi cấu tạo trong suốt (re+schedule, un+avail+able,
   employ+ee). Các mảnh ghép lại phải ra đúng chữ word (bỏ qua chữ e/y rơi khi ghép, vd "us"+"able" = usable được).
   Từ đơn, từ mượn mờ nghĩa, cụm từ (phr, phr.v) → [] . 2–4 mảnh.
-- family: [{"w": "<từ>", "pos": "n|v|adj|adv"}] dạng khác của CÙNG gốc, có thật và thông dụng, ≤ 5, không gồm chính word.
-  Cụm từ → [].
+- family: [{"w": "<từ>", "pos": "n|v|adj|adv", "en": "<nghĩa Anh ngắn 2–6 từ>", "vi": "<nghĩa Việt ≤ 5 từ/nghĩa>"}]
+  dạng khác của CÙNG gốc, có thật và thông dụng (ưu tiên dạng có trong 3.330 từ), xếp hữu ích trước, ≤ 5, không gồm chính word.
+  Cụm từ → []. (en/vi thêm từ v1.25.1: hiện ở bảng dưới cây họ từ, slide A3.)
 - colloc: 2–4 cụm đi kèm tự nhiên hay gặp trong TOEIC, mỗi cụm 2–5 từ, PHẢI chứa word (hoặc dạng chia của nó):
   [{"c": "<cụm tiếng Anh>", "vi": "<nghĩa Việt ≤ 6 từ>"}]. Ưu tiên cụm có trong colloc_cand / example.
   Với id là cụm từ: cho 2–3 cụm/câu ngắn chứa cụm đó.
@@ -168,6 +169,8 @@ def check_item(e: dict, it: dict) -> tuple[list[str], list[str]]:
         err.append("family: ≤ 5, pos n|v|adj|adv")
     elif any(f["w"].lower() == word.lower() for f in fam):
         warn.append("family: có chính word")
+    elif any(not f.get("en") or not f.get("vi") for f in fam):
+        warn.append("family: thiếu nghĩa en/vi")
     col = it.get("colloc")
     if not isinstance(col, list) or not (2 <= len(col) <= 4):
         err.append("colloc: cần 2–4 cụm")

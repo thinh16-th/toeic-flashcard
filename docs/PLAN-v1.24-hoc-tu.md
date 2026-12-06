@@ -90,6 +90,8 @@ Lệnh con:
 - Test: merge hooks, draft hết hạn qua ngày.
 
 > **Trạng thái 06/12/2026 [claude]: A3 XONG (v1.25.0, chưa push, chờ user QC bảng morph).** Slide A3 giữa A2 và A4 (256/316 từ có slide; 60 từ không morph/family tự bỏ qua). Ghép mảnh: SVG co theo bề rộng dùng `assets/learn/parts/*` (chữ viết trên mảnh, nghĩa bên dưới, mảnh tách ra rồi ghép khít, hiện `= từ thật`); vai trò mảnh suy theo `LN_PRE`/`LN_SUF` trong index.html vì `morph` không ghi vai trò. Cây họ từ: `assets/learn/tree/*`, từ đang học là nút trên thân (viền màu từ loại), tối đa 4 lá 2 bên, bấm lá/nút để nghe. Hiệu ứng WAAPI ≤ 480 ms mỗi cái, bỏ hẳn khi `reducedMotion()`; `learn-fx.css` không nạp (keyframe chép ý vào JS). Dữ liệu: áp 34 sửa morph/family đã 2 agent soát (refund (v.) bỏ morph; certification/operation/competitor tách lại; gloss hậu tố thành nghĩa ngắn). Kiểm: 1024 và 390, sáng/tối, không lỗi console, mem_core 19/19. **Còn:** `settings.learnSlides`, A5, học dở, Choco; chuỗi hậu tố liền nhau (automatic+al+ly) dùng hình hậu tố nên chỗ nối không khít.
+>
+> **06/12 [claude] v1.25.1:** họ từ làm sâu theo góp ý user: mỗi dạng có `en` + `vi` (schema family `{w,pos,en,vi}`, rule trong `build_learn.py`), bảng nghĩa dưới cây (bấm để nghe, hiện đủ tới 5 dạng; cây vẫn tối đa 4 lá). 4 agent sinh lại 316 từ, 2 agent soát chéo; 258 từ có họ từ, 96 từ có 3–5 dạng.
 
 ## E2 / E3 — Đợt 2, 3
 
