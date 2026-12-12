@@ -3110,7 +3110,7 @@
         ipa.className = "text-muted-foreground text-lg ipa-link"; ipa.textContent = e.ipa; ipa.setAttribute("role", "button"); ipa.tabIndex = 0;
         $("fc-speak").hidden = false;
       }
-      $("fc-word-b").textContent = e.word; $("fc-ipa-b").textContent = e.ipa; $("fc-say-b").href = sayUrl(e);
+      $("fc-word-b").textContent = e.word; $("fc-ipa-b").textContent = e.ipa; $("fc-say-b").href = sayUrl(e); $("fc-say-b").hidden = !sayOk(e);
       setIcon("fc-icon", e, !reverse); setIcon("fc-icon-b", e);
       $("fc-def").innerHTML = sensesHtml(e);
       $("fc-pos").innerHTML = reverse ? "" : posChipsHtml(e);
@@ -6722,7 +6722,7 @@
     }
     function openCardDialog(id) {
       const e = BY_ID.get(id); const s = cardState(id); dlgId = id;
-      $("dlg-card-title").textContent = e.word; $("dlg-card-ipa").textContent = e.ipa; $("dlg-card-say").href = sayUrl(e);
+      $("dlg-card-title").textContent = e.word; $("dlg-card-ipa").textContent = e.ipa; $("dlg-card-say").href = sayUrl(e); $("dlg-card-say").hidden = !sayOk(e);
       $("dlg-card-def").innerHTML = sensesHtml(e);
       $("dlg-card-full").textContent = e.def_full && e.def_full.replace(/^[=≈]\s*/, "") !== e.def ? L("Nghĩa gốc trong tài liệu: ", "Original meaning in source: ") + e.def_full.replace(/^[=≈]\s*/, "") : "";
       const ex = $("dlg-card-example"); ex.hidden = !e.example; ex.innerHTML = e.example ? highlight(e.example, e.word) : "";
@@ -6735,7 +6735,11 @@
 
     // ===== P4 cầu nối C23 (ENGAGEMENT_SPEC mục 2): #w=<từ> mở thẻ từ; nút miệng mở app Phát âm #say?w=<từ>. URL chỉ mang từ, không mang dữ liệu cá nhân =====
     const SAY_URL = "https://thinh16-th.github.io/phat-am/#say?w=";   // repo thinh16-th/phat-am (01_Phat_Am/app/DEPLOY_WEB.md), route #say ở js/bridge.js
-    function sayUrl(e) { return SAY_URL + encodeURIComponent(stripParen(e.word)); }
+    /** Phát âm chỉ nhận từ khớp regex này (sau trim); từ khác thì ẩn nút miệng thay vì mở trang không làm gì */
+    // dạng gửi sang Phát âm: lấy biến thể đầu ("analyse / analyze"), bỏ ngoặc ("do (someone) a favour"), bỏ dấu ("décor")
+    const sayWord = (e) => stripParen(e.word).split(" / ")[0].replace(/\([^)]*\)/g, " ").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+    const sayOk = (e) => /^[A-Za-z][A-Za-z'’\- ]{0,39}$/.test(sayWord(e));
+    function sayUrl(e) { return SAY_URL + encodeURIComponent(sayWord(e)); }
     // Enter trên nút miệng nằm trong thẻ: mở link, không để thẻ bắt Enter thành lật thẻ
     document.querySelectorAll(".say-link").forEach((a) => a.addEventListener("keydown", (ev) => { if (ev.key === "Enter") ev.stopPropagation(); }));
     /** từ trong hash "#w=<từ>" (encodeURIComponent, bỏ phần sau &), "" nếu không có */
@@ -6746,7 +6750,7 @@
     /** id khớp theo id hoặc word (bỏ ngoặc), không phân biệt hoa thường; nhiều mục trùng thì ưu tiên từ đã có thẻ */
     function wFind(w) {
       const k = w.toLowerCase(); if (BY_ID.has(w)) return w;
-      const hits = VOCAB.filter((e) => e.id.toLowerCase() === k || e.word.toLowerCase() === k || stripParen(e.word).toLowerCase() === k);
+      const hits = VOCAB.filter((e) => e.id.toLowerCase() === k || e.word.toLowerCase() === k || stripParen(e.word).toLowerCase() === k || stripParen(e.word).toLowerCase().split(" / ").includes(k) || sayWord(e).toLowerCase() === k);   // cả từng biến thể "analyse / analyze" và dạng Phát âm gửi về
       return (hits.find((e) => cardState(e.id)) || hits[0] || {}).id || "";
     }
     /** xử lý #w= khi đã đăng nhập và không ở màn học; chưa thì giữ hash để mở sau (enterApp / popstate sau khi thoát phiên học) */
