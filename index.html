@@ -2468,7 +2468,7 @@
 
     function logout() {
       clearTimeout(state.pushTimer); if (state.dirty) flushBeacon();
-      state.user = null; state.progress = null; state.dirty = false; state.session = null;
+      state.user = null; state.progress = null; state.dirty = false; state.session = null; titleDue();
       $("shell").hidden = true; $("scr-study").hidden = true; $("scr-login").hidden = false;
       renderLogin(); $("login-user").focus(); p04Wake();
     }
@@ -3636,14 +3636,24 @@
       for (const c of Object.values((state.progress && state.progress.cards) || {})) if (c && c.box !== GOLD && c.due && c.due <= t) n++;
       document.title = (n ? `(${n}) ` : "") + baseTitle;
     }
+    // tab mở qua đêm: thẻ đến hạn đổi theo ngày, cập nhật lại khi quay về tab và mỗi 10 phút
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) titleDue(); });
+    window.addEventListener("focus", titleDue);
+    setInterval(titleDue, 600000);
+    /** RFC 5545: gấp dòng dài hơn 75 byte UTF-8 (dòng tiếp bắt đầu bằng 1 dấu cách) */
+    function icsFold(line) {
+      const enc = new TextEncoder(), out = []; let cur = "", n = 0;
+      for (const ch of line) { const b = enc.encode(ch).length; if (n + b > (out.length ? 74 : 75)) { out.push(cur); cur = ""; n = 0; } cur += ch; n += b; }
+      out.push(cur); return out.join("\r\n ");
+    }
     /** C11: file .ics nhắc học hằng ngày ở giờ người học chọn (Blob, không gửi đi đâu) */
     function downloadIcs() {
       const hm = /^\d\d:\d\d$/.test(state.progress.settings.remindTime) ? state.progress.settings.remindTime : "20:00";
       const d = todayStr().replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
       const url = location.origin + location.pathname, title = L("Ôn từ vựng TOEIC", "TOEIC vocab review");
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//toeic-flashcard//reminder//VI", "BEGIN:VEVENT", "UID:toeic-flashcard-daily-reminder", "DTSTAMP:" + stamp,
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//toeic-flashcard//reminder//VI", "BEGIN:VEVENT", "UID:toeic-flashcard-daily-reminder", "SEQUENCE:" + Math.floor(Date.now() / 1000), "DTSTAMP:" + stamp,
         `DTSTART:${d}T${hm.replace(":", "")}00`, "DURATION:PT15M", "RRULE:FREQ=DAILY", "SUMMARY:" + title, "DESCRIPTION:" + L("Mở ", "Open ") + url, "URL:" + url,
-        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + title, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n") + "\r\n";
+        "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + title, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].map(icsFold).join("\r\n") + "\r\n";
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "toeic-flashcard-nhac-hoc.ics";
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
     }
