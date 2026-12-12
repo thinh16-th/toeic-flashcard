@@ -2275,7 +2275,9 @@
       },
       /** toast nhanh */
       toast(title, description, category = "info") {
-        document.getElementById("toaster")?.toast({ category, title, description });
+        // basecoat chèn title/description bằng innerHTML: luôn escape (chữ từ URL #w= / người dùng không được thành HTML)
+        const esc = (s) => (s == null ? s : String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])));
+        document.getElementById("toaster")?.toast({ category, title: esc(title), description: esc(description) });
       },
       /** dinh dang so kieu VN */
       fmt(n, digits = 0) { return new Intl.NumberFormat(LOCALE, { maximumFractionDigits: digits }).format(n); },
@@ -2445,13 +2447,42 @@
 
     const SETTINGS_DEFAULT = { newPerDay: 20, voice: "", autoSpeak: true, speakFront: false, speakExample: false, rate: 0.95, mode: "card", shipSpeed: "normal", memeRate: 0.85, memeSecs: 15, memeApi: "", memeKey: "", loopBg: "court", shipCtl: "steer", qType: "def", sentKind: "brick", learnGate: true, lessonSize: 6, sfx: false, remindTime: "20:00" };
     const HISTORY_DAYS = 90;
+    // ---- ví vàng nhiều thiết bị (review chéo 12/12): coins.by = {mã thiết bị: {e, s}}, mỗi ô chỉ thiết bị đó tăng;
+    // earned/spent = tổng các ô. Gộp: ô của máy này lấy bản trên máy (mới nhất), ô máy khác lấy max → không mất, không nhân đôi.
+    // Phần earned/spent đổi tại chỗ mà chưa vào by (coinsAdd, mua, hoàn tác) thuộc về coins.dev; dữ liệu cũ không có by → ô "_0".
+    let coinDevId = "";
+    function coinDev() {
+      if (coinDevId) return coinDevId;
+      try { coinDevId = localStorage.getItem(LS_PREFIX + "dev") || ""; } catch (e) {}
+      if (!coinDevId) { coinDevId = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { localStorage.setItem(LS_PREFIX + "dev", coinDevId); } catch (e) {} }
+      return coinDevId;
+    }
+    function coinsBy(c) {
+      c = c && typeof c === "object" ? c : {};
+      const by = {}, num = (v) => Number(v) || 0;
+      if (c.by && typeof c.by === "object" && !Array.isArray(c.by)) for (const [k, v] of Object.entries(c.by)) if (v && typeof v === "object") by[k] = { e: num(v.e), s: num(v.s) };
+      let se = 0, ss = 0; for (const v of Object.values(by)) { se += v.e; ss += v.s; }
+      const de = num(c.earned) - se, ds = num(c.spent) - ss;
+      if (de || ds) { const k = typeof c.dev === "string" && c.dev ? c.dev : "_0", o = by[k] || { e: 0, s: 0 }; by[k] = { e: o.e + de, s: o.s + ds }; }
+      return by;
+    }
+    function coinsFrom(by) { let e = 0, s = 0; for (const v of Object.values(by)) { e += v.e; s += v.s; } return { earned: e, spent: s, by, dev: coinDev() }; }
+    /** a = bản trên máy này (mọi lời gọi mergeProgress đều là (local, remote)) */
+    function coinsMerge(a, b) {
+      const ba = coinsBy(a), bb = coinsBy(b), by = {}, me = coinDev();
+      for (const k of new Set([...Object.keys(ba), ...Object.keys(bb)])) {
+        const x = ba[k], y = bb[k];
+        by[k] = !x ? y : !y ? x : k === me ? x : { e: Math.max(x.e, y.e), s: Math.max(x.s, y.s) };
+      }
+      return coinsFrom(by);
+    }
     /** bù trường thiếu cho tiến độ cũ (schema cũ hơn) */
     function normalizeProgress(p) {
       p.settings = Object.assign({}, SETTINGS_DEFAULT, p.settings || {}); delete p.settings.shipMode;
       if (!SHIP_SPEED[p.settings.shipSpeed]) p.settings.shipSpeed = "normal";
       if (!p.history || typeof p.history !== "object") p.history = {};
       if (!p.cards) p.cards = {};
-      if (!p.coins || typeof p.coins !== "object") p.coins = { earned: 0, spent: 0 };
+      p.coins = coinsFrom(coinsBy(p.coins));   // review 12/12: sổ vàng theo thiết bị (xem coinsMerge)
       // đợt 2 P1: chuỗi dễ tha thứ (streak cũ {last, days} giữ nguyên, thêm best/freezes/usedFreeze/rest), ngày đạt mục tiêu, rương, cấp
       p.streak = streakNorm(p.streak);
       if (!Array.isArray(p.actDays)) p.actDays = [];
@@ -2541,8 +2572,7 @@
         const ha = (a.history || {})[d] || { r: 0, k: 0, n: 0 }, hb = (b.history || {})[d] || { r: 0, k: 0, n: 0 };
         out.history[d] = { r: Math.max(ha.r || 0, hb.r || 0), k: Math.max(ha.k || 0, hb.k || 0), n: Math.max(ha.n || 0, hb.n || 0), d: Math.max(ha.d || 0, hb.d || 0), o: Math.max(ha.o || 0, hb.o || 0) };
       }
-      const ka = a.coins || { earned: 0, spent: 0 }, kb = b.coins || { earned: 0, spent: 0 };   // earned và spent mỗi bên chỉ tăng (cửa hàng P2 tiêu qua spent): lấy lớn hơn từng bên
-      out.coins = { earned: Math.max(ka.earned || 0, kb.earned || 0), spent: Math.max(ka.spent || 0, kb.spent || 0) };
+      out.coins = coinsMerge(a.coins, b.coins);   // review 12/12: gộp theo ô thiết bị, không max tổng (max làm mất vàng rương máy kia / đồ mua thành miễn phí)
       out.settings.test = normTest(out.settings.test);
       out.tests = normTests([...(a.tests || []), ...(b.tests || [])]);   // lịch sử Tự ra đề: hợp theo thời điểm, giữ 20 phiên mới nhất
       out.updated = (a.updated || "") >= (b.updated || "") ? a.updated : b.updated;
@@ -3476,7 +3506,7 @@
     let GLOSS = null, CSYN = null, CLOZE = null, glossLoad = null;
     // icon minh hoạ từ (assets/words/manifest.json = {items: {id: đường dẫn}}, build_icons.py): tải một lần khi mở trang, nhỏ (~5 KB)
     // icon nhóm: manifest.labels = {đường dẫn icon nhóm: [nhãn vi, nhãn en]} — hiện nhãn dưới icon (từ trừu tượng chưa có hình riêng)
-    let ICONS = null, ICON_LABELS = {};
+    let ICONS = null, ICON_LABELS = {}, ICONS_FAIL = false;   // ICONS_FAIL: manifest tải lỗi/rỗng → album báo lỗi thay vì "Đang tải…" mãi
     /** bọc <img> icon trong <figure> có chỗ cho nhãn nhóm (làm một lần, giữ vị trí trong bố cục) */
     function iconFig(im) {
       if (im.parentElement.classList.contains("w-fig")) return im.parentElement;
@@ -3494,11 +3524,11 @@
       im.alt = lab ? L("Nhóm: ", "Group: ") + L(lab[0], lab[1]) : "";
     }
     fetch("assets/words/manifest.json?v=" + APP_VER).then((r) => (r.ok ? r.json() : null)).then((j) => {
-      ICONS = (j && j.items) || {}; ICON_LABELS = (j && j.labels) || {};
+      ICONS = (j && j.items) || {}; ICON_LABELS = (j && j.labels) || {}; ICONS_FAIL = !Object.keys(ICONS).length;
       const s = state.session, e = s && currentId() && BY_ID.get(currentId());   // thẻ đang mở trước khi tải xong
       if (e && !$("fc-scene").hidden) { setIcon("fc-icon", e, s.mode !== "reverse"); setIcon("fc-icon-b", e); }
       if (!$("scr-album").hidden) renderCollect();   // đợt 2-4 P3: album chờ manifest
-    }).catch(() => { ICONS = {}; });
+    }).catch(() => { ICONS = {}; ICONS_FAIL = true; if (!$("scr-album").hidden) renderCollect(); });
     const ctxJson = (f) => fetch(`assets/${f}.json?v=` + APP_VER).then((r) => (r.ok ? r.json() : null)).then((j) => (j && j.w) || null).catch(() => null);
     function tsGlossLoad() {
       return glossLoad || (glossLoad = Promise.all([ctxJson("gloss"), ctxJson("ctxsyn"), ctxJson("cloze")]).then(([g, c, z]) => {
@@ -3938,6 +3968,9 @@
         for (const k of Object.keys(d)) if (/^\d{4}-\d\d-\d\d$/.test(k) && k < cut) delete d[k];
         return d;
       });
+      // spec 2b: mọi luồng tick (cả luyện không chấm điểm: Tự ra đề, Chép câu, Ngữ điệu) tính lại ngày hoạt động/chuỗi ngay, không chờ về Home.
+      // Hoàn tác (n < 0) giữ như cũ: undo tự khôi phục p.streak, Home tính lại sau.
+      if (n > 0 && state.progress && dailyRefresh()) markDirty();
     }
     /** số đơn vị của ngày d: fc = max(shared:days, lượt chấm đã đồng bộ của người dùng này), pa = phần app Phát âm ghi */
     function dayUnits(d, days) {
@@ -3955,15 +3988,19 @@
     }
     function goalSet(preset) { if (GOAL_PRESETS[preset]) SH.update("goal", {}, (g) => Object.assign(g, { preset }, GOAL_PRESETS[preset])); }
     // ---- C7 ngày quay lại: vắng ≥ 2 ngày (không tính hôm nay) → mục tiêu hôm nay hạ 1 nấc; tính lại từ dữ liệu nên ổn định cả ngày, không ghi gì
-    function lastActiveBefore(t, days) {
+    /** spec 2b: mốc vắng = ngày gần nhất trước t đạt mục tiêu cơ bản (fc ≥ goal.fc hoặc pa ≥ goal.pa) hoặc streak.last, cái nào mới hơn.
+     *  Ngày chỉ có vài đơn vị chưa đạt mục tiêu KHÔNG tính là có mặt (giống isReturnDay của Phát âm daily.js) */
+    function lastActiveBefore(t, days, g) {
       let best = "";
-      for (const [d, e] of Object.entries(days)) if (d < t && d > best && e && ((Number(e.fc) || 0) > 0 || (Number(e.pa) || 0) > 0)) best = d;
-      for (const [d, h] of Object.entries(state.progress.history || {})) if (d < t && d > best && h && h.r > 0) best = d;
+      const seen = new Set([...Object.keys(days), ...Object.keys(state.progress.history || {})]);
+      for (const d of seen) if (/^\d{4}-\d\d-\d\d$/.test(d) && d < t && d > best) { const u = dayUnits(d, days); if (u.fc >= g.fc || u.pa >= g.pa) best = d; }
+      const sh = SH.get("streak", {});
+      for (const l of [sh.last, state.progress.streak && state.progress.streak.last]) if (typeof l === "string" && l < t && l > best) best = l;
       return best;
     }
     function goalToday(t, days) {
-      const g = goalGet(), l = lastActiveBefore(t, days);
-      if (!l || dayDiff(l, t) - 1 < 2) return Object.assign(g, { back: false });
+      const g = goalGet(), l = lastActiveBefore(t, days, g);
+      if (!l || dayDiff(l, t) < 3) return Object.assign(g, { back: false });
       const low = GOAL_ORDER[Math.max(0, GOAL_ORDER.indexOf(g.preset) - 1)];
       return { preset: low, fc: Math.min(g.fc, GOAL_PRESETS[low].fc), pa: Math.min(g.pa, GOAL_PRESETS[low].pa), back: true };
     }
@@ -3977,16 +4014,35 @@
       if (rest && dayDiff(rest.from, rest.to) > 13) rest.to = addDays(rest.from, 13);   // nghỉ tối đa 14 ngày
       return { days, best: Math.max(days, Math.floor(Number(s.best) || 0)), last: typeof s.last === "string" ? s.last : "",
         freezes: Math.min(2, Math.max(0, Math.floor(Number(s.freezes) || 0))), usedFreeze: Array.isArray(s.usedFreeze) ? s.usedFreeze.filter((x) => typeof x === "string").slice(-60) : [],
-        rest, restSet: typeof s.restSet === "string" ? s.restSet : "" };
+        rest, restSet: typeof s.restSet === "string" ? s.restSet : "", restPast: restPastNorm(s.restPast) };
+    }
+    /** shared:streak.restPast (spec 2b): các đoạn nghỉ đã qua {from, to}, hợp + bỏ trùng, giữ 20 đoạn mới nhất */
+    function restPastNorm(...lists) {
+      const m = new Map();
+      for (const l of lists) if (Array.isArray(l)) for (const r of l) if (r && typeof r.from === "string" && typeof r.to === "string" && r.from <= r.to) m.set(r.from + "|" + r.to, { from: r.from, to: r.to });
+      return [...m.values()].sort((x, y) => (x.from < y.from ? -1 : x.from > y.from ? 1 : 0)).slice(-20);
     }
     /** gộp 2 bản chuỗi (2 thiết bị, hoặc p.streak với shared:streak): last mới hơn thắng; best max; usedFreeze hợp; rest theo lần đặt mới hơn */
     function streakMerge(a, b) {
       a = streakNorm(a); b = streakNorm(b);
       const hi = a.last > b.last ? a : b.last > a.last ? b : a.days >= b.days ? a : b, r = a.restSet >= b.restSet ? a : b;
       return { days: hi.days, best: Math.max(a.best, b.best), last: hi.last, freezes: a.last === b.last ? Math.max(a.freezes, b.freezes) : hi.freezes,
-        usedFreeze: [...new Set([...a.usedFreeze, ...b.usedFreeze])].sort().slice(-60), rest: r.rest ? { from: r.rest.from, to: r.rest.to } : null, restSet: r.restSet };
+        usedFreeze: [...new Set([...a.usedFreeze, ...b.usedFreeze])].sort().slice(-60), rest: r.rest ? { from: r.rest.from, to: r.rest.to } : null, restSet: r.restSet,
+        restPast: restPastNorm(a.restPast, b.restPast) };
     }
-    const inRest = (s, d) => !!(s.rest && d >= s.rest.from && d <= s.rest.to);
+    const inRest = (s, d) => !!((s.rest && d >= s.rest.from && d <= s.rest.to) || (s.restPast && s.restPast.some((r) => d >= r.from && d <= r.to)));
+    /** bật nghỉ n ngày (n = 0: tắt), y hệt setRest của Phát âm daily.js (spec 2b). Thuần: trả bản mới.
+     *  Tắt giữa chừng → giữ phần đã nghỉ tới hôm qua; bật mới khi đoạn cũ đã bắt đầu mà chuỗi chưa đi qua → cất phần đã qua vào restPast */
+    function streakSetRest(s0, n, t, iso) {
+      const s = streakNorm(s0), y = addDays(t, -1);
+      if (n > 0) {
+        if (s.rest && s.rest.from <= y && (!s.last || s.last < s.rest.to)) s.restPast = restPastNorm(s.restPast, [{ from: s.rest.from, to: y < s.rest.to ? y : s.rest.to }]);
+        s.rest = { from: t, to: addDays(t, Math.min(14, Math.max(1, Math.floor(n))) - 1) };
+      } else if (s.rest) s.rest = s.rest.from <= y ? { from: s.rest.from, to: y < s.rest.to ? y : s.rest.to } : null;
+      else return s;
+      s.restSet = iso;
+      return s;
+    }
     /** luật chung 2 app, gọi khi hôm nay t vừa "hoạt động": hôm qua hoạt động (hoặc ngày vắng nằm trong kỳ nghỉ) → +1;
      *  vắng k ngày và còn ≥ k băng → tự dùng k băng (ghi usedFreeze), +1; vắng nhiều hơn số băng → về 1 (best giữ mãi).
      *  Cứ đủ bội số 7 ngày chuỗi → +1 băng, tối đa 2. Thuần: trả bản mới. */
@@ -4011,13 +4067,15 @@
       for (let d = addDays(s.last, 1); d < t; d = addDays(d, 1)) { if (!inRest(s, d)) miss++; if (miss > s.freezes) return false; }
       return true;
     }
-    // ---- C15 cấp người học: từ tổng điểm nhớ thẻ của flashcard; cấp n cần 50·(n−1)·n điểm (1: 0, 2: 100, 3: 300, 4: 600, 5: 1.000…)
-    const lvlNeed = (n) => 50 * (n - 1) * n;
+    // ---- C15 cấp người học: từ tổng điểm nhớ thẻ của flashcard; spec 2b: level = floor(sqrt(tổng/50)) + 1, cấp n cần 50·(n−1)² điểm (1: 0, 2: 50, 3: 200, 4: 450…)
+    const lvlNeed = (n) => 50 * (n - 1) * (n - 1);
+    /** lvl_* cao nhất trong shared:badges (app nào ghi cũng tính) */
+    function lvlShared() { let m = 0; for (const k of Object.keys(SH.get("badges", {}))) { const x = /^lvl_(\d+)$/.exec(k); if (x) m = Math.max(m, Number(x[1])); } return m; }
     function levelInfo() {
       const p = state.progress; let pts = 0;
       for (const c of Object.values(p.cards || {})) pts += (c && c.score) || 0;
       let cur = 1; while (lvlNeed(cur + 1) <= pts) cur++;
-      const show = Math.max(cur, p.lvlMax || 1);   // hiển thị mức cao nhất từng đạt, không tụt cấp khi quên từ
+      const show = Math.max(cur, p.lvlMax || 1, lvlShared());   // hiển thị mức cao nhất từng đạt (cả 2 app), không tụt cấp khi quên từ
       return { pts, cur, show, next: Math.max(0, lvlNeed(show + 1) - pts) };
     }
     /** huy hiệu: ghi p.badges (đồng bộ server) + shared:badges (chung 2 app), giữ ngày đạt đầu tiên. P2 dùng lại cho C16 */
@@ -4027,7 +4085,7 @@
       SH.update("badges", {}, (b) => { if (!b[id]) b[id] = t; return b; });
       return fresh;
     }
-    // ---- ví vàng: điểm móc cho P2 (cửa hàng). Cộng vào coins.earned, tiêu qua coins.spent (mergeProgress lấy max mỗi bên)
+    // ---- ví vàng: điểm móc cho P2 (cửa hàng). Cộng vào coins.earned, tiêu qua coins.spent (mergeProgress gộp theo ô thiết bị, xem coinsMerge)
     function coinsAdd(n) { const p = state.progress; p.coins = p.coins || { earned: 0, spent: 0 }; p.coins.earned = (p.coins.earned || 0) + Math.max(0, n); }
     function coinsSpend(n) { const p = state.progress; if (!(n > 0) || coinsLeft() < n) return false; p.coins.spent = (p.coins.spent || 0) + n; markDirty(); return true; }
     // ---- C8 rương: 1 lần/ngày khi ngày đã hoạt động. roll = FNV-1a 32 bit của "YYYY-MM-DD" (2 app cùng hàm → cùng kết quả)
@@ -4101,6 +4159,13 @@
      *  Gọi sau mỗi câu trả lời và khi vẽ Home. Trả true nếu state.progress đổi (người gọi lo markDirty). */
     function dailyRefresh() {
       const p = state.progress; if (!p) return false;
+      // review 12/12: nâng shared:days[d].fc lên lượt chấm đã đồng bộ (history.r, gồm máy khác) để Phát âm đọc cùng số với dayUnits
+      const cut = addDays(shDay(), -SH_DAYS_KEEP), low = Object.entries(p.history || {}).filter(([d, h]) => d >= cut && h && h.r > 0);
+      const d0 = SH.get("days", {});
+      if (low.some(([d, h]) => !(d0[d] && Number(d0[d].fc) >= h.r))) SH.update("days", {}, (d) => {
+        for (const [k, h] of low) { const e = d[k] && typeof d[k] === "object" ? d[k] : {}; if (!(Number(e.fc) >= h.r)) { e.fc = h.r; d[k] = e; } }
+        return d;
+      });
       const t = shDay(), days = SH.get("days", {}), ds = dayState(t, days, goalToday(t, days));
       const before = JSON.stringify([p.streak, p.actDays, p.lvlMax]);
       const shRaw = SH.get("streak", null);
@@ -4218,7 +4283,8 @@
     function cosEquip(id) {
       const c = cosById(id), p = state.progress; if (!c || !p || !ownedList().includes(id)) return;
       p.equipped = eqNorm(p.equipped); p.equipped[c.type] = p.equipped[c.type] === id ? "" : id;   // bấm lại đồ đang dùng = tháo ra
-      ownedShWrite({ [c.type]: p.equipped[c.type] });
+      // spec 2b: shared:owned.equipped là ô của Phát âm — flashcard chỉ giữ p.equipped, chỉ đồng bộ owned
+      ownedShWrite(null);
       markDirty(); renderHome();
     }
     function cosBuy(id) {
@@ -6841,7 +6907,7 @@
     }
     // ---- C4 album: trang theo chủ đề, mỗi lần 60 ô + "Xem thêm", ảnh loading=lazy
     function colAlbum(body, a) {
-      if (!a) { body.innerHTML = collectWait(); return; }
+      if (!a) { body.innerHTML = ICONS_FAIL ? collectNote(L("Không tải được danh sách hình minh hoạ. Tải lại trang để thử lại.", "Couldn't load the illustration list. Reload the page to try again.")) : collectWait(); return; }
       const st = state.progress.stickers, ids = albumIndex()[col.theme] || [], t0 = todayStr(), rm = reducedMotion();
       const chips = THEMES.map((t) => `<button type="button" class="tchip" data-atheme="${escapeHtml(t)}" aria-pressed="${t === col.theme}">${escapeHtml(themeName(t))} <span class="text-muted-foreground" data-num>${a.by[t].got}/${a.by[t].total}</span></button>`).join("");
       const n = Math.min(ids.length, col.shown); let cells = "";
@@ -6900,7 +6966,7 @@
     }
     function colFamily(body) {
       const fl = famIndex();
-      if (!fl) { body.innerHTML = collectWait(); learnLoad().then(() => { if (col.tab === "family" && !$("scr-album").hidden) renderCollect(); }); return; }
+      if (!fl) { body.innerHTML = collectWait(); learnLoad().then((j) => { if (col.tab !== "family" || $("scr-album").hidden) return; if (j) renderCollect(); else $("col-body").innerHTML = collectNote(L("Không tải được dữ liệu họ từ. Thử lại sau.", "Couldn't load word families. Try again later.")); }); return; }
       const rows = fl.map((f) => {
         const lvs = [lvOf(f.id), ...f.mem.map((m) => (m.id ? lvOf(m.id) : "x"))], has = lvs.filter((v) => v !== "x");
         const frac = has.reduce((s, v) => s + v, 0) / (has.length * GOLD);
@@ -6964,7 +7030,7 @@
     }
     function colMorph(body) {
       const ml = morphIndex();
-      if (!ml) { body.innerHTML = collectWait(); learnLoad().then(() => { if (col.tab === "morph" && !$("scr-album").hidden) renderCollect(); }); return; }
+      if (!ml) { body.innerHTML = collectWait(); learnLoad().then((j) => { if (col.tab !== "morph" || $("scr-album").hidden) return; if (j) renderCollect(); else $("col-body").innerHTML = collectNote(L("Không tải được dữ liệu mảnh ghép. Thử lại sau.", "Couldn't load word parts. Try again later.")); }); return; }
       const shown = (o) => (o.kind === "pre" ? o.p + "-" : o.kind === "suf" ? "-" + o.p : o.p);
       const bins = [["pre", L("Tiền tố", "Prefixes")], ["root", L("Gốc từ", "Roots")], ["suf", L("Hậu tố", "Suffixes")]].map(([kind, name]) => {
         const list = ml.filter((o) => o.kind === kind), got = list.filter((o) => o.ids.some((id) => cardState(id))).length;
@@ -7002,7 +7068,7 @@
     function learnLoad() {
       return learnLoadP || (learnLoadP = fetch("assets/learn.json?v=" + APP_VER).then((r) => (r.ok ? r.json() : null)).then((j) => {
         LEARN = (j && j.w) || null; if (!LEARN) learnLoadP = null;   // lỗi mạng: lần sau tải lại
-        if (state.progress && !$("shell").hidden) renderHome();
+        if (LEARN && state.progress && !$("shell").hidden) renderHome();   // review 12/12: lỗi thì không vẽ lại (renderHome gọi learnLoad → vòng tải lại liên tục)
         return LEARN;
       }).catch(() => { learnLoadP = null; return null; }));
     }
@@ -7387,9 +7453,9 @@
     $("set-goal").addEventListener("change", (e) => { goalSet(e.target.value); if (dailyRefresh()) markDirty(); renderGoalSettings(); renderHome(); });
     $("set-rest").addEventListener("change", (e) => {
       const n = Math.min(14, Math.max(0, Number(e.target.value) || 0)), t = shDay(), p = state.progress;
-      const rest = n ? { from: t, to: addDays(t, n - 1) } : null, restSet = nowIso();
-      p.streak = Object.assign(streakNorm(p.streak), { rest, restSet });
-      SH.update("streak", {}, (o) => Object.assign(o, { rest, restSet }));
+      const sh = SH.get("streak", null), s = streakSetRest(sh ? streakMerge(p.streak, sh) : p.streak, n, t, nowIso());   // review 12/12: không xoá ngày đã nghỉ
+      p.streak = s;
+      SH.update("streak", {}, (o) => { Object.assign(o, { rest: s.rest, restSet: s.restSet }); if (s.restPast.length) o.restPast = s.restPast; else delete o.restPast; return o; });
       dailyRefresh(); markDirty(); renderGoalSettings(); renderHome();
     });
     $("set-speakfront").addEventListener("change", (e) => { state.progress.settings.speakFront = e.target.checked; markDirty(); });
