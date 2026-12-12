@@ -2448,13 +2448,16 @@
     const SETTINGS_DEFAULT = { newPerDay: 20, voice: "", autoSpeak: true, speakFront: false, speakExample: false, rate: 0.95, mode: "card", shipSpeed: "normal", memeRate: 0.85, memeSecs: 15, memeApi: "", memeKey: "", loopBg: "court", shipCtl: "steer", qType: "def", sentKind: "brick", learnGate: true, lessonSize: 6, sfx: false, remindTime: "20:00" };
     const HISTORY_DAYS = 90;
     // ---- ví vàng nhiều thiết bị (review chéo 12/12): coins.by = {mã thiết bị: {e, s}}, mỗi ô chỉ thiết bị đó tăng;
-    // earned/spent = tổng các ô. Gộp: ô của máy này lấy bản trên máy (mới nhất), ô máy khác lấy max → không mất, không nhân đôi.
-    // Phần earned/spent đổi tại chỗ mà chưa vào by (coinsAdd, mua, hoàn tác) thuộc về coins.dev; dữ liệu cũ không có by → ô "_0".
+    // earned/spent = tổng các ô, e và s chỉ tăng (hoàn tác cộng vào s, không trừ e). Gộp: max từng trường của từng ô → không mất, không nhân đôi,
+    // kể cả 2 tab chung mã máy. Phần earned/spent đổi tại chỗ mà chưa vào by thuộc về coins.dev; dữ liệu cũ không có by → ô "_0".
+    // Mã máy ở key "ets-fc-dev" (ngoài không gian lsKey(user) = "ets-fc:<user>", user "dev" không đè được); giá trị sai dạng → sinh mới
+    const COIN_DEV_KEY = "ets-fc-dev", COIN_DEV_RE = /^d[a-z0-9]{6,20}$/;
     let coinDevId = "";
     function coinDev() {
       if (coinDevId) return coinDevId;
-      try { coinDevId = localStorage.getItem(LS_PREFIX + "dev") || ""; } catch (e) {}
-      if (!coinDevId) { coinDevId = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { localStorage.setItem(LS_PREFIX + "dev", coinDevId); } catch (e) {} }
+      try { const v = localStorage.getItem(COIN_DEV_KEY) || localStorage.getItem(LS_PREFIX + "dev"); if (COIN_DEV_RE.test(v || "")) coinDevId = v; } catch (e) {}   // key cũ chỉ nhận khi đúng dạng mã máy
+      if (!coinDevId) coinDevId = ("d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 21);
+      try { localStorage.setItem(COIN_DEV_KEY, coinDevId); } catch (e) {}
       return coinDevId;
     }
     function coinsBy(c) {
@@ -2467,12 +2470,21 @@
       return by;
     }
     function coinsFrom(by) { let e = 0, s = 0; for (const v of Object.values(by)) { e += v.e; s += v.s; } return { earned: e, spent: s, by, dev: coinDev() }; }
-    /** a = bản trên máy này (mọi lời gọi mergeProgress đều là (local, remote)) */
+    const coinsHasBy = (c) => !!(c && typeof c === "object" && c.by && typeof c.by === "object" && !Array.isArray(c.by));
+    /** gộp 2 ví: max từng trường của từng ô. Bản không có by (client cũ ≤ v1.25.1 gộp thành tổng) chỉ đóng góp vào ô "_0":
+     *  _0 = max(_0, tổng − Σ ô khác của bên kia), kẹp ≥ 0, riêng earned và spent → không đếm lại phần các máy đã có ô */
     function coinsMerge(a, b) {
-      const ba = coinsBy(a), bb = coinsBy(b), by = {}, me = coinDev();
+      const legacyIn = (c, other) => {
+        const rest = { e: 0, s: 0 }; for (const [k, v] of Object.entries(other)) if (k !== "_0") { rest.e += v.e; rest.s += v.s; }
+        return { _0: { e: Math.max(0, (Number(c && c.earned) || 0) - rest.e), s: Math.max(0, (Number(c && c.spent) || 0) - rest.s) } };
+      };
+      let ba = coinsBy(a), bb = coinsBy(b);
+      if (!coinsHasBy(b) && coinsHasBy(a)) bb = legacyIn(b, ba);
+      else if (!coinsHasBy(a) && coinsHasBy(b)) ba = legacyIn(a, bb);
+      const by = {};
       for (const k of new Set([...Object.keys(ba), ...Object.keys(bb)])) {
         const x = ba[k], y = bb[k];
-        by[k] = !x ? y : !y ? x : k === me ? x : { e: Math.max(x.e, y.e), s: Math.max(x.s, y.s) };
+        by[k] = !x ? y : !y ? x : { e: Math.max(x.e, y.e), s: Math.max(x.s, y.s) };
       }
       return coinsFrom(by);
     }
@@ -3998,9 +4010,20 @@
       for (const l of [sh.last, state.progress.streak && state.progress.streak.last]) if (typeof l === "string" && l < t && l > best) best = l;
       return best;
     }
+    /** spec 2b: chốt 1 lần/ngày, chung 2 app qua shared:ret = {checked, days[≤ 50]} (giống isReturnDay của Phát âm daily.js).
+     *  Hôm nay ∈ days → quay lại; checked = hôm nay → không; chưa app nào xét → tự tính rồi ghi (đọc → gộp → ghi, giữ ngày cũ) */
+    function retToday(t, days, g) {
+      const strs = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === "string") : []);
+      const r = SH.get("ret", {});
+      if (strs(r.days).includes(t)) return true;
+      if (r.checked === t) return false;
+      const l = lastActiveBefore(t, days, g), back = !!l && dayDiff(l, t) >= 3;
+      SH.update("ret", {}, (o) => { const list = strs(o.days); o.checked = t; o.days = [...new Set(back ? [...list, t] : list)].sort().slice(-50); return o; });
+      return back;
+    }
     function goalToday(t, days) {
-      const g = goalGet(), l = lastActiveBefore(t, days, g);
-      if (!l || dayDiff(l, t) < 3) return Object.assign(g, { back: false });
+      const g = goalGet();
+      if (!retToday(t, days, g)) return Object.assign(g, { back: false });
       const low = GOAL_ORDER[Math.max(0, GOAL_ORDER.indexOf(g.preset) - 1)];
       return { preset: low, fc: Math.min(g.fc, GOAL_PRESETS[low].fc), pa: Math.min(g.pa, GOAL_PRESETS[low].pa), back: true };
     }
@@ -4177,7 +4200,10 @@
       p.actDays = [...act].sort().slice(-400);
       if (!shRaw || JSON.stringify(streakNorm(shRaw)) !== JSON.stringify(s)) SH.set("streak", Object.assign({}, shRaw || {}, s));
       const lv = levelInfo();
-      if (lv.cur > (p.lvlMax || 1)) { p.lvlMax = lv.cur; badgeGrant("lvl_" + lv.cur); }
+      // spec 2b: chỉ trao lvl_<cur> khi vượt cả mức app tự lưu lẫn lvl_* cao nhất trong shared:badges (Phát âm có thể đã trao cao hơn)
+      const lvTop = Math.max(p.lvlMax || 1, lvlShared());
+      if (lv.cur > (p.lvlMax || 1)) p.lvlMax = lv.cur;
+      if (lv.cur > lvTop) badgeGrant("lvl_" + lv.cur);
       return JSON.stringify([p.streak, p.actDays, p.lvlMax]) !== before;
     }
 
@@ -5952,7 +5978,7 @@
       const s = state.session; if (!s || !s.history.length) return;
       const h = s.history.pop(); const p = state.progress;
       if (h.prev) p.cards[h.id] = h.prev; else delete p.cards[h.id];
-      if (h.coin) { p.coins.earned -= h.coin; s.coins -= h.coin; }
+      if (h.coin) { p.coins.spent = (p.coins.spent || 0) + h.coin; s.coins -= h.coin; }   // review X2: ví chỉ tăng (gộp max theo ô) → hoàn tác cộng vào spent
       p.daily = h.daily; p.streak = h.streak;
       if (h.hist) p.history[todayStr()] = h.hist; else delete p.history[todayStr()];
       if (h.known !== null) shTick(-1);   // markKnown không tick nên không trừ
