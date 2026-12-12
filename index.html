@@ -263,6 +263,26 @@
     .pick-jar[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 9%, var(--card)); box-shadow: 0 0 0 1px var(--primary); }
     .pick-jar:disabled { opacity: .45; }
     .jar-cell img { height: auto; width: 100%; max-width: 3.5rem; margin-inline: auto; }
+    /* v1.26.0 hũ: chạm hũ ở Home mở danh sách từ; sửa từ */
+    .jar-open { display: block; width: 100%; padding: .25rem 0; border-radius: var(--radius); background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; transition: background-color 150ms ease-out, transform 150ms ease-out; }
+    .jar-open:hover { background: color-mix(in oklab, var(--primary) 8%, transparent); }
+    .jar-open:active { transform: scale(.96); }
+    .jar-open:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .jar-list { max-height: min(48dvh, 26rem); overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+    .jar-row { display: flex; align-items: center; gap: .5rem; padding: .45rem .5rem .45rem .75rem; border-bottom: 1px solid var(--border); transition: background-color 150ms ease-out; }
+    .jar-row:last-child { border-bottom: 0; }
+    .jar-row:has(input:checked) { background: color-mix(in oklab, var(--primary) 8%, var(--card)); }
+    .jar-row label { display: flex; align-items: center; gap: .5rem; min-width: 0; flex: 1; cursor: pointer; }
+    .jar-row .jar-m { color: var(--muted-foreground); font-size: .8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .jar-row.is-hid .jar-w { opacity: .6; }
+    .jar-tag { font-size: .6875rem; padding: 0 .375rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted-foreground); white-space: nowrap; }
+    .jar-tag.is-ed { border-color: color-mix(in oklab, var(--primary) 50%, var(--border)); color: var(--primary); }
+    .jar-bar { display: grid; gap: .5rem; padding-top: .25rem; }
+    .ed-orig { font-size: .75rem; color: var(--muted-foreground); }
+    .ed-orig:empty { display: none; }
+    .fc-own { border-inline-start: 3px solid var(--primary); padding-inline-start: .5rem; }
+    .fc-note { font-size: .875rem; color: var(--muted-foreground); }
+    @media (prefers-reduced-motion: reduce) { .jar-open, .jar-row { transition: none; } .jar-open:active { transform: none; } }
     #ship-panel, #ship-panel button { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     /* custom: Meme loop */
     #mm-stage { background: rgba(255, 255, 255, .03); }
@@ -1680,7 +1700,63 @@
       </section>
       <footer>
         <button class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Đóng</button>
+        <button class="btn" data-variant="outline" id="dlg-card-edit">Sửa từ</button>
         <button class="btn" id="dlg-card-save">Lưu hũ</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- v1.26.0 hũ: mở một hũ, chọn từ (tìm, chọn tất cả) → học ngay / chuyển hũ / bỏ khỏi bộ ôn; sửa từ = lớp ghi đè p.edits -->
+  <dialog id="dlg-jar" class="dialog" aria-labelledby="dlg-jar-title">
+    <div>
+      <header>
+        <div class="flex items-center gap-3">
+          <img id="dlg-jar-img" src="assets/hu/hu_moi.svg" alt="" width="28" height="40" class="h-10 w-auto shrink-0">
+          <div class="min-w-0"><h2 id="dlg-jar-title">Hũ từ vựng</h2><p id="dlg-jar-desc"></p></div>
+        </div>
+      </header>
+      <section class="space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <select id="jar-pick" class="select" aria-label="Chọn hũ">
+            <option value="new">Mới</option><option value="1">Hũ 1</option><option value="2">Hũ 2</option><option value="3">Hũ 3</option>
+            <option value="4">Hũ 4</option><option value="5">Hũ 5</option><option value="6">Hũ vàng</option><option value="hidden">Đã bỏ khỏi bộ ôn</option>
+          </select>
+          <input id="jar-q" class="input min-w-0 flex-1" type="search" placeholder="Tìm từ, nghĩa, ghi chú…" aria-label="Tìm trong hũ" autocomplete="off">
+        </div>
+        <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="jar-all" class="input shrink-0"><span id="jar-all-l">Chọn tất cả</span></label>
+        <div id="jar-list" class="jar-list" role="group" aria-label="Các từ trong hũ"></div>
+        <div class="jar-bar">
+          <p id="jar-sel" class="text-sm font-medium" aria-live="polite"></p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="btn" data-size="sm" id="jar-study" disabled>Học ngay</button>
+            <select id="jar-move-to" class="select" data-size="sm" aria-label="Chuyển sang hũ">
+              <option value="1">Hũ 1</option><option value="2">Hũ 2</option><option value="3">Hũ 3</option><option value="4">Hũ 4</option><option value="5">Hũ 5</option><option value="6">Hũ vàng</option>
+            </select>
+            <button class="btn" data-variant="outline" data-size="sm" id="jar-move" disabled>Chuyển hũ</button>
+            <button class="btn" data-variant="outline" data-size="sm" id="jar-hide" disabled>Bỏ khỏi bộ ôn</button>
+          </div>
+          <p class="text-muted-foreground text-xs">Chuyển hũ đặt điểm nhớ bằng mức thấp nhất của hũ. Từ bỏ khỏi bộ ôn không đến hạn, không vào bài mới, khôi phục được ở mục Đã bỏ khỏi bộ ôn.</p>
+        </div>
+      </section>
+      <footer>
+        <button class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Đóng</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-edit" class="dialog" aria-labelledby="dlg-edit-title">
+    <div>
+      <header><h2 id="dlg-edit-title">Sửa từ</h2><p id="dlg-edit-desc">Chỉ lưu trong tiến độ của bạn, đồng bộ theo tài khoản. Để trống một ô thì dùng bản gốc.</p></header>
+      <section class="space-y-3">
+        <div role="group" class="field"><label for="ed-vi">Nghĩa tiếng Việt</label><textarea class="textarea min-h-14 w-full" id="ed-vi" maxlength="200" rows="2"></textarea><p class="ed-orig" id="ed-vi-o"></p></div>
+        <div role="group" class="field"><label for="ed-ex">Câu ví dụ</label><textarea class="textarea min-h-14 w-full" id="ed-ex" maxlength="400" rows="2"></textarea><p class="ed-orig" id="ed-ex-o"></p></div>
+        <div role="group" class="field"><label for="ed-exvi">Dịch câu ví dụ</label><textarea class="textarea min-h-14 w-full" id="ed-exvi" maxlength="400" rows="2"></textarea><p class="ed-orig" id="ed-exvi-o"></p></div>
+        <div role="group" class="field"><label for="ed-note">Ghi chú riêng</label><textarea class="textarea min-h-14 w-full" id="ed-note" maxlength="500" rows="2"></textarea></div>
+      </section>
+      <footer>
+        <button class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Huỷ</button>
+        <button class="btn" data-variant="outline" id="ed-reset">Khôi phục bản gốc</button>
+        <button class="btn" id="ed-save">Lưu</button>
       </footer>
     </div>
   </dialog>
@@ -2217,7 +2293,7 @@
     const LANG = (() => { try { return localStorage.getItem("lang") === "en" ? "en" : "vi"; } catch (e) { return "vi"; } })();
     const L = (vi, en) => (LANG === "en" ? en : vi);
     const LOCALE = LANG === "en" ? "en-US" : "vi-VN";
-    const I18N_STATIC = {"Luyện khẩu hình bên app Phát âm":"Practise mouth shape in the Pronunciation app","ngày liên tiếp dài nhất":"days, longest streak","Mục tiêu và chuỗi ngày":"Daily goal and streak","Dùng chung với app Phát âm trên cùng trình duyệt.":"Shared with the Pronunciation app in the same browser.","Mục tiêu mỗi ngày":"Daily goal","Nhẹ":"Light","Chăm":"Keen","Chế độ nghỉ":"Rest mode","Không nghỉ":"No rest","3 ngày":"3 days","7 ngày":"7 days","14 ngày":"14 days","Âm thanh và nhắc học":"Sound and reminders","Tiếng hiệu ứng khi trả lời đúng/sai và khi xong phiên":"Sound effects for right/wrong answers and session end","Giờ nhắc học hằng ngày":"Daily reminder time","Tải file lịch (.ics)":"Download calendar file (.ics)","Mở file vừa tải để thêm lời nhắc lặp hằng ngày vào lịch của máy.":"Open the downloaded file to add a daily repeating reminder to your device calendar.","Học trước, chơi sau: từ mới có bài học chỉ vào hũ qua Học từ":"Learn first, play later: new words with a lesson enter the jars only through Learn","Số từ mỗi bài Học từ":"Words per Learn lesson","2. Kiểu loop":"2. Loop type","Cặp âm dễ lẫn":"Sound-alike pairs","Từ":"Words","Từ đồng nghĩa":"Synonyms","Ngữ điệu & nối âm":"Intonation & linking","Phát âm IPA":"IPA pronunciation","Khẩu hình miệng + bảng phiên âm":"Mouth shapes + phonemic chart","Heo ăn cầu":"Piggy feast","ETS TOEIC 2023 · 10 đề Reading":"ETS TOEIC 2023 · 10 Reading tests","Nhập tên người dùng để tải tiến độ. Tên mới sẽ được tạo tự động, không cần mật khẩu.":"Enter a username to load your progress. New names are created automatically, no password needed.","Tên người dùng":"Username","2 đến 32 ký tự: chữ thường, số, dấu chấm, gạch dưới, gạch ngang.":"2 to 32 characters: lowercase letters, numbers, periods, underscores, hyphens.","Vào học":"Start studying","Gần đây trên thiết bị này":"Recent on this device","Chưa cấu hình server: tiến độ chỉ lưu trên thiết bị này.":"Server not configured: progress is saved on this device only.","Trang chính":"Home","Bộ sưu tập":"Collection","Album sticker":"Sticker album","Bản đồ 14 khu":"14-district map","Cây họ từ":"Word-family trees","Nhóm khái niệm":"Concept groups","Mảnh ghép":"Word parts","Từ vựng":"Vocabulary","Cài đặt":"Settings","Đã lưu":"Saved","Hôm nay":"Today","ngày liên tiếp":"day streak","Bộ thẻ":"Deck","Học ngay":"Study now","Đến hạn":"Due","Mới hôm nay":"New today","Hũ vàng":"Gold jar","Hôm nay xong rồi":"All done for today","Học thêm 20 thẻ mới":"Study 20 more new cards","Chọn hũ để ôn thêm":"Pick a jar to review more","Chế độ":"Mode","Thẻ lật":"Flashcards","Thẻ ngược":"Reverse cards","Trắc nghiệm":"Quiz","Điền câu ETS":"ETS cloze","Nghe và gõ":"Listen & type","Phi thuyền":"Spaceship","Loop từ vựng":"Vocab loop","Nền: sân cầu lông":"Background: badminton court","Hũ từ vựng":"Vocabulary jars","Điểm nhớ 0–100: nhớ đúng thì lên hũ, quên thì rơi hũ, 100 điểm vào Hũ vàng.":"Memory points 0–100: remember a word to move up a jar, forget it to drop a jar. 100 points reaches the Gold jar.","điểm nhớ trung bình":"average memory points","ôn đúng hạn (30 ngày)":"reviewed on time (30 days)","30 ngày qua":"Last 30 days","thẻ đã ôn":"cards reviewed","trả lời thuộc":"answered Know it","ngày có học":"days studied","Mọi hũ":"All jars","Chưa học":"Not studied","Hũ 1":"Jar 1","Hũ 2":"Jar 2","Hũ 3":"Jar 3","Hũ 4":"Jar 4","Hũ 5":"Jar 5","Đến hạn hôm nay":"Due today","Không có từ nào khớp":"No matching words","Thử từ khoá khác, hoặc bỏ bộ lọc hũ.":"Try another keyword, or clear the jar filter.","Xoá bộ lọc":"Clear filter","Người dùng":"User","Tiến độ được lưu theo tên người dùng và đồng bộ qua server.":"Progress is saved per username and synced through the server.","Đồng bộ ngay":"Sync now","Đổi người dùng":"Switch user","Học":"Study","Thẻ mới mỗi ngày":"New cards per day","Thẻ đến hạn luôn được ôn hết, không bị giới hạn này.":"Due cards are always reviewed in full, regardless of this limit.","Giọng đọc":"Voice","Mặc định của thiết bị":"Device default","Giọng tiếng Anh có sẵn trên thiết bị này.":"English voices available on this device.","Tự phát âm khi lật thẻ":"Auto-pronounce on flip","Phát âm ngay khi hiện mặt trước":"Speak as soon as the front appears","Đọc cả câu ví dụ khi lật":"Also read the example sentence on flip","Tốc độ đọc:":"Speech rate:","Kéo sang trái để đọc chậm hơn. Bấm nút loa để nghe thử.":"Drag left to slow down. Tap the speaker button to preview.","Sao lưu":"Backup","Tải tiến độ về máy, hoặc nhập lại từ file đã tải. Nhập sẽ gộp theo từng từ, lấy bản mới hơn.":"Download your progress, or import it back from a downloaded file. Import merges word by word and keeps the newer entry.","Tải tiến độ (JSON)":"Download progress (JSON)","Nhập từ file JSON":"Import from JSON file","Xoá tiến độ":"Delete progress","Xoá toàn bộ hũ, điểm nhớ và lịch ôn của người dùng này, cả trên thiết bị lẫn server. Không khôi phục được.":"Deletes all jars, memory points, and review schedule for this user, on both the device and the server. This can't be undone.","Xoá tiến độ…":"Delete progress…","Nguồn từ vựng: Boost Your Vocabulary, TOEIC Reading Test 1 đến 10 (ETS 2023).":"Vocabulary source: Boost Your Vocabulary, TOEIC Reading Tests 1 to 10 (ETS 2023).","Đã biết":"Already known","Thuộc":"Know it","Quên":"Forgot","Nghĩa":"Meaning","Ví dụ":"Example","điểm":"points","Phi thuyền từ vựng":"Vocabulary spaceship","Bắt đầu":"Start","Kết thúc":"End","Gợi ý":"Hint","Không biết":"Don't know","Tiếp theo":"Next","Lật thẻ":"Flip card","Xong phiên này":"Session complete","Đã ôn":"Reviewed","Về trang chính":"Back to Home","15 giây":"15 sec","Đang tải meme…":"Loading meme…","Hết loop":"Loop over","Chạy lại":"Run again","Đổi meme":"Change meme","Chọn lại":"Choose again","Đặt vào hũ":"Move to jar","Chưa học (xoá điểm)":"Not studied (reset points)","Hũ 1 (0 điểm), ôn sau 1 ngày":"Jar 1 (0 points), review in 1 day","Hũ 2 (5 điểm), ôn sau 1 ngày":"Jar 2 (5 points), review in 1 day","Hũ 3 (15 điểm), ôn sau 3 ngày":"Jar 3 (15 points), review in 3 days","Hũ 4 (30 điểm), ôn sau 7 ngày":"Jar 4 (30 points), review in 7 days","Hũ 5 (50 điểm), ôn sau 14 ngày":"Jar 5 (50 points), review in 14 days","Hũ vàng (100 điểm), đã xong":"Gold jar (100 points), done","Điểm nhớ được đặt bằng mức thấp nhất của hũ. Dùng khi đã biết từ này.":"Memory points are set to the jar's minimum. Use this when you already know the word.","Đóng":"Close","Lưu hũ":"Save jar","Chọn hũ để học":"Pick a jar to study","Số từ":"Word count","Tất cả từ đã chọn":"All selected words","10 từ":"10 words","20 từ":"20 words","30 từ":"30 words","Tốc độ thiên thạch":"Asteroid speed","Chậm":"Slow","Vừa":"Medium","Siêu tốc":"Turbo","Huỷ":"Cancel","Chọn nền, kiểu loop, các từ muốn tụng và tốc độ đọc. Mỗi lần đọc một từ, nghĩa hiện cùng lúc. Đổi từ thì chữ đổi màu và có tiếng chuông.":"Choose a background, loop type, the words to drill, and speech rate. Each word is read aloud while its meaning appears. A new word gets a new color and a chime.","1. Nền":"1. Background","Sân cầu lông":"Badminton court","Chọn meme":"Choose meme","Tiếng meme bằng 1/4 tiếng đọc.":"Meme audio plays at a quarter of the voice volume.","Nguồn clip: cloud (Google Drive)":"Clip source: cloud (Google Drive)","URL Apps Script meme (đã điền sẵn)":"Meme Apps Script URL (prefilled)","Mã khoá riêng (không bắt buộc)":"Private key (optional)","Chỉ cần khi dùng một Apps Script meme khác.":"Only needed when using a different meme Apps Script.","Lưu và kết nối":"Save & connect","Ngắt cloud":"Disconnect cloud","Chọn thư mục":"Choose folder","(hoặc các file .webm/.mp4). Nạp từ máy thì clip chỉ lưu trong trình duyệt của thiết bị này.":"(or .webm/.mp4 files). Clips loaded from your computer are stored only in this device's browser.","Chọn file":"Choose files","Xoá clip đã nạp":"Remove loaded clips","3. Chọn từ":"3. Pick words","0 từ đã chọn":"0 selected","Tick từ nào thì từ đó vào loop, đọc theo thứ tự tick.":"Tick the words to loop; they're read in the order you tick them.","Bỏ chọn hết":"Clear all","4. Tốc độ đọc":"4. Speech rate","Rất nhanh":"Very fast","5. Thời gian mỗi từ":"5. Time per word","10 giây":"10 sec","30 giây":"30 sec","45 giây":"45 sec","60 giây":"60 sec","Xoá toàn bộ tiến độ?":"Delete all progress?","Mọi hũ, điểm nhớ, lịch ôn và chuỗi ngày của người dùng này sẽ bị xoá trên thiết bị và trên server. Nếu muốn giữ, tải tiến độ về máy trước.":"All jars, memory points, review schedule, and streak for this user will be deleted from this device and the server. To keep them, download your progress first.","Giữ lại":"Keep","Flashcard 3.330 từ vựng TOEIC Reading (ETS 2023), ôn theo hũ điểm nhớ (Leitner), đồng bộ theo username.":"Flashcards for 3,330 TOEIC Reading words (ETS 2023), reviewed by memory-point jars (Leitner), synced by username.","Điều hướng":"Navigation","Trạng thái đồng bộ":"Sync status","Đổi giao diện sáng tối":"Toggle light/dark theme","Số từ trong mỗi hũ của bộ thẻ đang chọn":"Words in each jar of the selected deck","Số thẻ ôn mỗi ngày trong 30 ngày qua":"Cards reviewed per day over the last 30 days","Tìm từ, nghĩa, synonym…":"Search words, meanings, synonyms…","Tìm kiếm":"Search","Hũ":"Jar","Kết thúc phiên, về trang chính":"End session, back to Home","Từ này đã biết rồi: đưa vào Hũ 5 (75 điểm), ôn lại sau 30 ngày":"Already know this word: move to Jar 5 (75 points), review again in 30 days","Hoàn tác lần chấm trước":"Undo last rating","Tiến độ phiên học":"Session progress","Thẻ từ vựng, chạm để lật":"Vocabulary card, tap to flip","Phát âm":"Pronounce","Đọc câu ví dụ":"Read example sentence","Màn chơi phi thuyền: 3 làn thiên thạch, mỗi thiên thạch mang một từ":"Spaceship game: 3 asteroid lanes, each asteroid carries a word","Số mạng":"Lives","Sang làn trái":"Move left","Tạm dừng":"Pause","Sang làn phải":"Move right","4 lựa chọn, gõ từ đúng vào chỗ trống":"4 choices, type the correct word into the blank","Gõ từng chữ cái của đáp án":"Type each letter of the answer","Dừng, về trang chính":"Stop, back to Home","Thời gian còn lại của loop":"Loop time remaining","Clip meme đang lặp":"Looping meme clip","Chọn hũ, có thể chọn nhiều":"Pick jars, multiple allowed","Để trống: dùng mã mặc định":"Leave blank to use the default key","Chọn một meme":"Choose a meme","Tìm trong bộ thẻ đang chọn":"Search in the selected deck","Tìm từ để tick":"Search words to tick","Tick các từ muốn loop":"Tick the words to loop","Cầu lông":"Badminton","Hu hu… hết mạng rồi":"Boo hoo… out of lives","Chơi lại":"Play again","Xem kết quả":"See results","Trái cầu từ vựng":"Vocab shuttles","Giới thiệu":"Guide","Gặp An, Mai và Bé Cầu":"Meet An, Mai and Bé Cầu","An và Mai mê cầu lông. Bé Cầu là trái cầu tinh nghịch: vui khi bạn nhớ từ, nổi giận khi bạn gõ sai, và cháy đen nếu hết mạng.":"An and Mai love badminton. Bé Cầu is a cheeky shuttlecock: happy when you remember a word, fuming when you mistype, and burnt to a crisp when you run out of lives.","Hành trình tới Hũ vàng":"The road to the Gold jar","Mỗi từ có điểm nhớ 0–100. Nhớ đúng thì từ lên hũ và trái cầu của từ mọc thêm một lông. Đủ 100 điểm, từ vào Hũ vàng và thành trái cầu hoàn chỉnh.":"Every word has 0–100 memory points. Remember it and the word moves up a jar, and its shuttle grows one more feather. At 100 points the word reaches the Gold jar as a complete shuttle.","Điểm nhớ được tính thế nào":"How memory points work","Ôn đúng hạn":"Review on time","+5 · +10 · +15 · +20 · +25 (Hũ 1 → Hũ 5)":"+5 · +10 · +15 · +20 · +25 (Jar 1 → Jar 5)","Ôn sớm":"Review early","Ôn trễ":"Review late","được một nửa":"half the points","−15, rơi về hũ theo điểm":"−15, drops to the matching jar","Phi thuyền, Cầu lông":"Spaceship, Badminton","Mỗi ngày":"Each day","−15 điểm (mỗi ngày trừ tối đa 15), ôn lại ngay hôm đó":"−15 points (at most 15 per day), review again the same day","Gỡ lại":"Recover","bị trừ vì quên thì nhớ đúng lại trong ngày để lấy lại điểm":"lost points for forgetting? Get it right again the same day to win them back","Trắc nghiệm, Gần nghĩa nhất":"Quiz, Closest meaning","Phi thuyền, Cầu lông, Heo ăn cầu, Nối cặp":"Spaceship, Badminton, Piggy feast, Match pairs","mỗi từ được cộng tối đa điểm ôn của ngày đó; quên bị trừ thì nhớ đúng lại để gỡ; đủ điểm rồi học lại được vàng":"each word earns at most that day's review points; lost points can be won back the same day; once maxed out, extra study earns coins","Chép câu, Ngữ điệu":"Sentence dictation, Intonation","chỉ cộng vàng, không đổi điểm nhớ":"coins only, memory points don't change","Chép chính tả câu":"Sentence dictation","Nối cặp":"Match pairs","Chạm từ bên trái rồi chạm đồng nghĩa bên phải":"Tap a word on the left, then its synonym on the right","Gõ từng từ, Space hoặc Enter để chốt từ":"Type word by word; Space or Enter locks in each word","Gần nghĩa nhất":"Closest meaning","Kiểu đề":"Question type","Đồng nghĩa":"Synonym","mỗi từ chỉ tính điểm một lần":"each word scores only once","Điểm game (gạch, thiên thạch, trái cầu) chỉ để vui, không đổi điểm nhớ.":"Game points (bricks, asteroids, shuttles) are just for fun and never change memory points.","Chế độ và phím tắt":"Modes and shortcuts","Thẻ lật, Thẻ ngược":"Flashcards, Reverse cards","Space: lật · 1: Quên · 2: Thuộc · U: hoàn tác · vuốt trái/phải":"Space: flip · 1: Forgot · 2: Know it · U: undo · swipe left/right","1–4: chọn · Space: tiếp":"1–4: choose · Space: next","Chọn 1 trong 4 từ rồi gõ từng chữ. Sai chữ đầu: 50% điểm game":"Pick 1 of 4 words, then type it letter by letter. Wrong first letter: 50% game points","Gõ từ vừa nghe. Gợi ý càng nhiều, điểm càng ít":"Type the word you hear. More hints, fewer points","Lái: ← → hoặc A, D. Bắn: chạm thiên thạch hoặc phím 1–3. Space: tạm dừng":"Steer: ← → or A, D. Shoot: tap an asteroid or press 1–3. Space: pause","← → hoặc chạm làn để đưa vợt. Space: tạm dừng":"← → or tap a lane to move the racket. Space: pause","Nghe các từ (hoặc cặp âm dễ lẫn) đã chọn lặp lại, không tính điểm":"Listen to the chosen words (or sound-alike pairs) on repeat, no scoring","Mọi màn":"Everywhere","Esc: thoát":"Esc: exit","Trái cầu hoàn chỉnh":"The complete shuttle","Gom từ vào Hũ vàng để An và Mai có trái cầu hoàn chỉnh mà chơi.":"Fill the Gold jar with words so An and Mai get a complete shuttle to play with.","Bắt đầu học":"Start learning","Quay lại":"Back","Tiếp":"Next","Điều khiển":"Controls","Lái phi thuyền":"Steer ship","Bắn thiên thạch":"Shoot asteroids","Tốc độ rơi":"Fall speed","Giới thiệu và hướng dẫn":"Guide and help","Đóng giới thiệu":"Close guide","Trang giới thiệu":"Guide pages","×0,7":"×0.7","×0,5":"×0.5","vàng":"coins","Luyện thêm":"Extra practice","Chu trình nhớ 30 ngày":"The 30-day memory cycle","Ôn lại đúng lúc sắp quên giúp nhớ lâu hơn học dồn một lần. App tự hẹn ngày ôn cho từng từ, khoảng cách giãn dần 1 → 3 → 7 → 14 → 30 ngày.":"Reviewing right before you forget makes words stick far better than cramming. The app schedules each word for you, with gaps growing 1 → 3 → 7 → 14 → 30 days.","Ngày 0":"Day 0","Ngày 1":"Day 1","Ngày 4":"Day 4","Ngày 11":"Day 11","Ngày 25":"Day 25","Ngày 55":"Day 55","Mới → Hũ 2":"New → Jar 2","5 điểm":"5 points","15 điểm":"15 points","30 điểm":"30 points","50 điểm":"50 points","75 điểm":"75 points","100 điểm":"100 points","Nhớ đúng hạn mọi lần: trong 30 ngày đầu từ đạt 75 điểm, lần ôn kế tiếp đưa từ vào Hũ vàng. Quên thì bị trừ điểm, ôn lại ngay hôm đó rồi đi tiếp từ hũ thấp hơn.":"Remember on time every time: within the first 30 days a word reaches 75 points, and the next review takes it to the Gold jar. Forget it and it loses points, comes back the same day, then climbs again from a lower jar.","Từ ngữ trong app":"Terms in the app","Điểm nhớ":"Memory points","0–100, đo độ nhớ của từng từ":"0–100, how well you know each word","nhóm từ theo điểm nhớ: Hũ 1 → Hũ 5, đủ 100 điểm vào Hũ vàng":"words grouped by memory points: Jar 1 → Jar 5, 100 points reaches the Gold jar","hôm nay là ngày hẹn ôn của từ":"today is the word's scheduled review day","Đúng hạn":"On time","ôn quanh ngày hẹn, cộng nhiều điểm nhất":"review around the scheduled day, earns the most points","Ôn sớm, ôn trễ":"Early, late","trước ngày hẹn +2; quá hạn được một nửa":"before the scheduled day +2; overdue gets half","−15 điểm, ôn lại ngay hôm đó":"−15 points, review again the same day","học lại từ đã đủ điểm hôm nay: không đổi điểm nhớ":"studying a word already maxed out today: memory points don't change","Vàng":"Coins","luyện thêm và nhớ đúng: +1 (gõ chữ +2). Dùng mua đồ trang trí ở Cửa hàng trên trang chính":"extra practice answered correctly: +1 (typing +2). Buys cosmetics in the Shop on Home","mỗi từ chỉ tính điểm một lần; học lại được vàng":"each word scores only once; studying again earns coins","Học lại từ đã đủ điểm hôm nay?":"Study words already maxed out today?","Bỏ các từ này":"Skip these words","Vẫn học, nhận vàng":"Study anyway, earn coins","Vàng: nhận khi luyện thêm từ đã đủ điểm hôm nay":"Coins: earned by extra practice on words already maxed out today","Từ đã đủ điểm hôm nay: nhớ đúng được vàng":"Already scored today: a correct answer earns coins","Lịch ôn của một từ nhớ đúng hạn mọi lần":"Review schedule of a word remembered on time every time","Thử phát âm":"Test voice","Tự ra đề":"Build a test","Nộp":"Submit","Làm đề mới cùng luật":"New test, same rules","Đổi bộ lọc":"Change filters","Loop từ làm sai":"Loop missed words","Chọn bộ từ, dạng câu và mức nhớ. App ghép một đề trắc nghiệm và điền từ từ bộ từ TOEIC.":"Pick a word set, question types and memory level. The app assembles a multiple-choice and fill-in test from the TOEIC word list.","Kỹ năng":"Skill","Bộ từ":"Word set","Dạng câu":"Question type","Mức nhớ":"Memory level","Không chọn mức nào: lấy mọi từ.":"No level picked: every word is included.","Số câu mỗi đề":"Items per test","Luật ra đề":"Test rules","Thứ tự từ":"Word order","Đáp án":"Answers","Hẹn giờ":"Timer","Tính điểm nhớ":"Count memory points","Phiên gần đây":"Recent sessions","1–4: chọn · Enter: nộp, tiếp · R: nghe lại":"1–4: choose · Enter: submit, next · R: replay audio"};
+    const I18N_STATIC = {"Luyện khẩu hình bên app Phát âm":"Practise mouth shape in the Pronunciation app","ngày liên tiếp dài nhất":"days, longest streak","Mục tiêu và chuỗi ngày":"Daily goal and streak","Dùng chung với app Phát âm trên cùng trình duyệt.":"Shared with the Pronunciation app in the same browser.","Mục tiêu mỗi ngày":"Daily goal","Nhẹ":"Light","Chăm":"Keen","Chế độ nghỉ":"Rest mode","Không nghỉ":"No rest","3 ngày":"3 days","7 ngày":"7 days","14 ngày":"14 days","Âm thanh và nhắc học":"Sound and reminders","Tiếng hiệu ứng khi trả lời đúng/sai và khi xong phiên":"Sound effects for right/wrong answers and session end","Giờ nhắc học hằng ngày":"Daily reminder time","Tải file lịch (.ics)":"Download calendar file (.ics)","Mở file vừa tải để thêm lời nhắc lặp hằng ngày vào lịch của máy.":"Open the downloaded file to add a daily repeating reminder to your device calendar.","Học trước, chơi sau: từ mới có bài học chỉ vào hũ qua Học từ":"Learn first, play later: new words with a lesson enter the jars only through Learn","Số từ mỗi bài Học từ":"Words per Learn lesson","2. Kiểu loop":"2. Loop type","Cặp âm dễ lẫn":"Sound-alike pairs","Từ":"Words","Từ đồng nghĩa":"Synonyms","Ngữ điệu & nối âm":"Intonation & linking","Phát âm IPA":"IPA pronunciation","Khẩu hình miệng + bảng phiên âm":"Mouth shapes + phonemic chart","Heo ăn cầu":"Piggy feast","ETS TOEIC 2023 · 10 đề Reading":"ETS TOEIC 2023 · 10 Reading tests","Nhập tên người dùng để tải tiến độ. Tên mới sẽ được tạo tự động, không cần mật khẩu.":"Enter a username to load your progress. New names are created automatically, no password needed.","Tên người dùng":"Username","2 đến 32 ký tự: chữ thường, số, dấu chấm, gạch dưới, gạch ngang.":"2 to 32 characters: lowercase letters, numbers, periods, underscores, hyphens.","Vào học":"Start studying","Gần đây trên thiết bị này":"Recent on this device","Chưa cấu hình server: tiến độ chỉ lưu trên thiết bị này.":"Server not configured: progress is saved on this device only.","Trang chính":"Home","Bộ sưu tập":"Collection","Album sticker":"Sticker album","Bản đồ 14 khu":"14-district map","Cây họ từ":"Word-family trees","Nhóm khái niệm":"Concept groups","Mảnh ghép":"Word parts","Từ vựng":"Vocabulary","Cài đặt":"Settings","Đã lưu":"Saved","Hôm nay":"Today","ngày liên tiếp":"day streak","Bộ thẻ":"Deck","Học ngay":"Study now","Đến hạn":"Due","Mới hôm nay":"New today","Hũ vàng":"Gold jar","Hôm nay xong rồi":"All done for today","Học thêm 20 thẻ mới":"Study 20 more new cards","Chọn hũ để ôn thêm":"Pick a jar to review more","Chế độ":"Mode","Thẻ lật":"Flashcards","Thẻ ngược":"Reverse cards","Trắc nghiệm":"Quiz","Điền câu ETS":"ETS cloze","Nghe và gõ":"Listen & type","Phi thuyền":"Spaceship","Loop từ vựng":"Vocab loop","Nền: sân cầu lông":"Background: badminton court","Hũ từ vựng":"Vocabulary jars","Điểm nhớ 0–100: nhớ đúng thì lên hũ, quên thì rơi hũ, 100 điểm vào Hũ vàng.":"Memory points 0–100: remember a word to move up a jar, forget it to drop a jar. 100 points reaches the Gold jar.","điểm nhớ trung bình":"average memory points","ôn đúng hạn (30 ngày)":"reviewed on time (30 days)","30 ngày qua":"Last 30 days","thẻ đã ôn":"cards reviewed","trả lời thuộc":"answered Know it","ngày có học":"days studied","Mọi hũ":"All jars","Chưa học":"Not studied","Hũ 1":"Jar 1","Hũ 2":"Jar 2","Hũ 3":"Jar 3","Hũ 4":"Jar 4","Hũ 5":"Jar 5","Đến hạn hôm nay":"Due today","Không có từ nào khớp":"No matching words","Thử từ khoá khác, hoặc bỏ bộ lọc hũ.":"Try another keyword, or clear the jar filter.","Xoá bộ lọc":"Clear filter","Người dùng":"User","Tiến độ được lưu theo tên người dùng và đồng bộ qua server.":"Progress is saved per username and synced through the server.","Đồng bộ ngay":"Sync now","Đổi người dùng":"Switch user","Học":"Study","Thẻ mới mỗi ngày":"New cards per day","Thẻ đến hạn luôn được ôn hết, không bị giới hạn này.":"Due cards are always reviewed in full, regardless of this limit.","Giọng đọc":"Voice","Mặc định của thiết bị":"Device default","Giọng tiếng Anh có sẵn trên thiết bị này.":"English voices available on this device.","Tự phát âm khi lật thẻ":"Auto-pronounce on flip","Phát âm ngay khi hiện mặt trước":"Speak as soon as the front appears","Đọc cả câu ví dụ khi lật":"Also read the example sentence on flip","Tốc độ đọc:":"Speech rate:","Kéo sang trái để đọc chậm hơn. Bấm nút loa để nghe thử.":"Drag left to slow down. Tap the speaker button to preview.","Sao lưu":"Backup","Tải tiến độ về máy, hoặc nhập lại từ file đã tải. Nhập sẽ gộp theo từng từ, lấy bản mới hơn.":"Download your progress, or import it back from a downloaded file. Import merges word by word and keeps the newer entry.","Tải tiến độ (JSON)":"Download progress (JSON)","Nhập từ file JSON":"Import from JSON file","Xoá tiến độ":"Delete progress","Xoá toàn bộ hũ, điểm nhớ và lịch ôn của người dùng này, cả trên thiết bị lẫn server. Không khôi phục được.":"Deletes all jars, memory points, and review schedule for this user, on both the device and the server. This can't be undone.","Xoá tiến độ…":"Delete progress…","Nguồn từ vựng: Boost Your Vocabulary, TOEIC Reading Test 1 đến 10 (ETS 2023).":"Vocabulary source: Boost Your Vocabulary, TOEIC Reading Tests 1 to 10 (ETS 2023).","Đã biết":"Already known","Thuộc":"Know it","Quên":"Forgot","Nghĩa":"Meaning","Ví dụ":"Example","điểm":"points","Phi thuyền từ vựng":"Vocabulary spaceship","Bắt đầu":"Start","Kết thúc":"End","Gợi ý":"Hint","Không biết":"Don't know","Tiếp theo":"Next","Lật thẻ":"Flip card","Xong phiên này":"Session complete","Đã ôn":"Reviewed","Về trang chính":"Back to Home","15 giây":"15 sec","Đang tải meme…":"Loading meme…","Hết loop":"Loop over","Chạy lại":"Run again","Đổi meme":"Change meme","Chọn lại":"Choose again","Đặt vào hũ":"Move to jar","Chưa học (xoá điểm)":"Not studied (reset points)","Hũ 1 (0 điểm), ôn sau 1 ngày":"Jar 1 (0 points), review in 1 day","Hũ 2 (5 điểm), ôn sau 1 ngày":"Jar 2 (5 points), review in 1 day","Hũ 3 (15 điểm), ôn sau 3 ngày":"Jar 3 (15 points), review in 3 days","Hũ 4 (30 điểm), ôn sau 7 ngày":"Jar 4 (30 points), review in 7 days","Hũ 5 (50 điểm), ôn sau 14 ngày":"Jar 5 (50 points), review in 14 days","Hũ vàng (100 điểm), đã xong":"Gold jar (100 points), done","Điểm nhớ được đặt bằng mức thấp nhất của hũ. Dùng khi đã biết từ này.":"Memory points are set to the jar's minimum. Use this when you already know the word.","Đóng":"Close","Lưu hũ":"Save jar","Chọn hũ để học":"Pick a jar to study","Số từ":"Word count","Tất cả từ đã chọn":"All selected words","10 từ":"10 words","20 từ":"20 words","30 từ":"30 words","Tốc độ thiên thạch":"Asteroid speed","Chậm":"Slow","Vừa":"Medium","Siêu tốc":"Turbo","Huỷ":"Cancel","Chọn nền, kiểu loop, các từ muốn tụng và tốc độ đọc. Mỗi lần đọc một từ, nghĩa hiện cùng lúc. Đổi từ thì chữ đổi màu và có tiếng chuông.":"Choose a background, loop type, the words to drill, and speech rate. Each word is read aloud while its meaning appears. A new word gets a new color and a chime.","1. Nền":"1. Background","Sân cầu lông":"Badminton court","Chọn meme":"Choose meme","Tiếng meme bằng 1/4 tiếng đọc.":"Meme audio plays at a quarter of the voice volume.","Nguồn clip: cloud (Google Drive)":"Clip source: cloud (Google Drive)","URL Apps Script meme (đã điền sẵn)":"Meme Apps Script URL (prefilled)","Mã khoá riêng (không bắt buộc)":"Private key (optional)","Chỉ cần khi dùng một Apps Script meme khác.":"Only needed when using a different meme Apps Script.","Lưu và kết nối":"Save & connect","Ngắt cloud":"Disconnect cloud","Chọn thư mục":"Choose folder","(hoặc các file .webm/.mp4). Nạp từ máy thì clip chỉ lưu trong trình duyệt của thiết bị này.":"(or .webm/.mp4 files). Clips loaded from your computer are stored only in this device's browser.","Chọn file":"Choose files","Xoá clip đã nạp":"Remove loaded clips","3. Chọn từ":"3. Pick words","0 từ đã chọn":"0 selected","Tick từ nào thì từ đó vào loop, đọc theo thứ tự tick.":"Tick the words to loop; they're read in the order you tick them.","Bỏ chọn hết":"Clear all","4. Tốc độ đọc":"4. Speech rate","Rất nhanh":"Very fast","5. Thời gian mỗi từ":"5. Time per word","10 giây":"10 sec","30 giây":"30 sec","45 giây":"45 sec","60 giây":"60 sec","Xoá toàn bộ tiến độ?":"Delete all progress?","Mọi hũ, điểm nhớ, lịch ôn và chuỗi ngày của người dùng này sẽ bị xoá trên thiết bị và trên server. Nếu muốn giữ, tải tiến độ về máy trước.":"All jars, memory points, review schedule, and streak for this user will be deleted from this device and the server. To keep them, download your progress first.","Giữ lại":"Keep","Flashcard 3.330 từ vựng TOEIC Reading (ETS 2023), ôn theo hũ điểm nhớ (Leitner), đồng bộ theo username.":"Flashcards for 3,330 TOEIC Reading words (ETS 2023), reviewed by memory-point jars (Leitner), synced by username.","Điều hướng":"Navigation","Trạng thái đồng bộ":"Sync status","Đổi giao diện sáng tối":"Toggle light/dark theme","Số từ trong mỗi hũ của bộ thẻ đang chọn":"Words in each jar of the selected deck","Số thẻ ôn mỗi ngày trong 30 ngày qua":"Cards reviewed per day over the last 30 days","Tìm từ, nghĩa, synonym…":"Search words, meanings, synonyms…","Tìm kiếm":"Search","Hũ":"Jar","Kết thúc phiên, về trang chính":"End session, back to Home","Từ này đã biết rồi: đưa vào Hũ 5 (75 điểm), ôn lại sau 30 ngày":"Already know this word: move to Jar 5 (75 points), review again in 30 days","Hoàn tác lần chấm trước":"Undo last rating","Tiến độ phiên học":"Session progress","Thẻ từ vựng, chạm để lật":"Vocabulary card, tap to flip","Phát âm":"Pronounce","Đọc câu ví dụ":"Read example sentence","Màn chơi phi thuyền: 3 làn thiên thạch, mỗi thiên thạch mang một từ":"Spaceship game: 3 asteroid lanes, each asteroid carries a word","Số mạng":"Lives","Sang làn trái":"Move left","Tạm dừng":"Pause","Sang làn phải":"Move right","4 lựa chọn, gõ từ đúng vào chỗ trống":"4 choices, type the correct word into the blank","Gõ từng chữ cái của đáp án":"Type each letter of the answer","Dừng, về trang chính":"Stop, back to Home","Thời gian còn lại của loop":"Loop time remaining","Clip meme đang lặp":"Looping meme clip","Chọn hũ, có thể chọn nhiều":"Pick jars, multiple allowed","Để trống: dùng mã mặc định":"Leave blank to use the default key","Chọn một meme":"Choose a meme","Tìm trong bộ thẻ đang chọn":"Search in the selected deck","Tìm từ để tick":"Search words to tick","Tick các từ muốn loop":"Tick the words to loop","Cầu lông":"Badminton","Hu hu… hết mạng rồi":"Boo hoo… out of lives","Chơi lại":"Play again","Xem kết quả":"See results","Trái cầu từ vựng":"Vocab shuttles","Giới thiệu":"Guide","Gặp An, Mai và Bé Cầu":"Meet An, Mai and Bé Cầu","An và Mai mê cầu lông. Bé Cầu là trái cầu tinh nghịch: vui khi bạn nhớ từ, nổi giận khi bạn gõ sai, và cháy đen nếu hết mạng.":"An and Mai love badminton. Bé Cầu is a cheeky shuttlecock: happy when you remember a word, fuming when you mistype, and burnt to a crisp when you run out of lives.","Hành trình tới Hũ vàng":"The road to the Gold jar","Mỗi từ có điểm nhớ 0–100. Nhớ đúng thì từ lên hũ và trái cầu của từ mọc thêm một lông. Đủ 100 điểm, từ vào Hũ vàng và thành trái cầu hoàn chỉnh.":"Every word has 0–100 memory points. Remember it and the word moves up a jar, and its shuttle grows one more feather. At 100 points the word reaches the Gold jar as a complete shuttle.","Điểm nhớ được tính thế nào":"How memory points work","Ôn đúng hạn":"Review on time","+5 · +10 · +15 · +20 · +25 (Hũ 1 → Hũ 5)":"+5 · +10 · +15 · +20 · +25 (Jar 1 → Jar 5)","Ôn sớm":"Review early","Ôn trễ":"Review late","được một nửa":"half the points","−15, rơi về hũ theo điểm":"−15, drops to the matching jar","Phi thuyền, Cầu lông":"Spaceship, Badminton","Mỗi ngày":"Each day","−15 điểm (mỗi ngày trừ tối đa 15), ôn lại ngay hôm đó":"−15 points (at most 15 per day), review again the same day","Gỡ lại":"Recover","bị trừ vì quên thì nhớ đúng lại trong ngày để lấy lại điểm":"lost points for forgetting? Get it right again the same day to win them back","Trắc nghiệm, Gần nghĩa nhất":"Quiz, Closest meaning","Phi thuyền, Cầu lông, Heo ăn cầu, Nối cặp":"Spaceship, Badminton, Piggy feast, Match pairs","mỗi từ được cộng tối đa điểm ôn của ngày đó; quên bị trừ thì nhớ đúng lại để gỡ; đủ điểm rồi học lại được vàng":"each word earns at most that day's review points; lost points can be won back the same day; once maxed out, extra study earns coins","Chép câu, Ngữ điệu":"Sentence dictation, Intonation","chỉ cộng vàng, không đổi điểm nhớ":"coins only, memory points don't change","Chép chính tả câu":"Sentence dictation","Nối cặp":"Match pairs","Chạm từ bên trái rồi chạm đồng nghĩa bên phải":"Tap a word on the left, then its synonym on the right","Gõ từng từ, Space hoặc Enter để chốt từ":"Type word by word; Space or Enter locks in each word","Gần nghĩa nhất":"Closest meaning","Kiểu đề":"Question type","Đồng nghĩa":"Synonym","mỗi từ chỉ tính điểm một lần":"each word scores only once","Điểm game (gạch, thiên thạch, trái cầu) chỉ để vui, không đổi điểm nhớ.":"Game points (bricks, asteroids, shuttles) are just for fun and never change memory points.","Chế độ và phím tắt":"Modes and shortcuts","Thẻ lật, Thẻ ngược":"Flashcards, Reverse cards","Space: lật · 1: Quên · 2: Thuộc · U: hoàn tác · vuốt trái/phải":"Space: flip · 1: Forgot · 2: Know it · U: undo · swipe left/right","1–4: chọn · Space: tiếp":"1–4: choose · Space: next","Chọn 1 trong 4 từ rồi gõ từng chữ. Sai chữ đầu: 50% điểm game":"Pick 1 of 4 words, then type it letter by letter. Wrong first letter: 50% game points","Gõ từ vừa nghe. Gợi ý càng nhiều, điểm càng ít":"Type the word you hear. More hints, fewer points","Lái: ← → hoặc A, D. Bắn: chạm thiên thạch hoặc phím 1–3. Space: tạm dừng":"Steer: ← → or A, D. Shoot: tap an asteroid or press 1–3. Space: pause","← → hoặc chạm làn để đưa vợt. Space: tạm dừng":"← → or tap a lane to move the racket. Space: pause","Nghe các từ (hoặc cặp âm dễ lẫn) đã chọn lặp lại, không tính điểm":"Listen to the chosen words (or sound-alike pairs) on repeat, no scoring","Mọi màn":"Everywhere","Esc: thoát":"Esc: exit","Trái cầu hoàn chỉnh":"The complete shuttle","Gom từ vào Hũ vàng để An và Mai có trái cầu hoàn chỉnh mà chơi.":"Fill the Gold jar with words so An and Mai get a complete shuttle to play with.","Bắt đầu học":"Start learning","Quay lại":"Back","Tiếp":"Next","Điều khiển":"Controls","Lái phi thuyền":"Steer ship","Bắn thiên thạch":"Shoot asteroids","Tốc độ rơi":"Fall speed","Giới thiệu và hướng dẫn":"Guide and help","Đóng giới thiệu":"Close guide","Trang giới thiệu":"Guide pages","×0,7":"×0.7","×0,5":"×0.5","vàng":"coins","Luyện thêm":"Extra practice","Chu trình nhớ 30 ngày":"The 30-day memory cycle","Ôn lại đúng lúc sắp quên giúp nhớ lâu hơn học dồn một lần. App tự hẹn ngày ôn cho từng từ, khoảng cách giãn dần 1 → 3 → 7 → 14 → 30 ngày.":"Reviewing right before you forget makes words stick far better than cramming. The app schedules each word for you, with gaps growing 1 → 3 → 7 → 14 → 30 days.","Ngày 0":"Day 0","Ngày 1":"Day 1","Ngày 4":"Day 4","Ngày 11":"Day 11","Ngày 25":"Day 25","Ngày 55":"Day 55","Mới → Hũ 2":"New → Jar 2","5 điểm":"5 points","15 điểm":"15 points","30 điểm":"30 points","50 điểm":"50 points","75 điểm":"75 points","100 điểm":"100 points","Nhớ đúng hạn mọi lần: trong 30 ngày đầu từ đạt 75 điểm, lần ôn kế tiếp đưa từ vào Hũ vàng. Quên thì bị trừ điểm, ôn lại ngay hôm đó rồi đi tiếp từ hũ thấp hơn.":"Remember on time every time: within the first 30 days a word reaches 75 points, and the next review takes it to the Gold jar. Forget it and it loses points, comes back the same day, then climbs again from a lower jar.","Từ ngữ trong app":"Terms in the app","Điểm nhớ":"Memory points","0–100, đo độ nhớ của từng từ":"0–100, how well you know each word","nhóm từ theo điểm nhớ: Hũ 1 → Hũ 5, đủ 100 điểm vào Hũ vàng":"words grouped by memory points: Jar 1 → Jar 5, 100 points reaches the Gold jar","hôm nay là ngày hẹn ôn của từ":"today is the word's scheduled review day","Đúng hạn":"On time","ôn quanh ngày hẹn, cộng nhiều điểm nhất":"review around the scheduled day, earns the most points","Ôn sớm, ôn trễ":"Early, late","trước ngày hẹn +2; quá hạn được một nửa":"before the scheduled day +2; overdue gets half","−15 điểm, ôn lại ngay hôm đó":"−15 points, review again the same day","học lại từ đã đủ điểm hôm nay: không đổi điểm nhớ":"studying a word already maxed out today: memory points don't change","Vàng":"Coins","luyện thêm và nhớ đúng: +1 (gõ chữ +2). Dùng mua đồ trang trí ở Cửa hàng trên trang chính":"extra practice answered correctly: +1 (typing +2). Buys cosmetics in the Shop on Home","mỗi từ chỉ tính điểm một lần; học lại được vàng":"each word scores only once; studying again earns coins","Học lại từ đã đủ điểm hôm nay?":"Study words already maxed out today?","Bỏ các từ này":"Skip these words","Vẫn học, nhận vàng":"Study anyway, earn coins","Vàng: nhận khi luyện thêm từ đã đủ điểm hôm nay":"Coins: earned by extra practice on words already maxed out today","Từ đã đủ điểm hôm nay: nhớ đúng được vàng":"Already scored today: a correct answer earns coins","Lịch ôn của một từ nhớ đúng hạn mọi lần":"Review schedule of a word remembered on time every time","Thử phát âm":"Test voice","Tự ra đề":"Build a test","Nộp":"Submit","Làm đề mới cùng luật":"New test, same rules","Đổi bộ lọc":"Change filters","Loop từ làm sai":"Loop missed words","Chọn bộ từ, dạng câu và mức nhớ. App ghép một đề trắc nghiệm và điền từ từ bộ từ TOEIC.":"Pick a word set, question types and memory level. The app assembles a multiple-choice and fill-in test from the TOEIC word list.","Kỹ năng":"Skill","Bộ từ":"Word set","Dạng câu":"Question type","Mức nhớ":"Memory level","Không chọn mức nào: lấy mọi từ.":"No level picked: every word is included.","Số câu mỗi đề":"Items per test","Luật ra đề":"Test rules","Thứ tự từ":"Word order","Đáp án":"Answers","Hẹn giờ":"Timer","Tính điểm nhớ":"Count memory points","Phiên gần đây":"Recent sessions","1–4: chọn · Enter: nộp, tiếp · R: nghe lại":"1–4: choose · Enter: submit, next · R: replay audio","Sửa từ":"Edit word","Mới":"New","Đã bỏ khỏi bộ ôn":"Removed from review","Tìm từ, nghĩa, ghi chú…":"Search words, meanings, notes…","Tìm trong hũ":"Search in this jar","Chọn hũ":"Choose jar","Chọn tất cả":"Select all","Các từ trong hũ":"Words in the jar","Chuyển sang hũ":"Move to jar","Chuyển hũ":"Move","Bỏ khỏi bộ ôn":"Remove from review","Chuyển hũ đặt điểm nhớ bằng mức thấp nhất của hũ. Từ bỏ khỏi bộ ôn không đến hạn, không vào bài mới, khôi phục được ở mục Đã bỏ khỏi bộ ôn.":"Moving sets memory points to the jar's minimum. Words removed from review are never due and skip new lessons; restore them under Removed from review.","Chỉ lưu trong tiến độ của bạn, đồng bộ theo tài khoản. Để trống một ô thì dùng bản gốc.":"Saved only in your progress and synced with your account. Leave a field empty to use the original.","Nghĩa tiếng Việt":"Vietnamese meaning","Câu ví dụ":"Example sentence","Dịch câu ví dụ":"Example translation","Ghi chú riêng":"Personal note","Khôi phục bản gốc":"Restore original","Lưu":"Save"};
     (function () {
       document.documentElement.lang = LANG;
       if (LANG !== "en") return;
@@ -2488,6 +2564,31 @@
       }
       return coinsFrom(by);
     }
+    // ---- v1.26.0 hũ: lớp ghi đè của người dùng (không đổi vocab-data / learn.json), đồng bộ theo tài khoản.
+    // p.edits = {id: {vi?, ex?, exVi?, note?, t}} · p.hidden = {id: {h: 0|1, t}} (h = 1: bỏ khỏi bộ ôn).
+    // Khôi phục / đưa lại vào bộ ôn vẫn giữ mục với mốc t mới (không xoá) → gộp 2 thiết bị không hồi sinh bản cũ. Gộp: theo từng từ, t mới hơn thắng.
+    const ED_MAX = { vi: 200, ex: 400, exVi: 400, note: 500 };
+    function edNorm(o) {
+      const out = {}; if (!o || typeof o !== "object" || Array.isArray(o)) return out;
+      for (const [id, v] of Object.entries(o)) {
+        if (!v || typeof v !== "object") continue;
+        const r = { t: typeof v.t === "string" ? v.t : "" };
+        for (const [k, n] of Object.entries(ED_MAX)) if (typeof v[k] === "string" && v[k].trim()) r[k] = v[k].trim().slice(0, n);
+        out[id] = r;
+      }
+      return out;
+    }
+    function hidNorm(o) {
+      const out = {}; if (!o || typeof o !== "object" || Array.isArray(o)) return out;
+      for (const [id, v] of Object.entries(o)) if (v && typeof v === "object") out[id] = { h: v.h ? 1 : 0, t: typeof v.t === "string" ? v.t : "" };
+      return out;
+    }
+    /** gộp 2 bảng {id: {…, t}}: theo từng id, t mới hơn thắng (bằng nhau: giữ bên a) */
+    function tMerge(a, b) {
+      const out = {};
+      for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const x = a[k], y = b[k]; out[k] = clone(!y ? x : !x ? y : (x.t || "") >= (y.t || "") ? x : y); }
+      return out;
+    }
     /** bù trường thiếu cho tiến độ cũ (schema cũ hơn) */
     function normalizeProgress(p) {
       p.settings = Object.assign({}, SETTINGS_DEFAULT, p.settings || {}); delete p.settings.shipMode;
@@ -2505,6 +2606,7 @@
       p.lvlMax = Math.max(1, Number(p.lvlMax) || 1);
       // đợt 2-4 P3: sticker album {vocab id: ngày vào Hũ vàng lần đầu}; rớt hạng vẫn giữ sticker
       if (!p.stickers || typeof p.stickers !== "object" || Array.isArray(p.stickers)) p.stickers = {};
+      p.edits = edNorm(p.edits); p.hidden = hidNorm(p.hidden);   // v1.26.0 hũ: sửa từ + bỏ khỏi bộ ôn
       p.settings.test = normTest(p.settings.test); p.tests = normTests(p.tests);
       migrateAll(p);
       return p;
@@ -2574,6 +2676,7 @@
       out.lvlMax = Math.max(Number(a.lvlMax) || 1, Number(b.lvlMax) || 1);
       out.stickers = Object.assign({}, b.stickers || {}, a.stickers || {});   // đợt 2-4 P3: hợp, giữ ngày có sticker sớm nhất
       for (const k of Object.keys(b.stickers || {})) if (a.stickers && a.stickers[k] && b.stickers[k] < a.stickers[k]) out.stickers[k] = b.stickers[k];
+      out.edits = tMerge(edNorm(a.edits), edNorm(b.edits)); out.hidden = tMerge(hidNorm(a.hidden), hidNorm(b.hidden));   // v1.26.0 hũ: theo từng từ, mốc t mới hơn thắng
       out.equipped = eqNorm(base.equipped || other.equipped);   // đợt 2 P2: lựa chọn trang bị mới hơn thắng (cùng luật với settings)
       const da = a.daily || { date: "", new: 0, reviews: 0 }, db = b.daily || { date: "", new: 0, reviews: 0 };
       out.daily = da.date === db.date ? { date: da.date, new: Math.max(da.new, db.new), reviews: Math.max(da.reviews, db.reviews) } : (da.date > db.date ? clone(da) : clone(db));
@@ -2802,9 +2905,10 @@
       let due = 0, known = 0, fresh = 0, scoreSum = 0, learned = 0;
       for (const c of cards) {
         const s = cardState(c.id);
-        if (!s) { dist.new++; if (!learnGated(c)) fresh++; continue; }   // từ có bài học không tính vào thẻ mới (vào qua Học từ)
+        const hid = isHidden(c.id);   // v1.26.0 hũ: vẫn đếm trong hũ, không tính đến hạn / thẻ mới
+        if (!s) { dist.new++; if (!learnGated(c) && !hid) fresh++; continue; }   // từ có bài học không tính vào thẻ mới (vào qua Học từ)
         dist[s.box] = (dist[s.box] || 0) + 1; learned++; scoreSum += s.score || 0;
-        if (s.box !== GOLD && s.due <= t) due++;
+        if (s.box !== GOLD && s.due <= t && !hid) due++;
         if (s.box === GOLD) known++;
       }
       const p = state.progress; ensureDaily();
@@ -2846,6 +2950,8 @@
         cell.innerHTML = L(`<img src="${jarSrc(b)}" alt="" width="56" height="80" class="hu-jar"><p class="truncate text-xs">${b === GOLD ? "Vàng" : jarName(b)}</p><p class="text-sm font-medium" data-num>${ui.fmt(n)}</p><p class="text-muted-foreground truncate text-xs">${b ? JAR_RANGE[b] : "-"}</p>`, `<img src="${jarSrc(b)}" alt="" width="56" height="80" class="hu-jar"><p class="truncate text-xs">${b === GOLD ? "Gold" : jarName(b)}</p><p class="text-sm font-medium" data-num>${ui.fmt(n)}</p><p class="text-muted-foreground truncate text-xs">${b ? JAR_RANGE[b] : "-"}</p>`);
         cell.title = L(`${jarName(b)}: ${n} từ`, `${jarName(b)}: ${n} words`) + (b ? L(`, ${JAR_RANGE[b]} điểm`, `, ${JAR_RANGE[b]} points`) : "");
         jarFrameWrap(cell, eqd.jarFrame);
+        { const ob = document.createElement("button"); ob.type = "button"; ob.className = "jar-open"; ob.append(...cell.childNodes); cell.appendChild(ob);   // v1.26.0 hũ: chạm hũ → danh sách từ
+          ob.setAttribute("aria-label", L(`Mở ${jarName(b)}: ${n} từ`, `Open ${jarName(b)}: ${n} word${n === 1 ? "" : "s"}`)); ob.addEventListener("click", () => openJar(k === "new" ? "new" : String(b))); }
         row.appendChild(cell);
       }
       $("mem-avg").textContent = ui.fmt(st.avg);
@@ -2917,15 +3023,15 @@
       let queue = [];
       if (pickedQueue) queue = pickedQueue.slice();
       else if (!extraNew) {
-        const due = cards.filter((c) => { const s = cardState(c.id); return s && s.due <= t; })
+        const due = cards.filter((c) => { const s = cardState(c.id); return s && s.due <= t && !isHidden(c.id); })
           .filter((c) => cardState(c.id).box !== GOLD)
           .sort((a, b) => { const sa = cardState(a.id), sb = cardState(b.id); return sa.due < sb.due ? -1 : sa.due > sb.due ? 1 : sa.box - sb.box; });
         const allow = Math.max(0, (p.settings.newPerDay || 0) - p.daily.new);
-        const fresh = cards.filter((c) => !cardState(c.id) && !learnGated(c)).sort(byPriority).slice(0, allow);   // từ có bài học: vào qua Học từ
+        const fresh = cards.filter((c) => !cardState(c.id) && !learnGated(c) && !isHidden(c.id)).sort(byPriority).slice(0, allow);   // từ có bài học: vào qua Học từ
         queue = [...due.map((c) => c.id), ...fresh.map((c) => c.id)];
       } else {
         if (!extraLeft()) { ui.toast(EXTRA_ENOUGH(), L("Hôm nay đã thêm thẻ mới 2 lần. Ôn lại sau một giấc ngủ sẽ nhớ lâu hơn.", "You added new cards twice today. Recall works better after a night's sleep."), "info"); return; }
-        queue = cards.filter((c) => !cardState(c.id) && !learnGated(c)).sort(byPriority).slice(0, EXTRA_BATCH).map((c) => c.id);
+        queue = cards.filter((c) => !cardState(c.id) && !learnGated(c) && !isHidden(c.id)).sort(byPriority).slice(0, EXTRA_BATCH).map((c) => c.id);
         if (queue.length) p.daily.extra = (p.daily.extra || 0) + 1;
       }
       if (!queue.length) { ui.toast(L("Không có thẻ để học", "No cards to study"), L("Bộ này không còn thẻ đến hạn hay thẻ mới.", "This deck has no due or new cards left."), "info"); return; }
@@ -2973,7 +3079,7 @@
     const isArcade = (m) => m === "ship" || m === "badminton";
     const pick = { mode: "card", groups: {}, sel: new Set(), step: 1 };
     function pickGroups(mode) {
-      const cards = deckCards(state.deck).filter(modeFilter(mode)); const t = todayStr(); const p = state.progress; ensureDaily();
+      const cards = deckCards(state.deck).filter(modeFilter(mode)).filter((c) => !isHidden(c.id)); const t = todayStr(); const p = state.progress; ensureDaily();
       const quota = Math.max(0, (p.settings.newPerDay || 0) - p.daily.new);
       const fresh = cards.filter((c) => !cardState(c.id) && !learnGated(c)).sort(byPriority);
       const g = { due: [], new: fresh.slice(0, quota > 0 ? quota : NEW_BATCH).map((c) => c.id), 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
@@ -3105,7 +3211,31 @@
       $("study-undo").disabled = s.history.length === 0; $("study-undo").hidden = isArcade(s.mode) || s.mode === "pig" || s.mode === "match" || s.mode === "test";
     }
 
-    const exampleVi = (e) => (e.example && e.example_vi && document.documentElement.lang !== "en" ? e.example_vi : "");
+    // ---- v1.26.0 hũ: getter đọc bản người dùng đã sửa (p.edits) trước dữ liệu gốc. Đề sinh từ câu ETS (Điền câu, Gần nghĩa nhất, Tự ra đề,
+    // Ngữ điệu, Chép câu, bước đoán nghĩa của Học từ) vẫn dùng e.example gốc vì đáp án/chỗ trống được dựng trên đúng câu đó → gọi với orig = true.
+    /** bản sửa của từ (null nếu chưa sửa hoặc đã khôi phục) */
+    const ovOf = (e) => { const p = state.progress, o = p && p.edits && e && p.edits[e.id]; return o && (o.vi || o.ex || o.exVi || o.note) ? o : null; };
+    /** chữ người dùng ghi (cho ô tìm kiếm) */
+    const ovText = (e) => { const o = ovOf(e); return o ? [o.vi, o.ex, o.exVi, o.note].filter(Boolean).join(" ") : ""; };
+    /** từ đã bỏ khỏi bộ ôn: không đến hạn, không vào thẻ mới / bài Học từ / chọn hũ; vẫn hiện trong danh sách hũ để khôi phục */
+    const isHidden = (id) => { const p = state.progress, h = p && p.hidden && p.hidden[id]; return !!(h && h.h); };
+    /** câu ví dụ đang dùng để hiển thị */
+    const exOf = (e) => { const o = ovOf(e); return (o && o.ex) || e.example || ""; };
+    /** dịch câu ví dụ (ẩn khi giao diện tiếng Anh). Người dùng đã đổi câu ví dụ mà chưa dịch → không hiện bản dịch của câu gốc */
+    const exampleVi = (e, orig) => {
+      if (document.documentElement.lang === "en") return "";
+      const o = orig ? null : ovOf(e);
+      if (o && (o.ex || o.exVi)) return exOf(e) ? o.exVi || "" : "";
+      return e.example && e.example_vi ? e.example_vi : "";
+    };
+    /** nghĩa tiếng Việt người dùng tự ghi ("" nếu không có) */
+    const viOwn = (e) => { const o = ovOf(e); return (o && o.vi) || ""; };
+    /** dòng nghĩa Việt + ghi chú riêng (đã escape) đặt dưới nghĩa tiếng Anh */
+    function ownHtml(e) {
+      const o = ovOf(e); if (!o || (!o.vi && !o.note)) return "";
+      return `<div class="fc-own mt-2 space-y-0.5">` + (o.vi ? `<p class="font-medium">${escapeHtml(o.vi)}</p>` : "")
+        + (o.note ? `<p class="fc-note">${L("Ghi chú: ", "Note: ")}${escapeHtml(o.note)}</p>` : "") + `</div>`;
+    }
     const posOf = (e) => (e.pos && e.pos.length ? e.pos : ["n"]);
     const sensesOf = (e) => (e.senses && e.senses.length ? e.senses : [{ pos: posOf(e)[0], syn: e.def }]);
     function posChipsHtml(e) {
@@ -3113,7 +3243,7 @@
     }
     function sensesHtml(e) {
       return `<ul class="space-y-1.5">` + sensesOf(e).map((s) =>
-        `<li class="flex items-baseline gap-2"><span class="badge shrink-0" data-variant="secondary" title="${POS_TITLE[s.pos] || s.pos}">${POS_LABEL[s.pos] || s.pos}</span><span>${escapeHtml(s.syn)}</span></li>`).join("") + `</ul>`;
+        `<li class="flex items-baseline gap-2"><span class="badge shrink-0" data-variant="secondary" title="${POS_TITLE[s.pos] || s.pos}">${POS_LABEL[s.pos] || s.pos}</span><span>${escapeHtml(s.syn)}</span></li>`).join("") + `</ul>` + ownHtml(e);
     }
 
     function chipsHtml(e, s) {
@@ -3143,8 +3273,8 @@
       const w = $("fc-word"), ipa = $("fc-ipa");
       if (reverse) {
         w.className = "space-y-1 text-xl font-medium leading-8 md:text-2xl";
-        w.innerHTML = sensesOf(e).map((s) => `<span class="block"><span class="text-muted-foreground me-1 text-base font-normal">${POS_LABEL[s.pos] || s.pos}</span>${escapeHtml(s.syn)}</span>`).join("");
-        ipa.className = "text-muted-foreground text-sm italic leading-6"; ipa.innerHTML = e.example ? maskExample(e.example, e.word) : "";
+        w.innerHTML = sensesOf(e).map((s) => `<span class="block"><span class="text-muted-foreground me-1 text-base font-normal">${POS_LABEL[s.pos] || s.pos}</span>${escapeHtml(s.syn)}</span>`).join("") + (viOwn(e) ? `<span class="block text-lg">${escapeHtml(viOwn(e))}</span>` : "");
+        ipa.className = "text-muted-foreground text-sm italic leading-6"; ipa.innerHTML = exOf(e) ? maskExample(exOf(e), e.word) : "";
         ipa.removeAttribute("role"); ipa.removeAttribute("tabindex");
         $("fc-speak").hidden = true;
       } else {
@@ -3157,7 +3287,7 @@
       $("fc-def").innerHTML = sensesHtml(e);
       $("fc-pos").innerHTML = reverse ? "" : posChipsHtml(e);
       const ex = $("fc-example"), exRow = $("fc-example-row");
-      if (e.example) { ex.innerHTML = highlight(e.example, e.word); exRow.hidden = false; } else { exRow.hidden = true; ex.innerHTML = ""; }
+      if (exOf(e)) { ex.innerHTML = highlight(exOf(e), e.word); exRow.hidden = false; } else { exRow.hidden = true; ex.innerHTML = ""; }
       $("fc-example-vi").textContent = exampleVi(e); $("fc-example-vi").hidden = !exampleVi(e);
       renderProgressBar(s);
       $("study-actions-front").hidden = false; $("study-actions-back").hidden = true; $("study-actions-quiz").hidden = true; $("study-actions-game").hidden = true;
@@ -3416,7 +3546,8 @@
       setIcon("qz-icon", null);
       $("qz-word").textContent = hide ? "≈ " + q.syn : e.word; $("qz-ipa").textContent = hide ? "" : e.ipa; $("qz-ipa").hidden = hide; $("qz-speak").hidden = hide;
       $("qz-pos").innerHTML = posChipsHtml(e);
-      $("qz-ex").hidden = !e.example || hide; $("qz-ex").innerHTML = e.example && !hide ? highlight(e.example, e.word) : ""; $("qz-ex-vi").hidden = true;
+      const qex = s.mode === "p7" ? e.example : exOf(e);   // Gần nghĩa nhất: đề dựng trên câu ETS gốc
+      $("qz-ex").hidden = !qex || hide; $("qz-ex").innerHTML = qex && !hide ? highlight(qex, e.word) : ""; $("qz-ex-vi").hidden = true;
       $("qz-stem").hidden = !q.stem && !hide; $("qz-stem").textContent = q.stem || (hide ? L("Từ TOEIC nào cùng nghĩa?", "Which TOEIC word has the same meaning?") : "");
       const box = $("qz-options"); box.innerHTML = "";
       s.quiz.options.forEach((o, i) => {
@@ -3441,13 +3572,13 @@
       ansFx(q.correct, btns[i]);
       const pv = applyReview(cardState(id), q.correct, s.mode, todayStr()).ev;
       if (q.dir === "s2w") { const e = BY_ID.get(id); $("qz-word").textContent = `${e.word} ≈ ${q.syn}`; $("qz-ipa").textContent = e.ipa; $("qz-ipa").hidden = false; $("qz-speak").hidden = false;
-        if (e.example) { $("qz-ex").innerHTML = highlight(e.example, e.word); $("qz-ex").hidden = false; } }
+        if (exOf(e)) { $("qz-ex").innerHTML = highlight(exOf(e), e.word); $("qz-ex").hidden = false; } }
       setIcon("qz-icon", BY_ID.get(id));
       const why = q.dir === "p7" ? tsWhy(BY_ID.get(id), "p7") : "";
       $("qz-feedback").innerHTML = `<p class="${q.correct ? "gm-ok" : "gm-bad"} font-medium">${q.correct ? L("Đúng.", "Correct.") : L("Chưa đúng, đáp án đúng được đánh dấu bên trên.", "Not quite, the right answer is marked above.")}</p>`
         + (optLinesHtml(q.options.map((o) => ({ text: o.def, ok: o.id === id, why: o.why })), i, why)
-          || (why ? `<p class="q-why ${q.correct ? "gm-ok" : "gm-bad"}">${escapeHtml(why)}</p>` : "")) + `<p class="text-muted-foreground">${escapeHtml(evText(pv))}</p>`;
-      { const vi = exampleVi(BY_ID.get(id)); $("qz-ex-vi").textContent = vi; $("qz-ex-vi").hidden = !vi; }
+          || (why ? `<p class="q-why ${q.correct ? "gm-ok" : "gm-bad"}">${escapeHtml(why)}</p>` : "")) + ownHtml(BY_ID.get(id)) + `<p class="text-muted-foreground">${escapeHtml(evText(pv))}</p>`;
+      { const vi = exampleVi(BY_ID.get(id), s.mode === "p7"); $("qz-ex-vi").textContent = vi; $("qz-ex-vi").hidden = !vi; }
       $("btn-quiz-next").hidden = false; $("btn-quiz-next").focus();
       if (state.progress.settings.autoSpeak) speak(BY_ID.get(id).word);
     }
@@ -3801,7 +3932,7 @@
       const whyHtml = lines || (why ? `<p class="q-why ${ok ? "gm-ok" : "gm-bad"}">${escapeHtml(why)}</p>` : "");
       const senses = `<p>${gl && it.type !== "def" && it.type !== "ctx" ? `<span class="text-muted-foreground">${L("Định nghĩa", "Definition")}:</span> ${escapeHtml(gl[0])} · ` : ""}<span class="text-muted-foreground">${L(csynOf(e) ? "Đồng nghĩa theo câu này" : "Đồng nghĩa", csynOf(e) ? "Synonyms in this sentence" : "Synonyms")}:</span> ${escapeHtml(ctxSynText(e))}</p>`;
       const ex = e.example && !it.ctx ? `<p class="text-muted-foreground">${highlight(e.example, e.word)}</p>` : "";
-      const vi = exampleVi(e); const viHtml = vi && (ex || it.ctx) ? `<p class="text-muted-foreground">${escapeHtml(vi)}</p>` : "";
+      const vi = exampleVi(e, true); const viHtml = vi && (ex || it.ctx) ? `<p class="text-muted-foreground">${escapeHtml(vi)}</p>` : "";
       const note = it.note ? `<p class="text-muted-foreground">${escapeHtml(it.note)}</p>` : "";
       const mem = tsScored(it) ? `<p class="text-muted-foreground">${escapeHtml(evText(applyReview(cardState(it.id), ok, TS_TYPES[it.type].rm, todayStr()).ev))}</p>` : `<p class="text-muted-foreground">${T.cfg.score ? L("Từ mới: vào hũ qua Học từ, câu này không tính điểm nhớ.", "New word: it enters the jars through Learn, so this item doesn't change memory points.") : L("Chỉ luyện: điểm nhớ không đổi.", "Practice only: memory points don't change.")}</p>`;
       setIcon("ts-icon", e);
@@ -3923,7 +4054,7 @@
     /** C3: dòng trung tính "Ngày mai": chỉ đọc cards[].due/box (box 5 = sắp vàng), không ghi gì */
     function tmrLine() {
       const t1 = dAdd(todayStr(), 1); let n = 0, m = 0;
-      for (const c of Object.values(state.progress.cards || {})) { if (!c || c.box === GOLD || !c.due || c.due > t1) continue; n++; if (c.box === GOLD - 1) m++; }
+      for (const [id, c] of Object.entries(state.progress.cards || {})) { if (!c || c.box === GOLD || !c.due || c.due > t1 || isHidden(id)) continue; n++; if (c.box === GOLD - 1) m++; }
       if (!n) return L("Ngày mai: chưa có thẻ đến hạn.", "Tomorrow: no cards due.");
       return L(`Ngày mai: ${ui.fmt(n)} thẻ đến hạn`, `Tomorrow: ${ui.fmt(n)} card${n > 1 ? "s" : ""} due`) + (m ? L(` · ${ui.fmt(m)} từ sắp vàng`, ` · ${ui.fmt(m)} word${m > 1 ? "s" : ""} close to Gold`) : "") + ".";
     }
@@ -3935,7 +4066,7 @@
     function titleDue() {
       if (baseTitle === null) baseTitle = document.title.replace(/^\(\d+\)\s*/, "");
       const t = todayStr(); let n = 0;
-      for (const c of Object.values((state.progress && state.progress.cards) || {})) if (c && c.box !== GOLD && c.due && c.due <= t) n++;
+      for (const [id, c] of Object.entries((state.progress && state.progress.cards) || {})) if (c && c.box !== GOLD && c.due && c.due <= t && !isHidden(id)) n++;
       document.title = (n ? `(${n}) ` : "") + baseTitle;
     }
     // tab mở qua đêm: thẻ đến hạn đổi theo ngày, cập nhật lại khi quay về tab và mỗi 10 phút
@@ -4654,7 +4785,8 @@
             ? L(`<p class="gm-bad font-medium">Phá xong tường nhưng gõ sai ${g.wrongSlots} chữ (vạch vàng), +${fmtPts(g.pts)} điểm game, tính là quên. ${mem}</p>`, `<p class="gm-bad font-medium">Wall broken, but ${g.wrongSlots} letters were wrong (yellow mark), +${fmtPts(g.pts)} game points, counted as forgot. ${mem}</p>`)
             : L(`<p class="gm-bad font-medium">${kind === "giveup" ? "Chưa nhớ" : "Chọn chưa đúng"}. ${mem}</p>`, `<p class="gm-bad font-medium">${kind === "giveup" ? "Not remembered" : "Wrong choice"}. ${mem}</p>`);
       gameStatus(completed ? (g.wrongSlots ? L(`Hoàn thành, ${g.keyErr} lần gõ sai.`, `Done, ${g.keyErr} typos.`) : L("Hoàn thành, không sai chữ nào.", "Done, no wrong letters.")) : L("Đã mở các chữ còn lại (vạch đỏ).", "Revealed the remaining letters (red mark)."));
-      const sentence = e.example ? `<p class="italic leading-6">${highlight(e.example, e.word)}</p>` + (exampleVi(e) ? `<p class="text-muted-foreground text-sm leading-6">${escapeHtml(exampleVi(e))}</p>` : "") : "";
+      const gOrig = s.mode === "cloze", gex = gOrig ? e.example : exOf(e), gvi = exampleVi(e, gOrig);   // Điền câu: câu vừa làm là câu ETS gốc
+      const sentence = gex ? `<p class="italic leading-6">${highlight(gex, e.word)}</p>` + (gvi ? `<p class="text-muted-foreground text-sm leading-6">${escapeHtml(gvi)}</p>` : "") : "";
       $("gm-result").innerHTML = verdict +
         `<div class="flex items-center justify-between gap-2"><div class="min-w-0"><p class="text-xl font-semibold">${escapeHtml(e.word)}</p><p class="text-muted-foreground">${escapeHtml(e.ipa)}</p></div>` +
         L(`<button type="button" class="btn shrink-0" data-variant="outline" data-size="icon-sm" aria-label="Phát âm" id="gm-speak-ans">${ICON_SPK}</button></div>`, `<button type="button" class="btn shrink-0" data-variant="outline" data-size="icon-sm" aria-label="Pronounce" id="gm-speak-ans">${ICON_SPK}</button></div>`) +
@@ -5012,7 +5144,7 @@
       $("tone-sub").textContent = `${deckById(state.deck).name} · ${e.word}` + (tone.mod === "mix" && mn ? " · " + L(mn.vi, mn.en) : "");
       toneRuleShow();
       if (!$("tone-pick").hidden && $("tone-pick").options.length === n) $("tone-pick").value = String(tone.i); else tonePickFill();
-      toneRender(e.example, exampleVi(e) ? `(${exampleVi(e)})` : "");
+      toneRender(e.example, exampleVi(e, true) ? `(${exampleVi(e, true)})` : "");
     }
     function toneRender(text, vi) {
       tone.run++; $("tone-result").textContent = "";
@@ -5280,7 +5412,7 @@
         : (sent.err || sent.hints ? L(`Xong câu: sai ${ui.fmt(sent.err)} lần, gợi ý ${ui.fmt(sent.hints)} từ.`, `Done: ${ui.fmt(sent.err)} mistakes, ${ui.fmt(sent.hints)} hints.`) : L("Hoàn hảo!", "Perfect!"))
           + (coin ? L(` +${coin} vàng.`, ` +${coin} coins.`) : again ? L(" Câu này đã nhận vàng lần trước.", " Coins for this sentence were already earned.") : "");
       sentStatus(head);
-      const e = sent.e, vi = exampleVi(e), mean = sensesOf(e).map((x) => (POS_LABEL[x.pos] || x.pos) + " " + x.syn).join("; ");
+      const e = sent.e, vi = exampleVi(e, true), mean = sensesOf(e).map((x) => (POS_LABEL[x.pos] || x.pos) + " " + x.syn).join("; ");
       $("sent-result").innerHTML = (vi ? `<p class="text-muted-foreground">${escapeHtml(vi)}</p>` : "") + `<p><span class="font-medium">${escapeHtml(e.word)}</span> <span class="text-muted-foreground">${escapeHtml(mean)}</span></p>`;
       $("sent-result").hidden = false; $("sent-next").focus();
     }
@@ -5608,7 +5740,7 @@
     function shipQuestion(e, verdict) {
       const sense = sensesOf(e)[0];
       if (!verdict) {
-        const ex = e.example ? `<p class="text-muted-foreground mt-1 line-clamp-2 text-sm italic">${maskExample(e.example, e.word)}</p>` : "";
+        const ex = exOf(e) ? `<p class="text-muted-foreground mt-1 line-clamp-2 text-sm italic">${maskExample(exOf(e), e.word)}</p>` : "";
         $("ship-q").innerHTML = ship.qsyn ? `<p class="font-medium leading-6"><span class="hud-chip me-1">${POS_LABEL[sense.pos] || sense.pos}</span>≈ ${escapeHtml(ship.qsyn)}</p><p class="text-sm opacity-80">${L("Từ TOEIC nào cùng nghĩa?", "Which TOEIC word has the same meaning?")}</p>${ex}`
           : `<p class="font-medium leading-6"><span class="hud-chip me-1">${POS_LABEL[sense.pos] || sense.pos}</span>${escapeHtml(sense.syn)}</p>${ex}`;
       } else {
@@ -5947,7 +6079,7 @@
       $("study-actions-front").hidden = s.flipped; $("study-actions-back").hidden = !s.flipped;
       if (s.flipped && state.progress.settings.autoSpeak) {
         const e = BY_ID.get(currentId()); speak(e.word);
-        if (state.progress.settings.speakExample && e.example) speak(e.example, { queue: true });
+        if (state.progress.settings.speakExample && exOf(e)) speak(exOf(e), { queue: true });
       }
     }
 
@@ -6105,7 +6237,7 @@
     $("btn-done-more").addEventListener("click", () => { const d = state.session.deckId, m = state.session.mode; state.session = null; if (m === "learn") learnStart(d); else startSession(d, true, m); });
     $("fc-speak").addEventListener("click", () => speak(BY_ID.get(currentId()).word));
     $("fc-speak-b").addEventListener("click", () => speak(BY_ID.get(currentId()).word));
-    $("fc-speak-ex").addEventListener("click", () => speak(BY_ID.get(currentId()).example));
+    $("fc-speak-ex").addEventListener("click", () => speak(exOf(BY_ID.get(currentId()))));
 
     // Chạm = lật qua lại. Sau khi lật: kéo/vuốt phải = thuộc, trái = quên (chuột lẫn cảm ứng, qua Pointer Events)
     (() => {
@@ -6747,7 +6879,7 @@
       const t = todayStr();
       return VOCAB.map((e) => {
         const s = cardState(e.id);
-        return { id: e.id, word: e.word, hf: e.hf, ipa: e.ipa, def: e.def, full: (e.def_full || "").toLowerCase(), posStr: posOf(e).map((p) => POS_LABEL[p] || p).join(" "), tests: e.tests, testsStr: e.tests.join(", "), theme: e.theme,
+        return { id: e.id, word: e.word, hf: e.hf, ipa: e.ipa, def: e.def, full: ((e.def_full || "") + " " + ovText(e)).toLowerCase(), posStr: posOf(e).map((p) => POS_LABEL[p] || p).join(" "), tests: e.tests, testsStr: e.tests.join(", "), theme: e.theme,
           box: s ? s.box : 0, boxStr: s ? String(s.box) : "new", score: s ? s.score || 0 : null, due: s && s.box !== GOLD ? s.due : "", isDue: !!(s && s.box !== GOLD && s.due <= t), lapses: s ? s.lapses : 0 };
       });
     }
@@ -6817,7 +6949,7 @@
       $("dlg-card-title").textContent = e.word; $("dlg-card-ipa").textContent = e.ipa; $("dlg-card-say").href = sayUrl(e); $("dlg-card-say").hidden = !sayOk(e);
       $("dlg-card-def").innerHTML = sensesHtml(e);
       $("dlg-card-full").textContent = e.def_full && e.def_full.replace(/^[=≈]\s*/, "") !== e.def ? L("Nghĩa gốc trong tài liệu: ", "Original meaning in source: ") + e.def_full.replace(/^[=≈]\s*/, "") : "";
-      const ex = $("dlg-card-example"); ex.hidden = !e.example; ex.innerHTML = e.example ? highlight(e.example, e.word) : "";
+      const ex = $("dlg-card-example"); ex.hidden = !exOf(e); ex.innerHTML = exOf(e) ? highlight(exOf(e), e.word) : "";
       $("dlg-card-example-vi").textContent = exampleVi(e); $("dlg-card-example-vi").hidden = !exampleVi(e);
       $("dlg-card-box").value = s ? String(s.box) : "new";
       $("dlg-card-mem").innerHTML = memHtml(s);
@@ -6864,6 +6996,162 @@
       markDirty(); $("dlg-card").close(); refreshTable(); renderHome();
       ui.toast(L("Đã cập nhật ", "Updated ") + BY_ID.get(dlgId).word, v === "new" ? L("Từ trở về trạng thái chưa học.", "Word reset to not studied.") : L(`Đặt vào ${jarName(Number(v))}, ${JAR_MIN[Number(v)]} điểm nhớ.`, `Set to ${jarName(Number(v))}, ${JAR_MIN[Number(v)]} memory points.`), "success");
     });
+
+    // ================================================================
+    // HŨ (v1.26.0): chạm hũ ở Home → danh sách từ của hũ (bộ thẻ đang chọn) → chọn (tìm, chọn tất cả) →
+    // Học ngay (startSession + pickedQueue, như hộp thoại Chọn hũ) · Chuyển hũ (manualCard, cùng đường "Đặt vào hũ" của hộp thoại thẻ) ·
+    // Bỏ khỏi bộ ôn / đưa lại (p.hidden). Sửa từ: lớp ghi đè p.edits (edNorm). Không đụng MEM-CORE / applyReview / dữ liệu gốc.
+    // Mọi chữ của người dùng vào DOM bằng textContent hoặc escapeHtml.
+    // ================================================================
+    const JAR_PAGE = 150;
+    const jv = { jar: "new", q: "", sel: new Set(), ids: [], shown: JAR_PAGE, confirm: false };
+    const ICON_PEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    const ICON_EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    /** id các từ của bộ thẻ đang chọn trong hũ k ("new" | "1".."6" | "hidden"), xếp A→Z */
+    function jarIds(k) {
+      return deckCards(state.deck).filter((e) => {
+        if (k === "hidden") return isHidden(e.id);
+        const s = cardState(e.id); return k === "new" ? !s : !!s && String(s.box) === k;
+      }).sort((a, b) => a.word.localeCompare(b.word)).map((e) => e.id);
+    }
+    function openJar(k) {
+      jv.jar = k; jv.q = ""; jv.sel = new Set(); jv.shown = JAR_PAGE; jv.confirm = false;
+      $("jar-pick").value = k; $("jar-q").value = "";
+      { const mt = $("jar-move-to"); if (mt.value === k) mt.value = k === "1" ? "2" : "1"; }
+      renderJar(); $("dlg-jar").showModal();
+    }
+    function renderJar() {
+      const k = jv.jar, b = k === "new" || k === "hidden" ? 0 : Number(k), all = jarIds(k), q = jv.q.trim().toLowerCase();
+      const inJar = new Set(all); for (const id of [...jv.sel]) if (!inJar.has(id)) jv.sel.delete(id);   // từ vừa chuyển đi thì bỏ chọn
+      jv.ids = q ? all.filter((id) => { const e = BY_ID.get(id); return e.word.toLowerCase().includes(q) || e.def.toLowerCase().includes(q) || ovText(e).toLowerCase().includes(q); }) : all;
+      $("dlg-jar-img").src = jarSrc(b);
+      $("dlg-jar-title").textContent = k === "hidden" ? L("Đã bỏ khỏi bộ ôn", "Removed from review") : jarName(b);
+      $("dlg-jar-desc").textContent = deckById(state.deck).name + " · " + L(`${ui.fmt(all.length)} từ`, `${ui.fmt(all.length)} word${all.length === 1 ? "" : "s"}`) + (q ? L(`, ${ui.fmt(jv.ids.length)} từ khớp`, `, ${ui.fmt(jv.ids.length)} match`) : "");
+      const list = $("jar-list"); list.innerHTML = "";
+      for (const id of jv.ids.slice(0, jv.shown)) list.appendChild(jarRow(id));
+      if (!jv.ids.length) {
+        const none = document.createElement("p"); none.className = "text-muted-foreground px-3 py-3 text-sm";
+        none.textContent = q ? L("Không có từ nào khớp.", "No matching words.") : k === "hidden" ? L("Chưa bỏ từ nào khỏi bộ ôn.", "No words removed from review.") : L("Hũ này chưa có từ nào trong bộ thẻ đang chọn.", "This jar has no words in the selected deck.");
+        list.appendChild(none);
+      } else if (jv.ids.length > jv.shown) {
+        const more = document.createElement("button"); more.type = "button"; more.className = "btn w-full"; more.dataset.variant = "ghost"; more.dataset.size = "sm";
+        more.textContent = L(`Xem thêm (còn ${ui.fmt(jv.ids.length - jv.shown)} từ)`, `Show more (${ui.fmt(jv.ids.length - jv.shown)} left)`);
+        more.addEventListener("click", () => { jv.shown += JAR_PAGE; renderJar(); }); list.appendChild(more);
+      }
+      jarBar();
+    }
+    function jarRow(id) {
+      const e = BY_ID.get(id), s = cardState(id), hid = isHidden(id), t = todayStr();
+      const row = document.createElement("div"); row.className = "jar-row" + (hid ? " is-hid" : "");
+      const lab = document.createElement("label");
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "input shrink-0"; cb.dataset.id = id; cb.checked = jv.sel.has(id);
+      cb.addEventListener("change", () => { if (cb.checked) jv.sel.add(id); else jv.sel.delete(id); jv.confirm = false; jarBar(); });
+      const box = document.createElement("span"); box.className = "min-w-0 flex-1";
+      const top = document.createElement("span"); top.className = "flex flex-wrap items-center gap-1.5";
+      const w = document.createElement("span"); w.className = "jar-w font-medium"; w.textContent = e.word; top.append(w);
+      const tag = (txt, cls) => { const x = document.createElement("span"); x.className = "jar-tag" + (cls ? " " + cls : ""); x.textContent = txt; top.append(x); };
+      if (jv.jar === "hidden") tag(s ? jarName(s.box) : L("Mới", "New"));
+      else if (hid) tag(L("Đã bỏ khỏi bộ ôn", "Removed"));
+      if (s && !hid && s.box !== GOLD && s.due <= t) tag(L("Đến hạn", "Due"));
+      if (ovOf(e)) tag(L("Đã sửa", "Edited"), "is-ed");
+      const m = document.createElement("span"); m.className = "jar-m block"; m.textContent = viOwn(e) || sensesOf(e)[0].syn;
+      box.append(top, m); lab.append(cb, box);
+      const btn = (icon, label, fn) => { const x = document.createElement("button"); x.type = "button"; x.className = "btn shrink-0"; x.dataset.variant = "ghost"; x.dataset.size = "icon-sm"; x.innerHTML = icon; x.setAttribute("aria-label", label); x.title = label; x.addEventListener("click", fn); return x; };
+      row.append(lab, btn(ICON_EYE, L("Xem thẻ ", "View card ") + e.word, () => openCardDialog(id)), btn(ICON_PEN, L("Sửa từ ", "Edit word ") + e.word, () => openEdit(id)));
+      return row;
+    }
+    function jarBar() {
+      const n = jv.sel.size, ids = jv.ids, some = ids.some((id) => jv.sel.has(id)), every = !!ids.length && ids.every((id) => jv.sel.has(id));
+      const all = $("jar-all"); all.checked = every; all.indeterminate = some && !every; all.disabled = !ids.length;
+      $("jar-all-l").textContent = jv.q.trim() ? L(`Chọn tất cả ${ui.fmt(ids.length)} từ khớp`, `Select all ${ui.fmt(ids.length)} matches`) : L(`Chọn tất cả (${ui.fmt(ids.length)})`, `Select all (${ui.fmt(ids.length)})`);
+      $("jar-sel").textContent = n ? L(`${ui.fmt(n)} từ đã chọn`, `${ui.fmt(n)} selected`) : L("Chưa chọn từ nào", "No words selected");
+      const sel = [...jv.sel], restore = !!n && sel.every(isHidden);
+      $("jar-study").disabled = !n; $("jar-move").disabled = !n; $("jar-hide").disabled = !n;
+      $("jar-hide").textContent = restore ? L("Đưa lại vào bộ ôn", "Back to review") : L("Bỏ khỏi bộ ôn", "Remove from review");
+      const to = Number($("jar-move-to").value);
+      $("jar-move").textContent = jv.confirm && n ? L(`Xác nhận chuyển ${ui.fmt(n)} từ sang ${jarName(to)}`, `Confirm: move ${ui.fmt(n)} to ${jarName(to)}`) : L("Chuyển hũ", "Move");
+      $("jar-move").dataset.variant = jv.confirm && n ? "default" : "outline";
+    }
+    $("jar-pick").addEventListener("change", (ev) => { jv.jar = ev.target.value; jv.sel = new Set(); jv.shown = JAR_PAGE; jv.confirm = false; renderJar(); });
+    $("jar-q").addEventListener("input", (ev) => { jv.q = ev.target.value; jv.shown = JAR_PAGE; jv.confirm = false; renderJar(); });
+    $("jar-all").addEventListener("change", (ev) => {
+      for (const id of jv.ids) if (ev.target.checked) jv.sel.add(id); else jv.sel.delete(id);
+      jv.confirm = false; $("jar-list").querySelectorAll("input[data-id]").forEach((cb) => { cb.checked = jv.sel.has(cb.dataset.id); }); jarBar();
+    });
+    $("jar-move-to").addEventListener("change", () => { jv.confirm = false; jarBar(); });
+    $("dlg-jar").addEventListener("close", () => { jv.sel = new Set(); jv.confirm = false; });
+    $("jar-study").addEventListener("click", () => {
+      const p = state.progress, mode = ["card", "reverse", "quiz"].includes(p.settings.mode) ? p.settings.mode : "card";
+      // cùng luật "Học trước, chơi sau": từ mới có bài học vào hũ qua Học từ, không vào thẻ ở đây
+      const ids = [...jv.sel], gated = ids.filter((id) => !cardState(id) && learnGated(BY_ID.get(id))), queue = shuffle(ids.filter((id) => !gated.includes(id)));
+      if (!queue.length) { ui.toast(L("Chưa học được các từ này ở đây", "Can't study these words here"), L("Từ mới có bài học vào hũ qua Bài học hôm nay (Học từ).", "New words with a lesson enter the jars through Today's lesson (Learn)."), "info"); return; }
+      if (gated.length) ui.toast(L(`Bỏ qua ${ui.fmt(gated.length)} từ mới có bài học`, `Skipped ${ui.fmt(gated.length)} new words with a lesson`), L("Các từ này vào hũ qua Học từ.", "These words enter the jars through Learn."), "info");
+      const prac = queue.filter((id) => isPractice(cardState(id)));
+      $("dlg-jar").close();
+      if (!prac.length) startSession(state.deck, false, mode, queue); else practiceAsk(queue, prac, mode);
+    });
+    $("jar-move").addEventListener("click", () => {
+      const to = Number($("jar-move-to").value), ids = [...jv.sel]; if (!ids.length || !(to >= 1 && to <= GOLD)) return;
+      if (!jv.confirm) { jv.confirm = true; jarBar(); return; }   // 2 bước: chuyển hũ đặt lại điểm nhớ
+      const p = state.progress, t = todayStr(), now = nowIso(); let n = 0;
+      for (const id of ids) { const prev = cardState(id); if (prev && prev.box === to) continue; const ns = manualCard(prev, to, t); ns.updated = now; p.cards[id] = ns; n++; }
+      jv.confirm = false; jv.sel = new Set();
+      if (n) { markDirty(); refreshTable(); renderHome(); }
+      renderJar();
+      ui.toast(L(`Đã chuyển ${ui.fmt(n)} từ`, `Moved ${ui.fmt(n)} word${n === 1 ? "" : "s"}`), L(`Sang ${jarName(to)}, ${JAR_MIN[to]} điểm nhớ.`, `To ${jarName(to)}, ${JAR_MIN[to]} memory points.`), "success");
+    });
+    $("jar-hide").addEventListener("click", () => {
+      const ids = [...jv.sel]; if (!ids.length) return;
+      const p = state.progress, restore = ids.every(isHidden), now = nowIso(); if (!p.hidden) p.hidden = {};
+      for (const id of ids) p.hidden[id] = { h: restore ? 0 : 1, t: now };
+      jv.sel = new Set(); jv.confirm = false; markDirty(); renderHome(); renderJar();
+      ui.toast(restore ? L(`Đã đưa ${ui.fmt(ids.length)} từ lại vào bộ ôn`, `${ui.fmt(ids.length)} word${ids.length === 1 ? "" : "s"} back in review`) : L(`Đã bỏ ${ui.fmt(ids.length)} từ khỏi bộ ôn`, `Removed ${ui.fmt(ids.length)} word${ids.length === 1 ? "" : "s"} from review`),
+        restore ? "" : L("Điểm nhớ giữ nguyên. Khôi phục ở mục Đã bỏ khỏi bộ ôn trong danh sách hũ.", "Memory points are kept. Restore them under Removed from review in the jar list."), "success");
+    });
+
+    // ---- Sửa từ: nghĩa Việt, câu ví dụ (+ dịch), ghi chú riêng. Để trống = dùng bản gốc. Chỉ lưu phần khác bản gốc.
+    let edId = null, edResetArm = false;
+    /** bản gốc để so (nghĩa Việt lấy từ learn.json nếu đã tải) */
+    function edBase(e) { const l = learnOf(e); return { vi: l && l.vi && l.vi.length ? l.vi.map((x) => x.m).join("; ") : "", ex: e.example || "", exVi: e.example_vi || "" }; }
+    function openEdit(id) {
+      const e = BY_ID.get(id); if (!e || !state.progress) return;
+      edId = id; edResetArm = false; const o = ovOf(e) || {}, base = edBase(e);
+      $("dlg-edit-title").textContent = L("Sửa từ: ", "Edit word: ") + e.word;
+      $("ed-vi").value = o.vi || base.vi; $("ed-ex").value = o.ex || base.ex; $("ed-exvi").value = o.exVi || (o.ex ? "" : base.exVi); $("ed-note").value = o.note || "";
+      const orig = (v, none) => (v ? L("Bản gốc: ", "Original: ") + v : none);
+      $("ed-vi-o").textContent = orig(base.vi, L("Bản gốc chưa có nghĩa tiếng Việt.", "No Vietnamese meaning in the original."));
+      $("ed-ex-o").textContent = o.ex ? orig(base.ex, L("Bản gốc không có câu ví dụ.", "No example in the original.")) : "";
+      $("ed-exvi-o").textContent = o.exVi || o.ex ? orig(base.exVi, "") : "";
+      $("ed-reset").disabled = !ovOf(e); $("ed-reset").textContent = L("Khôi phục bản gốc", "Restore original");
+      $("dlg-edit").showModal(); $("ed-vi").focus();
+    }
+    /** vẽ lại các chỗ đang mở có hiện từ này */
+    function edRefresh(id) {
+      if ($("dlg-card").open && dlgId === id) { $("dlg-card").close(); openCardDialog(id); }
+      if ($("dlg-jar").open) renderJar();
+      refreshTable();
+    }
+    $("ed-save").addEventListener("click", () => {
+      const e = BY_ID.get(edId), p = state.progress; if (!e || !p) return; if (!p.edits) p.edits = {};
+      const base = edBase(e), val = (k) => $(k).value.replace(/\s+/g, " ").trim(), r = { t: nowIso() };
+      const vi = val("ed-vi"), ex = val("ed-ex"), exVi = val("ed-exvi"), note = val("ed-note");
+      if (vi && vi !== base.vi) r.vi = vi.slice(0, ED_MAX.vi);
+      if (ex && ex !== base.ex) r.ex = ex.slice(0, ED_MAX.ex);
+      if (exVi && (r.ex || exVi !== base.exVi)) r.exVi = exVi.slice(0, ED_MAX.exVi);
+      if (note) r.note = note.slice(0, ED_MAX.note);
+      const changed = Object.keys(r).length > 1, had = !!ovOf(e);
+      $("dlg-edit").close();
+      if (!changed && !had) { ui.toast(L("Không có thay đổi", "No changes"), L("Nội dung giống bản gốc.", "Same as the original."), "info"); return; }
+      p.edits[edId] = r; markDirty(); edRefresh(edId);
+      ui.toast(changed ? L("Đã lưu bản sửa: ", "Saved your edit: ") + e.word : L("Đã khôi phục bản gốc: ", "Restored original: ") + e.word, changed ? L("Bản sửa đồng bộ theo tài khoản, dữ liệu gốc giữ nguyên.", "Your edit syncs with your account; the original data is unchanged.") : "", "success");
+    });
+    $("ed-reset").addEventListener("click", () => {
+      const e = BY_ID.get(edId), p = state.progress; if (!e || !p || !ovOf(e)) return;
+      if (!edResetArm) { edResetArm = true; $("ed-reset").textContent = L("Bấm lần nữa để khôi phục", "Tap again to restore"); return; }   // 2 bước: xoá cả ghi chú riêng
+      p.edits[edId] = { t: nowIso() }; markDirty(); $("dlg-edit").close(); edRefresh(edId);
+      ui.toast(L("Đã khôi phục bản gốc: ", "Restored original: ") + e.word, L("Nghĩa, câu ví dụ và ghi chú riêng đã bỏ.", "Your meaning, example and note were removed."), "success");
+    });
+    $("dlg-card-edit").addEventListener("click", () => { if (dlgId) openEdit(dlgId); });
 
     // ================================================================
     // BỘ SƯU TẬP (đợt 2-4 P3): C4 album sticker · C19 bản đồ 14 khu · C18 cây họ từ · C20 51 nhóm khái niệm · C21 hộp mảnh ghép
@@ -7103,9 +7391,9 @@
     // cổng: từ mới CÓ bài học chỉ vào hũ qua Học từ (tắt được trong Cài đặt); từ chưa có dữ liệu bài học vẫn vào như cũ
     const learnGated = (e) => !!state.progress && state.progress.settings.learnGate !== false && learnable(e);
     const lessonSize = () => [4, 6, 8].includes(Number(state.progress.settings.lessonSize)) ? Number(state.progress.settings.lessonSize) : 6;
-    const viMain = (e) => learnOf(e).vi[0].m;
-    const viAll = (e) => learnOf(e).vi.map((x) => (POS_LABEL[x.pos] || x.pos) + " " + x.m).join(" · ");
-    const learnLeft = (deckId) => deckCards(deckId).filter((c) => !cardState(c.id) && learnable(c));
+    const viMain = (e) => viOwn(e) || learnOf(e).vi[0].m;   // v1.26.0 hũ: nghĩa người dùng tự ghi thắng nghĩa trong learn.json
+    const viAll = (e) => viOwn(e) || learnOf(e).vi.map((x) => (POS_LABEL[x.pos] || x.pos) + " " + x.m).join(" · ");
+    const learnLeft = (deckId) => deckCards(deckId).filter((c) => !cardState(c.id) && learnable(c) && !isHidden(c.id));
     /** chọn từ cho bài: ưu tiên như thẻ mới (byPriority), gom cùng chủ đề, chống nhiễu (đồng nghĩa nhau hoặc cặp chỉ khác 1 âm thì để bài sau) */
     function lessonPick(deckId, n) {
       const cands = learnLeft(deckId).sort(byPriority); if (!cands.length) return [];
@@ -7242,7 +7530,7 @@
         } else if (st.k === "a2") {
           tag.textContent = L("Nghĩa và âm", "Meaning and sound");
           body.innerHTML = lnHead(e, true)
-            + `<ul class="space-y-1.5">` + l.vi.map((x) => `<li class="flex items-baseline gap-2"><span class="badge shrink-0" data-variant="secondary">${POS_LABEL[x.pos] || x.pos}</span><span class="text-lg font-medium">${escapeHtml(x.m)}</span></li>`).join("") + `</ul>`
+            + (viOwn(e) ? `<p class="text-lg font-medium">${escapeHtml(viOwn(e))}</p>` : `<ul class="space-y-1.5">` + l.vi.map((x) => `<li class="flex items-baseline gap-2"><span class="badge shrink-0" data-variant="secondary">${POS_LABEL[x.pos] || x.pos}</span><span class="text-lg font-medium">${escapeHtml(x.m)}</span></li>`).join("") + `</ul>`)
             + `<p class="q-sub">${L("Tiếng Anh", "English")}: ${escapeHtml(sensesOf(e).map((x) => x.syn).join("; "))}</p>`
             + `<div class="flex flex-wrap gap-2">${lnSpk(w, L("Nghe", "Listen"))}${lnSpk(w, L("Nghe chậm", "Slow"), 0.7)}</div>`;
           speak(w); g.timer = setTimeout(() => speak(w, { rate: 0.7 }), 1300);
@@ -7256,7 +7544,7 @@
           tag.textContent = L("Cụm từ hay đi kèm", "Common phrases");
           body.innerHTML = lnHead(e, false)
             + `<div class="grid gap-2">` + l.colloc.map((c) => `<button type="button" class="ln-col" data-say="${escapeHtml(c.c)}">${ICON_SPK}<span class="min-w-0"><b>${escapeHtml(c.c)}</b><span class="q-sub block">${escapeHtml(c.vi || "")}</span></span></button>`).join("") + `</div>`
-            + (e.example ? `<p class="q-ctx">${highlight(e.example, e.word)}</p>` + (exampleVi(e) ? `<p class="q-sub">${escapeHtml(exampleVi(e))}</p>` : "") : "");
+            + (exOf(e) ? `<p class="q-ctx">${highlight(exOf(e), e.word)}</p>` + (exampleVi(e) ? `<p class="q-sub">${escapeHtml(exampleVi(e))}</p>` : "") : "");
           lnNextBtn(L("Tiếp", "Next"), true);
         } else {
           const c = l.colloc && l.colloc[0] ? l.colloc[0].c : "";
