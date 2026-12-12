@@ -543,6 +543,16 @@
     .ln-col svg { flex-shrink: 0; margin-top: .15rem; width: 18px; height: 18px; }
     @media (prefers-reduced-motion: no-preference) { #ln-body > * { animation: ln-in .28s ease-out both; } }
     @keyframes ln-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    /* v1.26.0 Học từ sinh động hơn: hiện từng phần (so le 50 ms, tổng ≤ 560 ms), lựa chọn hiện lần lượt cùng một kiểu (không lộ đáp án),
+       nghĩa ở A2 lật ra như mặt sau thẻ. Chỉ transform/opacity nên dark mode không cần màu riêng. Giảm chuyển động: tĩnh. */
+    @media (prefers-reduced-motion: no-preference) {
+      #ln-body > :nth-child(2) { animation-delay: 50ms; } #ln-body > :nth-child(3) { animation-delay: 100ms; } #ln-body > :nth-child(4) { animation-delay: 150ms; }
+      #ln-body > :nth-child(5) { animation-delay: 200ms; } #ln-body > :nth-child(n+6) { animation-delay: 250ms; }
+      #ln-opts > button { animation: ln-in .22s ease-out both; }
+      #ln-opts > :nth-child(2) { animation-delay: 40ms; } #ln-opts > :nth-child(3) { animation-delay: 80ms; } #ln-opts > :nth-child(n+4) { animation-delay: 120ms; }
+      #ln-body > .ln-flip { animation: ln-flip .4s cubic-bezier(.2, .8, .2, 1) .12s both; transform-origin: 50% 0; }
+    }
+    @keyframes ln-flip { from { opacity: 0; transform: perspective(700px) rotateX(-75deg); } to { opacity: 1; transform: none; } }
     /* A3 Cấu tạo (v1.25): mảnh ghép + cây họ từ, vẽ bằng SVG co theo bề rộng (asset assets/learn/parts|tree) */
     .ln-a3-h { font-size: .8125rem; font-weight: 600; color: var(--muted-foreground); margin-bottom: .35rem; }
     .ln-a3-art { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
@@ -3257,6 +3267,7 @@
     }
 
     function renderCard() {
+      ttsDrop();   // chuyển thẻ: huỷ đoạn còn lại của câu đang đọc (từ đơn giữ như cũ)
       const s = state.session; const id = currentId();
       if (s.mode === "learn") { renderLearn(); return; }
       if (!id && s.mode === "match" && s.mt && s.mt.done && !s.mtShown) { s.mtShown = true; return; }
@@ -3699,6 +3710,7 @@
       return false;
     }
     function tsJarOk(cfg, e, t) {
+      if (isHidden(e.id)) return false;   // từ đã bỏ khỏi bộ ôn (p.hidden) không vào Tự ra đề
       if (!cfg.jars.length) return true;
       const c = cardState(e.id);
       return cfg.jars.some((j) => (j === "new" ? !c : j === "due" ? !!c && c.box !== GOLD && c.due <= t : !!c && String(c.box) === j));
@@ -5125,7 +5137,7 @@
       el.innerHTML = r; el.style.borderColor = TONE_MOD_COL[cm];
     }
     function toneExit() {
-      tone.run++; toneRecStop(); try { speechSynthesis.cancel(); } catch (e) {}
+      tone.run++; toneRecStop(); ttsStop();
       $("scr-tone").hidden = true; $("shell").hidden = false; show("home"); renderAll();
     }
     function toneSetSrc(src) {
@@ -5136,6 +5148,7 @@
       else toneShow(tone.i);
     }
     function toneShow(i) {
+      ttsDrop();   // sang câu khác: bỏ phần còn lại của câu đang đọc
       const n = tone.view.length;
       if (!n) { toneRender("", ""); $("tone-sub").textContent = tone.list.length ? L("Không có câu nào trong bộ có hiện tượng này.", "No sentence in this deck has this feature.") : L("Bộ này chưa có câu ví dụ.", "This deck has no example sentences."); $("tone-count").textContent = ""; return; }
       tone.i = (i + n) % n; const e = tone.view[tone.i];
@@ -5238,11 +5251,11 @@
       const mark = (k) => spans.forEach((sp, j) => sp.classList.toggle("on", j === k));
       let gotB = false, timer = 0;
       const estimate = () => {
-        const w = r.words.map((x) => (x.stress ? 1.5 : .8) * Math.max(2, x.core.length) ** .5), tot = w.reduce((a, b) => a + b, 0), dur = (0.25 * r.words.length + 0.5) / rate * 1000;
+        const w = r.words.map((x) => (x.stress ? 1.5 : .8) * Math.max(2, x.core.length) ** .5), tot = w.reduce((a, b) => a + b, 0), dur = (0.25 * r.words.length + 0.5) / ttsSentRate(rate) * 1000 + ttsSplit(text).reduce((a, x) => a + x.pause, 0);   // đọc câu: chậm hơn + nghỉ theo dấu câu
         let k = 0; const step = () => { if (run !== tone.run || gotB) return; mark(k); if (k < r.words.length - 1) timer = setTimeout(step, dur * w[k++] / tot); };
         step();
       };
-      toneSpeak(text, { rate,
+      toneSpeak(text, { rate, sent: true,
         onstart: () => { setTimeout(() => { if (!gotB && run === tone.run) estimate(); }, 350); },
         onboundary: (ev) => { if (run !== tone.run || ev.name === "sentence") return; gotB = true; let k = 0; while (k + 1 < starts.length && starts[k + 1] <= ev.charIndex) k++; mark(k); },
         onend: () => { clearTimeout(timer); if (run === tone.run) setTimeout(() => mark(-1), 250); } });
@@ -5255,7 +5268,7 @@
       if (tone.rec) { try { tone.rec.stop(); } catch (e) {} return; }
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { $("tone-result").textContent = L("Trình duyệt này chưa nghe được giọng nói. Dùng Chrome (máy tính, Android) hoặc Safari trên iPhone.", "This browser can't listen yet. Use Chrome (desktop, Android) or Safari on iPhone."); return; }
-      tone.run++; try { speechSynthesis.cancel(); } catch (e) {}
+      tone.run++; ttsStop();
       const rec = new SR(); tone.rec = rec; rec.lang = "en-US"; rec.interimResults = true; rec.maxAlternatives = 3; rec.continuous = true;
       // nghe liên tục: dừng khi im lặng 2,5 giây sau lần nói cuối, hoặc hết thời gian tối đa (theo độ dài câu, ít nhất 10 giây)
       const maxMs = Math.max(10000, 4000 + r.words.length * 900), t0 = Date.now();
@@ -5348,6 +5361,7 @@
       $("sent-stage").classList.toggle("is-fog", k === "fog");
     }
     function sentShow() {
+      ttsDrop();
       const e = sent.list[sent.i % sent.list.length]; sent.e = e; Object.assign(sent, { k: 0, err: 0, hints: 0, done: false, toks: [] });
       const line = $("sent-line"); line.innerHTML = "";
       e.example.trim().split(/\s+/).forEach((raw, n) => {
@@ -5371,7 +5385,7 @@
       $("sent-result").hidden = true; $("sent-result").innerHTML = ""; $("sent-next").hidden = true; $("sent-skip").hidden = false;
       const inp = $("sent-input"); inp.value = ""; inp.disabled = false; $("sent-hint").disabled = false;
       sentStatus(L(`${ui.fmt(sent.toks.length)} từ. Nghe rồi gõ lần lượt từng từ.`, `${ui.fmt(sent.toks.length)} words. Listen, then type them in order.`));
-      sentMark(); toneSpeak(e.example, { rate: 0.95 }); inp.focus();
+      sentMark(); toneSpeak(e.example, { rate: 0.95, sent: true }); inp.focus();
     }
     const sentStatus = (t) => { $("sent-status").textContent = t; };
     function sentMark() { sent.toks.forEach((t, j) => t.el.classList.toggle("cur", j === sent.k && !sent.done)); }
@@ -5416,11 +5430,11 @@
       $("sent-result").innerHTML = (vi ? `<p class="text-muted-foreground">${escapeHtml(vi)}</p>` : "") + `<p><span class="font-medium">${escapeHtml(e.word)}</span> <span class="text-muted-foreground">${escapeHtml(mean)}</span></p>`;
       $("sent-result").hidden = false; $("sent-next").focus();
     }
-    function sentExit() { try { speechSynthesis.cancel(); } catch (e) {} $("scr-sent").hidden = true; $("shell").hidden = false; show("home"); renderAll(); }
+    function sentExit() { ttsStop(); $("scr-sent").hidden = true; $("shell").hidden = false; show("home"); renderAll(); }
     $("btn-sent").addEventListener("click", sentOpen);
     $("sent-back").addEventListener("click", sentExit);
-    $("sent-play").addEventListener("click", () => { if (sent.e) toneSpeak(sent.e.example, { rate: 0.95 }); $("sent-input").focus(); });
-    $("sent-slow").addEventListener("click", () => { if (sent.e) toneSpeak(sent.e.example, { rate: 0.7 }); $("sent-input").focus(); });
+    $("sent-play").addEventListener("click", () => { if (sent.e) toneSpeak(sent.e.example, { rate: 0.95, sent: true }); $("sent-input").focus(); });
+    $("sent-slow").addEventListener("click", () => { if (sent.e) toneSpeak(sent.e.example, { rate: 0.7, sent: true }); $("sent-input").focus(); });
     $("sent-hint").addEventListener("click", sentHint);
     $("sent-skip").addEventListener("click", () => sentFinish(false));
     $("sent-next").addEventListener("click", () => { sent.i++; sentShow(); });
@@ -5449,8 +5463,8 @@
     $("tone-play").addEventListener("click", () => tonePlay(0.95));
     $("tone-slow").addEventListener("click", () => tonePlay(0.6));
     $("tone-rec").addEventListener("click", toneRec);
-    $("tone-voice").addEventListener("change", (ev) => { try { localStorage.setItem("ets-fc:tone-voice", ev.target.value); } catch (e) {} toneSpeak("I have to pick up my sister at the airport.", { rate: 0.95 }); });
-    $("tone-voice-test").addEventListener("click", () => toneSpeak("I have to pick up my sister at the airport.", { rate: 0.95 }));
+    $("tone-voice").addEventListener("change", (ev) => { try { localStorage.setItem("ets-fc:tone-voice", ev.target.value); } catch (e) {} toneSpeak("I have to pick up my sister at the airport.", { rate: 0.95, sent: true }); });
+    $("tone-voice-test").addEventListener("click", () => toneSpeak("I have to pick up my sister at the airport.", { rate: 0.95, sent: true }));
     if ("speechSynthesis" in window) speechSynthesis.addEventListener("voiceschanged", () => { if (!$("scr-tone").hidden) toneVoiceFill(); });
     $("tone-mix").addEventListener("click", toneMix);
     $("tone-pick").addEventListener("change", (ev) => toneShow(Number(ev.target.value)));
@@ -6079,7 +6093,7 @@
       $("study-actions-front").hidden = s.flipped; $("study-actions-back").hidden = !s.flipped;
       if (s.flipped && state.progress.settings.autoSpeak) {
         const e = BY_ID.get(currentId()); speak(e.word);
-        if (state.progress.settings.speakExample && exOf(e)) speak(exOf(e), { queue: true });
+        if (state.progress.settings.speakExample && exOf(e)) speak(exOf(e), { queue: true, sent: true });
       }
     }
 
@@ -6183,6 +6197,7 @@
     $("lvl-list").addEventListener("click", (ev) => { const b = ev.target.closest("[data-loop]"); if (b) loopFromResult([b.dataset.loop]); });
     $("lvl-loop-all").addEventListener("click", () => loopFromResult(lvlMiss.slice()));
     function exitStudy() {
+      ttsDrop();
       shipStop(); tsStop(); $("test-panel").hidden = true; $("learn-panel").hidden = true; $("study-actions-learn").hidden = true;
       const s = state.session; state.session = null; if (s && s.learn && s.learn.rec) { try { s.learn.rec.abort(); } catch (e) {} }
       $("scr-study").hidden = true; $("scr-study").classList.remove("is-space", "is-court"); $("shell").hidden = false;
@@ -6237,7 +6252,7 @@
     $("btn-done-more").addEventListener("click", () => { const d = state.session.deckId, m = state.session.mode; state.session = null; if (m === "learn") learnStart(d); else startSession(d, true, m); });
     $("fc-speak").addEventListener("click", () => speak(BY_ID.get(currentId()).word));
     $("fc-speak-b").addEventListener("click", () => speak(BY_ID.get(currentId()).word));
-    $("fc-speak-ex").addEventListener("click", () => speak(exOf(BY_ID.get(currentId()))));
+    $("fc-speak-ex").addEventListener("click", () => speak(exOf(BY_ID.get(currentId())), { sent: true }));
 
     // Chạm = lật qua lại. Sau khi lật: kéo/vuốt phải = thuộc, trái = quên (chuột lẫn cảm ứng, qua Pointer Events)
     (() => {
@@ -6327,34 +6342,92 @@
       if (tts.warned) return; tts.warned = true;
       ui.toast(L("Không nghe thấy phát âm?", "Can't hear the pronunciation?"), L("iPhone: gạt nút im lặng bên hông sang bật tiếng, tăng âm lượng, rồi chạm nút loa. Không cần cấp quyền micro.", "iPhone: flip the side silent switch to ring, turn the volume up, then tap the speaker button. No microphone permission is needed.") + (why ? ` (${why})` : ""), "warning");
     }
+    // v1.26.0: đọc CẢ CÂU (opts.sent) chậm hơn × TTS_SENT_RATE và nghỉ theo dấu câu; đọc một từ / cụm ngắn giữ tốc độ cũ.
+    // Mỗi lần đọc mới (không queue) tăng tts.gen: đoạn còn lại + nhịp nghỉ đang chờ của câu trước bị huỷ (đọc lại, chuyển thẻ, thoát).
+    const TTS_SENT_RATE = 0.82, TTS_PAUSE_SHORT = 300, TTS_PAUSE_LONG = 550;
+    const TTS_TITLE = new Set(["mr", "mrs", "ms", "dr", "st", "jr", "sr", "prof", "mt", "messrs"]);   // luôn đi với tên phía sau: không bao giờ ngắt
+    const TTS_ABBR_END = new Set(["etc", "inc", "ltd", "co", "corp", "a.m", "p.m"]);   // hay đứng cuối câu: chỉ ngắt khi chữ sau viết hoa
+    const ttsSentRate = (base) => Math.max(0.6, Math.round(base * TTS_SENT_RATE * 100) / 100);
+    /** Tách câu thành đoạn đọc [{ t, off, pause }]: off = vị trí đầu đoạn trong text (cộng vào charIndex của onboundary), pause = ms nghỉ sau đoạn.
+     *  Ngắt sau , ; – — ( - có khoảng trắng hai bên) → nghỉ ngắn; sau . ? ! … → nghỉ dài. Chỉ ngắt khi sau dấu (và ngoặc/nháy đóng) là khoảng trắng,
+     *  nên 3.5 / 1,000 / 10–12 / a.m. giữa chữ không bị tách; viết tắt (Mr., e.g., i.e., chữ cái đầu J.) không tách. */
+    function ttsSplit(text) {
+      const s = String(text || ""), out = []; let start = 0;
+      const push = (end, pause) => {
+        const raw = s.slice(start, end), lead = raw.length - raw.replace(/^\s+/, "").length, t = raw.trim();
+        if (t) { if (/[A-Za-z0-9]/.test(t) || !out.length) out.push({ t, off: start + lead, pause }); else { const lst = out[out.length - 1]; lst.t = s.slice(lst.off, start + lead + t.length); lst.pause = Math.max(lst.pause, pause); } }
+      };
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i]; let pause = 0;
+        if (ch === "," || ch === ";" || ch === "\u2013" || ch === "\u2014") pause = TTS_PAUSE_SHORT;
+        else if (ch === "-" && s[i - 1] === " " && s[i + 1] === " ") pause = TTS_PAUSE_SHORT;
+        else if (ch === "." || ch === "?" || ch === "!" || ch === "\u2026") pause = TTS_PAUSE_LONG;
+        if (!pause) continue;
+        let j = i + 1; while (j < s.length && /["'\u201D\u2019)\]]/.test(s[j])) j++;
+        if (j >= s.length) break;   // dấu cuối câu: không cần nghỉ
+        if (!/\s/.test(s[j])) continue;   // 3.5, 1,000, e.g. (dấu giữa), 10–12: không có khoảng trắng sau → không tách
+        if (ch === ".") {
+          const m = /([A-Za-z][A-Za-z.]*)$/.exec(s.slice(0, i)), w = m ? m[1].toLowerCase() : "";
+          if (w && s[i - 1] !== ".") {
+            let k = j; while (k < s.length && /\s/.test(s[k])) k++; const nx = s[k] || "";
+            if (TTS_TITLE.has(w) || w.length === 1) continue;   // Mr. Smith, J. Smith
+            if (w === "no" && /[0-9]/.test(nx)) continue;   // No. 5
+            if (TTS_ABBR_END.has(w)) { if (!/[A-Z]/.test(nx)) continue; }   // 9 a.m. tomorrow / etc. and
+            else if (w.includes(".")) continue;   // e.g. / i.e. / U.S. giữa câu
+          }
+        }
+        push(j, pause); start = j;
+      }
+      push(s.length, 0);
+      if (out.length) out[out.length - 1].pause = 0;
+      return out;
+    }
+    /** huỷ câu đang đọc dở (cả nhịp nghỉ đang chờ); thay cho speechSynthesis.cancel() trực tiếp */
+    function ttsStop() { tts.gen = (tts.gen || 0) + 1; clearTimeout(tts.gap); tts.chainGen = -1; tts.cancelAt = Date.now(); try { speechSynthesis.cancel(); } catch (e) {} }
+    /** chuyển thẻ / thoát phiên: chỉ huỷ khi đang đọc một câu (opts.sent); đọc từ đơn giữ như cũ */
+    function ttsDrop() { if (tts.chainGen != null && tts.chainGen >= 0 && tts.chainGen === tts.gen) ttsStop(); }
     function speak(text, opts) {
       if (!text) return;
       if (!("speechSynthesis" in window)) { ui.toast(L("Không phát âm được", "Can't pronounce"), L("Trình duyệt này không hỗ trợ đọc văn bản.", "This browser doesn't support text-to-speech."), "warning"); return; }
       const st = state.progress ? state.progress.settings : SETTINGS_DEFAULT;
-      const say = (useChosen) => {
+      const sent = !!(opts && opts.sent), full = stripParen(text);
+      const segs = sent ? ttsSplit(full) : [{ t: full, off: 0, pause: 0 }]; if (!segs.length) return;
+      const base = (opts && opts.rate) || Number(st.rate) || 0.95, rate = sent ? ttsSentRate(base) : base;
+      if (!(opts && opts.queue)) { tts.gen = (tts.gen || 0) + 1; clearTimeout(tts.gap); }
+      const gen = tts.gen; let useVoice = true;
+      if (sent) tts.chainGen = gen;   // câu đang đọc: chuyển thẻ / thoát phiên sẽ dừng (ttsDrop)
+      const finish = () => { if (tts.chainGen === gen) tts.chainGen = -1; if (opts && opts.onend) opts.onend(); };
+      const say = (useChosen, idx) => {
+        if (sent && gen !== tts.gen) return;   // câu đã bị huỷ trong lúc nghỉ / chờ
+        const seg = segs[idx];
         try {
-          const u = new SpeechSynthesisUtterance(stripParen(text));
+          const u = new SpeechSynthesisUtterance(seg.t);
           const chosen = useChosen && state.voices.find((x) => x.voiceURI === ((opts && opts.voice) || st.voice));
           const v = chosen || state.voices.find((x) => /en[-_]US/i.test(x.lang) && x.localService) || state.voices.find((x) => /en[-_]US/i.test(x.lang)) || state.voices[0];
-          if (v) u.voice = v; u.lang = v ? v.lang.replace("_", "-") : "en-US"; u.rate = (opts && opts.rate) || Number(st.rate) || 0.95; u.volume = 1;
+          if (v) u.voice = v; u.lang = v ? v.lang.replace("_", "-") : "en-US"; u.rate = rate; u.volume = 1;
           let began = false;
-          u.onstart = () => { began = true; tts.started = true; tts.lastErr = ""; if (opts && opts.onstart) opts.onstart(); };
-          if (opts && opts.onboundary) u.onboundary = opts.onboundary;
-          u.onend = () => { if (opts && opts.onend) opts.onend(); };
+          u.onstart = () => { began = true; tts.started = true; tts.lastErr = ""; if (idx === 0 && opts && opts.onstart) opts.onstart(); };
+          if (opts && opts.onboundary) u.onboundary = sent ? (ev) => { if (gen === tts.gen) opts.onboundary({ name: ev.name, charIndex: ev.charIndex + seg.off, charLength: ev.charLength, elapsedTime: ev.elapsedTime, utterance: ev.utterance }); } : opts.onboundary;
+          u.onend = () => {
+            if (!sent || idx + 1 >= segs.length) { finish(); return; }
+            if (gen !== tts.gen) return;   // đọc lại / chuyển thẻ: bỏ phần còn lại
+            tts.gap = setTimeout(() => say(useVoice, idx + 1), seg.pause);
+          };
           u.onerror = (e) => {
             tts.lastErr = e.error || "error";
-            if (useChosen && chosen && !began && e.error !== "canceled" && e.error !== "interrupted") { say(false); return; }   // giọng đã chọn lỗi: đọc lại bằng giọng mặc định
+            if (useChosen && chosen && !began && e.error !== "canceled" && e.error !== "interrupted") { useVoice = false; say(false, idx); return; }   // giọng đã chọn lỗi: đọc lại bằng giọng mặc định
             if (e.error === "not-allowed") ttsHint(L("trình duyệt chặn: chạm vào màn hình rồi thử lại", "blocked by the browser: tap the screen and try again"));
-            if (opts && opts.onend) opts.onend();
+            finish();
           };
           if (speechSynthesis.paused) speechSynthesis.resume();
           speechSynthesis.speak(u);
-          clearTimeout(tts.watch); tts.watch = setTimeout(() => { if (!began && !tts.started && !speechSynthesis.speaking) ttsHint(tts.lastErr); }, 1500);
+          if (idx === 0) { clearTimeout(tts.watch); tts.watch = setTimeout(() => { if (!began && !tts.started && !speechSynthesis.speaking) ttsHint(tts.lastErr); }, 1500); }
         } catch (e) {}
       };
       // iOS hay nuốt câu đọc ngay sau cancel(): chỉ cancel khi đang đọc, rồi chờ một nhịp mới đọc câu mới
-      if (!(opts && opts.queue) && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); setTimeout(() => say(true), 60); }
-      else say(true);
+      if (!(opts && opts.queue) && (speechSynthesis.speaking || speechSynthesis.pending)) { speechSynthesis.cancel(); tts.cancelAt = Date.now(); setTimeout(() => say(true, 0), 60); }
+      else if (Date.now() - (tts.cancelAt || 0) < 60) setTimeout(() => say(true, 0), 60);   // vừa ttsStop() (chuyển thẻ): cũng chờ một nhịp
+      else say(true, 0);
     }
     $("set-voice-test").addEventListener("click", () => {
       const out = $("set-voice-status"); out.hidden = false; out.textContent = L("Đang thử…", "Testing…"); tts.warned = true;
@@ -6767,7 +6840,7 @@
     }
     function mmHalt() {
       mm.running = false; cancelAnimationFrame(mm.raf); clearTimeout(mm.gap); clearTimeout(mm.fb); if (mm.rally) mm.rally.stop();
-      try { speechSynthesis.cancel(); } catch (e) {}
+      ttsStop();
       const v = $("mm-video"); try { v.pause(); } catch (e) {}
     }
     function mmEnd() {
@@ -7436,7 +7509,7 @@
       renderCard(); p04Wake(); studyHistPush();
     }
     // ---- hiển thị
-    const lnSpk = (text, label, rate) => `<button type="button" class="btn" data-variant="outline" data-size="sm" data-say="${escapeHtml(text)}"${rate ? ` data-rate="${rate}"` : ""}>${ICON_SPK}${label}</button>`;
+    const lnSpk = (text, label, rate, sent) => `<button type="button" class="btn" data-variant="outline" data-size="sm" data-say="${escapeHtml(text)}"${rate ? ` data-rate="${rate}"` : ""}${sent ? " data-sent" : ""}>${ICON_SPK}${label}</button>`;
     const lnIcon = (e, cls) => (ICONS && ICONS[e.id] ? `<img class="w-icon ${cls}" src="assets/words/${ICONS[e.id]}?v=${APP_VER}" alt="" decoding="async">` : "");
     const lnHead = (e, big) => `<div class="flex items-center gap-3">${lnIcon(e, big ? "w-icon-lg" : "w-icon-sm")}<div class="min-w-0"><p class="${big ? "text-3xl md:text-4xl" : "text-2xl"} font-semibold tracking-tight">${escapeHtml(e.word)}</p><p class="text-muted-foreground">${escapeHtml(e.ipa || "")}</p><div class="mt-1 flex flex-wrap gap-1">${posChipsHtml(e)}</div></div></div>`;
     function lnOptsHtml(opts) {
@@ -7502,18 +7575,30 @@
     function lnA3Play(body) {
       const pcs = [...body.querySelectorAll(".ln-a3-pc")], n = pcs.length, ease = "cubic-bezier(.34,1.56,.64,1)";
       pcs.forEach((el, i) => el.animate([{ transform: `translateX(${(i - (n - 1) / 2) * 30}px)` }, { transform: "none" }], { duration: 420, delay: 500, easing: ease, fill: "backwards" }));
+      body.querySelectorAll(".ln-a3-ms > span").forEach((el, i) => el.animate([{ opacity: 0, transform: "translate(-50%, 6px)" }, { opacity: 1, transform: "translate(-50%, 0)" }], { duration: 280, delay: 920 + i * 70, easing: "ease-out", fill: "backwards" }));
+      const art = n ? body.querySelector(".ln-a3-art") : null;   // mảnh khớp: cả hình nhún nhẹ một nhịp
+      if (art) art.animate([{ transform: "scale(1)" }, { transform: "scale(1.035)" }, { transform: "scale(1)" }], { duration: 220, delay: 900, easing: "ease-out" });
       const eq = body.querySelector("#ln-a3-eq");
       if (eq) eq.animate([{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: 950, easing: "ease-out", fill: "backwards" });
       const t0 = n ? 1250 : 250;
       body.querySelectorAll(".ln-a3-br").forEach((el) => el.animate([{ transform: "scaleX(.2) scaleY(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 480, delay: t0 + el.dataset.k * 220, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
       body.querySelectorAll(".ln-a3-lf").forEach((el) => el.animate([{ transform: "scale(.45)", opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: 0.65 }, { transform: "none", opacity: 1 }], { duration: 420, delay: t0 + 260 + el.dataset.k * 220, easing: "ease-out", fill: "backwards" }));
     }
+    /** v1.26.0 chuyển slide: thẻ học trượt vào từ phải 260 ms khi sang bước/câu mới (vẽ lại cùng bước thì không). Huỷ hiệu ứng cũ trước,
+     *  nên bấm Tiếp liên tục không bị xếp hàng hay chặn nút. Giảm chuyển động: tĩnh. */
+    function lnSlide(g) {
+      const it = g.phase === "A" ? g.steps[g.i] : g.cur, key = g.phase + ":" + (g.phase === "A" ? g.i : g.round + "." + g.qi) + ":" + (it ? it.k + it.id : ""), card = $("learn-panel").firstElementChild;
+      if (g.fxKey === key) return; const first = g.fxKey == null; g.fxKey = key;
+      if (first || !card || !card.animate || reducedMotion()) return;
+      card.getAnimations().forEach((a) => a.cancel());
+      card.animate([{ transform: "translateX(28px)", opacity: 0.3 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.16,1,.3,1)" });
+    }
     function lnNextBtn(label, enabled) { const b = $("ln-next"); b.textContent = label; b.disabled = !enabled; }
     function renderLearn() {
       const s = state.session, g = s.learn; g.ans = false; clearTimeout(g.timer);
       if (g.phase === "A" && g.i >= g.steps.length) { g.phase = "B"; g.round = 0; lnRound(); }
       if (g.phase === "B" && !g.cur) { learnFinish(); return; }
-      lnProgress(s);
+      lnProgress(s); lnSlide(g);
       const body = $("ln-body"), tag = $("ln-tag");
       if (g.phase === "A") {
         const st = g.steps[g.i], e = BY_ID.get(st.id), l = learnOf(e), w = stripParen(e.word);
@@ -7530,7 +7615,7 @@
         } else if (st.k === "a2") {
           tag.textContent = L("Nghĩa và âm", "Meaning and sound");
           body.innerHTML = lnHead(e, true)
-            + (viOwn(e) ? `<p class="text-lg font-medium">${escapeHtml(viOwn(e))}</p>` : `<ul class="space-y-1.5">` + l.vi.map((x) => `<li class="flex items-baseline gap-2"><span class="badge shrink-0" data-variant="secondary">${POS_LABEL[x.pos] || x.pos}</span><span class="text-lg font-medium">${escapeHtml(x.m)}</span></li>`).join("") + `</ul>`)
+            + (viOwn(e) ? `<p class="text-lg font-medium ln-flip">${escapeHtml(viOwn(e))}</p>` : `<ul class="space-y-1.5 ln-flip">` + l.vi.map((x) => `<li class="flex items-baseline gap-2"><span class="badge shrink-0" data-variant="secondary">${POS_LABEL[x.pos] || x.pos}</span><span class="text-lg font-medium">${escapeHtml(x.m)}</span></li>`).join("") + `</ul>`)
             + `<p class="q-sub">${L("Tiếng Anh", "English")}: ${escapeHtml(sensesOf(e).map((x) => x.syn).join("; "))}</p>`
             + `<div class="flex flex-wrap gap-2">${lnSpk(w, L("Nghe", "Listen"))}${lnSpk(w, L("Nghe chậm", "Slow"), 0.7)}</div>`;
           speak(w); g.timer = setTimeout(() => speak(w, { rate: 0.7 }), 1300);
@@ -7571,11 +7656,11 @@
           + lnOptsHtml(g.opts) + `<div id="ln-fb" class="q-fb" aria-live="polite"></div>`;
       } else {
         const b4 = it.k === "b4";
-        body.innerHTML = (b4 ? `<p class="q-ctx">${escapeHtml(t.before)}<span class="ts-blank">&nbsp;</span>${escapeHtml(t.after)}</p><div class="flex flex-wrap gap-2">${lnSpk(e.example, L("Nghe câu", "Play sentence"), 1)}</div>`
+        body.innerHTML = (b4 ? `<p class="q-ctx">${escapeHtml(t.before)}<span class="ts-blank">&nbsp;</span>${escapeHtml(t.after)}</p><div class="flex flex-wrap gap-2">${lnSpk(e.example, L("Nghe câu", "Play sentence"), 1, true)}</div>`
             : `<p class="text-lg font-medium">${escapeHtml(viAll(e))}</p><div class="flex flex-wrap gap-1">${posChipsHtml(e)}</div>`)
           + `<form id="ln-form" class="flex gap-2" autocomplete="off"><input id="ln-input" class="input min-w-0 flex-1" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="${L("Gõ từ", "Type the word")}" /><button class="btn" type="submit">${L("Kiểm tra", "Check")}</button></form>`
           + `<button type="button" class="btn" data-variant="ghost" data-size="sm" id="ln-reveal" disabled>${L("Hiện đáp án", "Show answer")}</button><div id="ln-fb" class="q-fb" aria-live="polite"></div>`;
-        if (b4) speak(e.example, { rate: 1 });
+        if (b4) speak(e.example, { rate: 1, sent: true });
         g.timer = setTimeout(() => { const r = $("ln-reveal"); if (r) r.disabled = false; }, 3000);   // chờ nghĩ 3 giây (spec 8.3)
         setTimeout(() => { const i = $("ln-input"); if (i) i.focus(); }, 50);
       }
@@ -7620,11 +7705,12 @@
       const fb = $("ln-fb"), right = g.phase === "A" || g.cur.k === "b1" ? viMain(e) : g.cur.k === "b3" ? w : (findToken(e.example, e.word) || { token: w }).token;
       if (g.phase === "B") {
         if (!ok) { g.miss.add(e.id); g.q.splice(Math.min(g.q.length, g.qi + 3), 0, { k: g.cur.k, id: e.id }); }   // sai: gặp lại trong vòng này
-        else if (g.cur.k === "b4") speak(e.example, { rate: 1.15 });
+        else if (g.cur.k === "b4") speak(e.example, { rate: 1.15, sent: true });   // nghe lại sau khi trả lời: cố ý nhanh hơn lần đầu (1.15 so với 1), vẫn nghỉ theo dấu câu
         else speak(w);
       } else if (ok) speak(w);
       fb.innerHTML = (ok ? `<p class="gm-ok font-medium">${L("Đúng.", "Correct.")}</p>` : `<p class="gm-bad font-medium">${given === null ? L("Đáp án", "Answer") : L("Chưa đúng. Đáp án", "Not quite. Answer")}: <b>${escapeHtml(right)}</b></p>`)
         + `<p>${escapeHtml(w)} = ${escapeHtml(viAll(e))}</p>` + (g.phase === "B" && !ok ? `<p class="text-muted-foreground">${L("Từ này sẽ quay lại sau vài câu.", "This word comes back in a few questions.")}</p>` : "");
+      if (fb.animate && !reducedMotion()) fb.animate([{ opacity: 0, transform: "perspective(700px) rotateX(-70deg)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });   // thẻ đáp án lật ra (sau khi trả lời)
       const inp = $("ln-input"); if (inp) inp.disabled = true;
       const r = $("ln-reveal"); if (r) r.disabled = true;
       lnNextBtn(L("Tiếp", "Next"), true); $("ln-next").focus();
@@ -7634,6 +7720,7 @@
       const btns = $("ln-body").querySelectorAll("#ln-opts button"), k = g.opts.findIndex((o) => o.ok);
       btns.forEach((b, j) => { b.disabled = true; if (j === k) b.dataset.state = "correct"; else if (j === i && !g.opts[i].skip) b.dataset.state = "wrong"; });
       lnJudge(g.opts[i].ok, g.opts[i].skip ? null : g.opts[i].text, btns[i]);
+      if (!g.opts[i].ok && btns[k] && btns[k].animate && !reducedMotion()) btns[k].animate([{ transform: "scale(1)" }, { transform: "scale(1.03)" }, { transform: "scale(1)" }], { duration: 300, delay: 180, easing: "ease-out" });   // sau khi trả lời: chỉ chỗ đáp án đúng
     }
     function lnType(given) {
       const g = state.session.learn; if (g.ans) return; const e = BY_ID.get(g.cur.id);
@@ -7678,7 +7765,7 @@
     function learnSpeech() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition, g = state.session.learn; if (!SR || g.rec) return;
       const e = BY_ID.get(g.steps[g.i].id), w = stripParen(e.word).toLowerCase(), fb = $("ln-fb");
-      try { speechSynthesis.cancel(); } catch (x) {}
+      ttsStop();
       const rec = new SR(); g.rec = rec; rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 5;
       fb.textContent = L("Đang nghe… đọc to từ này.", "Listening… say the word out loud.");
       const stem = w.split(/\s+/).map((x) => x.slice(0, Math.max(3, x.length - 2)));
@@ -7693,7 +7780,7 @@
     }
     $("learn-panel").addEventListener("click", (ev) => {
       const s = state.session; if (!s || s.mode !== "learn") return;
-      const say = ev.target.closest("[data-say]"); if (say) { speak(say.dataset.say, say.dataset.rate ? { rate: Number(say.dataset.rate) } : undefined); return; }
+      const say = ev.target.closest("[data-say]"); if (say) { speak(say.dataset.say, say.dataset.rate || say.hasAttribute("data-sent") ? { rate: Number(say.dataset.rate) || undefined, sent: say.hasAttribute("data-sent") } : undefined); return; }
       const o = ev.target.closest("#ln-opts button"); if (o) { lnPick(Number(o.dataset.i)); return; }
       if (ev.target.closest("#ln-known")) { lnKnown(); return; }
       if (ev.target.closest("#ln-reveal")) { lnJudge(false, null); return; }
