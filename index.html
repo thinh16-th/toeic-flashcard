@@ -552,6 +552,7 @@
       #ln-opts > :nth-child(2) { animation-delay: 40ms; } #ln-opts > :nth-child(3) { animation-delay: 80ms; } #ln-opts > :nth-child(n+4) { animation-delay: 120ms; }
       #ln-body > .ln-flip { animation: ln-flip .4s cubic-bezier(.2, .8, .2, 1) .12s both; transform-origin: 50% 0; }
     }
+    #learn-panel { overflow-x: clip; }   /* trượt slide không làm trang tràn ngang ở khổ hẹp */
     @keyframes ln-flip { from { opacity: 0; transform: perspective(700px) rotateX(-75deg); } to { opacity: 1; transform: none; } }
     /* A3 Cấu tạo (v1.25): mảnh ghép + cây họ từ, vẽ bằng SVG co theo bề rộng (asset assets/learn/parts|tree) */
     .ln-a3-h { font-size: .8125rem; font-weight: 600; color: var(--muted-foreground); margin-bottom: .35rem; }
@@ -6383,9 +6384,9 @@
       return out;
     }
     /** huỷ câu đang đọc dở (cả nhịp nghỉ đang chờ); thay cho speechSynthesis.cancel() trực tiếp */
-    function ttsStop() { tts.gen = (tts.gen || 0) + 1; clearTimeout(tts.gap); tts.chainGen = -1; tts.cancelAt = Date.now(); try { speechSynthesis.cancel(); } catch (e) {} }
+    function ttsStop() { tts.gen = (tts.gen || 0) + 1; clearTimeout(tts.gap); tts.chainId = 0; tts.cur = null; tts.cancelAt = Date.now(); try { speechSynthesis.cancel(); } catch (e) {} }
     /** chuyển thẻ / thoát phiên: chỉ huỷ khi đang đọc một câu (opts.sent); đọc từ đơn giữ như cũ */
-    function ttsDrop() { if (tts.chainGen != null && tts.chainGen >= 0 && tts.chainGen === tts.gen) ttsStop(); }
+    function ttsDrop() { if (tts.chainId) ttsStop(); }
     function speak(text, opts) {
       if (!text) return;
       if (!("speechSynthesis" in window)) { ui.toast(L("Không phát âm được", "Can't pronounce"), L("Trình duyệt này không hỗ trợ đọc văn bản.", "This browser doesn't support text-to-speech."), "warning"); return; }
@@ -6393,10 +6394,11 @@
       const sent = !!(opts && opts.sent), full = stripParen(text);
       const segs = sent ? ttsSplit(full) : [{ t: full, off: 0, pause: 0 }]; if (!segs.length) return;
       const base = (opts && opts.rate) || Number(st.rate) || 0.95, rate = sent ? ttsSentRate(base) : base;
-      if (!(opts && opts.queue)) { tts.gen = (tts.gen || 0) + 1; clearTimeout(tts.gap); }
+      if (!(opts && opts.queue)) { tts.gen = (tts.gen || 0) + 1; clearTimeout(tts.gap); tts.chainId = 0; }
       const gen = tts.gen; let useVoice = true;
-      if (sent) tts.chainGen = gen;   // câu đang đọc: chuyển thẻ / thoát phiên sẽ dừng (ttsDrop)
-      const finish = () => { if (tts.chainGen === gen) tts.chainGen = -1; if (opts && opts.onend) opts.onend(); };
+      // mỗi lần đọc câu có id riêng (không dùng gen: câu xếp hàng sau từ cùng gen, từ đọc xong không được xoá cờ của câu)
+      const chain = sent ? (tts.chainId = tts.seq = (tts.seq || 0) + 1) : 0;   // câu đang đọc/chờ: chuyển thẻ / thoát phiên sẽ dừng (ttsDrop)
+      const finish = () => { if (chain && tts.chainId === chain) tts.chainId = 0; if (opts && opts.onend) opts.onend(); };
       const say = (useChosen, idx) => {
         if (sent && gen !== tts.gen) return;   // câu đã bị huỷ trong lúc nghỉ / chờ
         const seg = segs[idx];
@@ -6420,6 +6422,7 @@
             finish();
           };
           if (speechSynthesis.paused) speechSynthesis.resume();
+          tts.cur = u;   // giữ tham chiếu: Chrome có thể gom rác utterance và mất onend (chuỗi câu đứng)
           speechSynthesis.speak(u);
           if (idx === 0) { clearTimeout(tts.watch); tts.watch = setTimeout(() => { if (!began && !tts.started && !speechSynthesis.speaking) ttsHint(tts.lastErr); }, 1500); }
         } catch (e) {}
@@ -6953,7 +6956,7 @@
       return VOCAB.map((e) => {
         const s = cardState(e.id);
         return { id: e.id, word: e.word, hf: e.hf, ipa: e.ipa, def: e.def, full: ((e.def_full || "") + " " + ovText(e)).toLowerCase(), posStr: posOf(e).map((p) => POS_LABEL[p] || p).join(" "), tests: e.tests, testsStr: e.tests.join(", "), theme: e.theme,
-          box: s ? s.box : 0, boxStr: s ? String(s.box) : "new", score: s ? s.score || 0 : null, due: s && s.box !== GOLD ? s.due : "", isDue: !!(s && s.box !== GOLD && s.due <= t), lapses: s ? s.lapses : 0 };
+          box: s ? s.box : 0, boxStr: s ? String(s.box) : "new", score: s ? s.score || 0 : null, due: s && s.box !== GOLD ? s.due : "", isDue: !!(s && s.box !== GOLD && s.due <= t && !isHidden(e.id)), lapses: s ? s.lapses : 0 };
       });
     }
 
@@ -7066,7 +7069,7 @@
       const v = $("dlg-card-box").value; const p = state.progress; const prev = cardState(dlgId);
       if (v === "new") { if (prev) delete p.cards[dlgId]; }
       else if (!prev || prev.box !== Number(v)) { const ns = manualCard(prev, Number(v), todayStr()); ns.updated = nowIso(); p.cards[dlgId] = ns; }
-      markDirty(); $("dlg-card").close(); refreshTable(); renderHome();
+      markDirty(); $("dlg-card").close(); refreshTable(); renderHome(); if ($("dlg-jar").open) renderJar();   // mở từ danh sách hũ: vẽ lại danh sách
       ui.toast(L("Đã cập nhật ", "Updated ") + BY_ID.get(dlgId).word, v === "new" ? L("Từ trở về trạng thái chưa học.", "Word reset to not studied.") : L(`Đặt vào ${jarName(Number(v))}, ${JAR_MIN[Number(v)]} điểm nhớ.`, `Set to ${jarName(Number(v))}, ${JAR_MIN[Number(v)]} memory points.`), "success");
     });
 
@@ -7204,13 +7207,18 @@
       if ($("dlg-jar").open) renderJar();
       refreshTable();
     }
+    // đổi câu ví dụ mà ô dịch vẫn là bản dịch câu gốc → làm trống ô dịch (người dùng tự dịch câu mới, hoặc để trống)
+    $("ed-ex").addEventListener("input", () => {
+      const e = BY_ID.get(edId); if (!e) return; const base = edBase(e), norm = (k) => $(k).value.replace(/\s+/g, " ").trim();
+      if (base.exVi && norm("ed-exvi") === base.exVi && norm("ed-ex") !== base.ex) $("ed-exvi").value = "";
+    });
     $("ed-save").addEventListener("click", () => {
       const e = BY_ID.get(edId), p = state.progress; if (!e || !p) return; if (!p.edits) p.edits = {};
       const base = edBase(e), val = (k) => $(k).value.replace(/\s+/g, " ").trim(), r = { t: nowIso() };
       const vi = val("ed-vi"), ex = val("ed-ex"), exVi = val("ed-exvi"), note = val("ed-note");
       if (vi && vi !== base.vi) r.vi = vi.slice(0, ED_MAX.vi);
       if (ex && ex !== base.ex) r.ex = ex.slice(0, ED_MAX.ex);
-      if (exVi && (r.ex || exVi !== base.exVi)) r.exVi = exVi.slice(0, ED_MAX.exVi);
+      if (exVi && exVi !== base.exVi) r.exVi = exVi.slice(0, ED_MAX.exVi);   // còn là bản dịch câu gốc (kể cả khi đã đổi câu) → không lưu, tránh gắn bản dịch sai vào câu mới
       if (note) r.note = note.slice(0, ED_MAX.note);
       const changed = Object.keys(r).length > 1, had = !!ovOf(e);
       $("dlg-edit").close();
@@ -7591,7 +7599,7 @@
       if (g.fxKey === key) return; const first = g.fxKey == null; g.fxKey = key;
       if (first || !card || !card.animate || reducedMotion()) return;
       card.getAnimations().forEach((a) => a.cancel());
-      card.animate([{ transform: "translateX(28px)", opacity: 0.3 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.16,1,.3,1)" });
+      card.animate([{ transform: "translateX(12px)", opacity: 0.3 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.16,1,.3,1)" });
     }
     function lnNextBtn(label, enabled) { const b = $("ln-next"); b.textContent = label; b.disabled = !enabled; }
     function renderLearn() {
@@ -7756,7 +7764,7 @@
       markDirty(); s.idx = s.queue.length;
       $("learn-panel").hidden = true; $("study-actions-learn").hidden = true;
       finishSession();
-      const tom = Object.values(p.cards).filter((c) => c.due === dAdd(t, 1)).length;
+      const tom = Object.entries(p.cards).filter(([id, c]) => c && c.box !== GOLD && c.due === dAdd(t, 1) && !isHidden(id)).length;   // khớp tmrLine: bỏ Hũ vàng + từ đã bỏ khỏi bộ ôn
       $("done-desc").textContent = L(`Học xong ${ui.fmt(s.known + s.forgot)} từ: ${ui.fmt(s.known)} từ không sai lần nào, ${ui.fmt(s.forgot)} từ phải gỡ lại. Sáng mai ôn ${ui.fmt(tom)} từ. Chơi game ngay bây giờ chỉ tính là luyện, điểm nhớ tăng khi bạn nhớ lại sau một giấc ngủ.`,
         `Learned ${ui.fmt(s.known + s.forgot)} words: ${ui.fmt(s.known)} with no mistakes, ${ui.fmt(s.forgot)} needed a second try. ${ui.fmt(tom)} words to review tomorrow morning. Games right now count as practice; memory points grow when you recall after a night's sleep.`);
       const more = learnLeft(s.deckId).length; $("btn-done-more").hidden = !more;
