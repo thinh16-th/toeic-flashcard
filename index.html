@@ -6831,6 +6831,15 @@
         for (const b of mm.boxes) { const ox = Math.max(0, Math.min(x + w, b.x + b.w) - Math.max(x, b.x)), oy = Math.max(0, Math.min(y + h, b.y + b.h) - Math.max(y, b.y)); cost += ox * oy * (b.g === g ? 1 : 0.4); }
         if (cost < bestCost) { bestCost = cost; best = { x, y }; } if (cost === 0) break;
       }
+      if (sc && bestCost > 0) {   // tranh sao (chữ không có khung nên chồng là khó đọc): dò lưới từ trên xuống, hết chỗ thì bỏ từ cũ bị đè
+        const hit = (x, y) => mm.boxes.filter((b) => Math.min(x + w, b.x + b.w) - Math.max(x, b.x) > 24 && Math.min(y + h, b.y + b.h) - Math.max(y, b.y) > 2);   // 24px: lề trong suốt hai bên chữ
+        const x1 = Math.max(8, W - w - 8), y1 = Math.max(8, st.clientHeight - MM_SC_B - h - 8); let few = Infinity;
+        scan: for (let y = 8; y <= y1; y += 6) for (let x = 8; x <= x1; x += 12) {
+          const n = hit(x, y).reduce((s, b) => s + (b.g === g ? 1 : 0.4), 0);
+          if (n < few) { few = n; best = { x, y }; } if (n === 0) break scan;
+        }
+        const drop = hit(best.x, best.y); drop.forEach((b) => b.el.remove()); mm.boxes = mm.boxes.filter((b) => !drop.includes(b));
+      }
       el.style.left = Math.round(best.x) + "px"; el.style.top = Math.round(best.y) + "px";
       mm.boxes.push({ el, x: best.x, y: best.y, w: el.offsetWidth, h: el.offsetHeight, key: it.key, g });   // khung giữ nguyên từ + nghĩa
       while (mm.boxes.length > MM_BOX_MAX) mm.boxes.shift().el.remove();
