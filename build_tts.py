@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-build_tts.py — tạo sẵn mp3 giọng Ava (edge-tts) cho từ, nghĩa, câu ví dụ: assets/tts/<mã>.mp3 + manifest.json.
+build_tts.py — tạo sẵn mp3 giọng Ava (edge-tts) cho từ, nghĩa, câu ví dụ, cụm từ hay đi kèm: assets/tts/<mã>.mp3 + manifest.json.
 
-Đọc khối vocab-data đã nhúng trong index.html (đúng chữ app đang dùng), nên chạy SAU build_vocab.py.
+Đọc khối vocab-data đã nhúng trong index.html (đúng chữ app đang dùng) và cụm từ trong assets/learn.json,
+nên chạy SAU build_vocab.py và build_learn.py.
 Mã file = FNV-1a 32 bit của câu đã chuẩn hoá; tts_key() phải khớp ttsKey() trong index.html.
 Câu đã có mp3 thì bỏ qua: chạy lại chỉ tạo phần thiếu. Từ chưa có mp3, app tự dùng giọng trình duyệt.
 Câu được gửi tới dịch vụ đọc của Microsoft khi tạo file.
@@ -26,6 +27,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HTML = HERE / "index.html"
+LEARN = HERE / "assets" / "learn.json"
 OUT = HERE / "assets" / "tts"
 VOICE = "en-US-AvaNeural"
 WORKERS = 6
@@ -56,17 +58,18 @@ def short_def(text: str) -> str:
     return re.sub(r",?\s+\S*$", "", t[:137]) + "…" if len(t) > 140 else t
 
 
-def texts_of(e: dict) -> list[str]:
-    """Các câu app đọc cho một từ: từ, nghĩa (mọi loại từ, nối "; "), nghĩa chính (đáp án quiz), câu ví dụ."""
+def texts_of(e: dict, learn: dict) -> list[str]:
+    """Các câu app đọc cho một từ: từ, nghĩa (mọi loại từ, nối "; "), nghĩa chính (đáp án quiz), câu ví dụ, cụm từ."""
     senses = [s["syn"] for s in e.get("senses") or []] or [e["def"]]
     raw = [e["word"], "; ".join(senses), short_def(senses[0]), e.get("example") or ""]
+    raw += [c["c"] for c in (learn.get(e["id"]) or {}).get("colloc") or []]
     return [t for t in map(strip_paren, raw) if t]
 
 
-def collect(vocab: list[dict]) -> dict[str, str]:
+def collect(vocab: list[dict], learn: dict) -> dict[str, str]:
     """Gộp câu trùng thành {mã: câu}. Hai câu khác nhau trùng mã thì dừng."""
     out: dict[str, str] = {}
-    for t in FIXED + [t for e in vocab for t in texts_of(e)]:
+    for t in FIXED + [t for e in vocab for t in texts_of(e, learn)]:
         k = tts_key(t)
         if k in out and tts_key(out[k]) == k and out[k].lower().split() != t.lower().split():
             raise SystemExit(f"[LOI] Trùng mã {k}: {out[k]!r} và {t!r}")
@@ -137,7 +140,7 @@ def main() -> int:
     if not m:
         raise SystemExit("[LOI] Không thấy khối vocab-data trong index.html")
     vocab = [e for e in json.loads(m.group(1)) if args.deck == "all" or e.get("hf")]
-    want = collect(vocab)
+    want = collect(vocab, json.loads(LEARN.read_text(encoding="utf-8"))["w"])
     todo = {k: t for k, t in want.items() if not (OUT / f"{k}.mp3").exists()}
     print(f"[TTS] {len(vocab)} từ | {len(want)} câu, {sum(map(len, want.values()))} ký tự | cần tạo {len(todo)}")
     if args.dry_run:

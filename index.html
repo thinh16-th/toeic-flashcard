@@ -2447,7 +2447,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.28.0";
+    const APP_VER = "1.28.1";
     // P4: hiệu ứng dùng chung 2 app (keyframe ring-close, flame-flicker, chest-wobble, lid-spring, badge-stamp…); thiếu file thì chỉ mất chuyển động
     try { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/daily/daily-fx.css?v=" + APP_VER; document.head.appendChild(l); } catch (e) {}
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
@@ -7926,7 +7926,7 @@
     }
     function lnNextBtn(label, enabled) { const b = $("ln-next"); b.textContent = label; b.disabled = !enabled; }
     function renderLearn() {
-      const s = state.session, g = s.learn; g.ans = false; clearTimeout(g.timer);
+      const s = state.session, g = s.learn; g.ans = false; clearTimeout(g.timer); ttsDrop();   // sang bước khác: dừng câu ví dụ đang đọc dở
       if (g.phase === "A" && g.i >= g.steps.length) { g.phase = "B"; g.round = 0; lnRound(); }
       if (g.phase === "B" && !g.cur) { learnFinish(); return; }
       lnProgress(s); lnSlide(g);
@@ -7960,7 +7960,7 @@
           tag.textContent = L("Cụm từ hay đi kèm", "Common phrases");
           body.innerHTML = lnHead(e, false)
             + `<div class="grid gap-2">` + l.colloc.map((c) => `<button type="button" class="ln-col" data-say="${escapeHtml(c.c)}">${ICON_SPK}<span class="min-w-0"><b>${escapeHtml(c.c)}</b><span class="q-sub block">${escapeHtml(c.vi || "")}</span></span></button>`).join("") + `</div>`
-            + (exOf(e) ? `<p class="q-ctx">${highlight(exOf(e), e.word)}</p>` + (exampleVi(e) ? `<p class="q-sub">${escapeHtml(exampleVi(e))}</p>` : "") : "");
+            + (exOf(e) ? `<div class="flex items-start gap-2"><p class="q-ctx min-w-0 flex-1">${highlight(exOf(e), e.word)}</p><button type="button" class="btn shrink-0" data-variant="outline" data-size="icon" data-say="${escapeHtml(exOf(e))}" data-sent aria-label="${L("Đọc câu ví dụ", "Read the example")}">${ICON_SPK}</button></div>` + (exampleVi(e) ? `<p class="q-sub">${escapeHtml(exampleVi(e))}</p>` : "") : "");
           lnNextBtn(L("Tiếp", "Next"), true);
         } else {
           const c = l.colloc && l.colloc[0] ? l.colloc[0].c : "";
