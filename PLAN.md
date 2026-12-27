@@ -127,6 +127,8 @@ Mỗi bước bàn giao file lẻ (không zip), ghi đè cùng tên. Bước 2 v
 
 - v1.2.0 (2026-10-10): `vocab_enrich.json` là lớp hiệu đính nằm giữa tài liệu gốc và app, key = id từ (giữ nguyên để không mất tiến độ). Mỗi từ: `hw` (từ hiển thị, bỏ nhãn "(v.)"), `pos` (n, v, adj, adv, prep, conj, pron, det, phr.v, phr), `senses` (nghĩa tách theo loại từ, tối đa 5 synonym, ≤ 90 ký tự), `topic` (14 topic TOEIC), `ipa_us` (CMUdict, giọng Mỹ). Muốn sửa nghĩa/topic/IPA một từ: sửa file này rồi chạy `build_vocab.py`. Từ mới thêm vào tài liệu mà chưa có trong file sẽ được báo "CHƯA hiệu đính" khi build và hiện theo dữ liệu gốc.
 
+- v1.28.0 (2026-12-27): Nghe hỏi – đáp, nút đọc câu hỏi trong Trắc nghiệm / Gần nghĩa nhất, nút tắt tiếng, mp3 giọng Ava cho bộ hf (`build_tts.py` → `assets/tts/`). Thiết kế: `docs/SPEC-v1.28-nghe-hoi-dap.md`.
+
 ## 7. Chưa làm (đã cân nhắc, để sau)
 
 - Giới hạn thẻ mỗi phiên (gợi ý mục 3 ngày 2026-09-28).

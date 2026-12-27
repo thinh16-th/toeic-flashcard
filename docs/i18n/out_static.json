@@ -205,7 +205,6 @@
  "Chế độ và phím tắt": "Modes and shortcuts",
  "Thẻ lật, Thẻ ngược": "Flashcards, Reverse cards",
  "Space: lật · 1: Quên · 2: Thuộc · U: hoàn tác · vuốt trái/phải": "Space: flip · 1: Forgot · 2: Know it · U: undo · swipe left/right",
- "1–4: chọn · Space: tiếp": "1–4: choose · Space: next",
  "Chọn 1 trong 4 từ rồi gõ từng chữ. Sai chữ đầu: 50% điểm game": "Pick 1 of 4 words, then type it letter by letter. Wrong first letter: 50% game points",
  "Gõ từ vừa nghe. Gợi ý càng nhiều, điểm càng ít": "Type the word you hear. More hints, fewer points",
  "Lái: ← → hoặc A, D. Bắn: chạm thiên thạch hoặc phím 1–3. Space: tạm dừng": "Steer: ← → or A, D. Shoot: tap an asteroid or press 1–3. Space: pause",
@@ -286,5 +285,8 @@
  "Phiên gần đây": "Recent sessions",
  "1–4: chọn · Enter: nộp, tiếp · R: nghe lại": "1–4: choose · Enter: submit, next · R: replay audio",
  "Học trước, chơi sau: từ mới có bài học chỉ vào hũ qua Học từ": "Learn first, play later: new words with a lesson enter the jars only through Learn",
- "Số từ mỗi bài Học từ": "Words per Learn lesson"
+ "Số từ mỗi bài Học từ": "Words per Learn lesson",
+ "1–4: chọn · Space: tiếp · R: đọc câu hỏi": "1–4: choose · Space: next · R: read the question",
+ "Nghe hỏi – đáp": "Listen: Q & A",
+ "Space: dừng, chạy tiếp · ← →: từ trước, từ sau": "Space: pause, resume · ← →: previous, next word"
 }
