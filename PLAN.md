@@ -129,6 +129,8 @@ Mỗi bước bàn giao file lẻ (không zip), ghi đè cùng tên. Bước 2 v
 
 - v1.28.0 (2026-12-27): Nghe hỏi – đáp, nút đọc câu hỏi trong Trắc nghiệm / Gần nghĩa nhất, nút tắt tiếng, mp3 giọng Ava cho bộ hf (`build_tts.py` → `assets/tts/`). Thiết kế: `docs/SPEC-v1.28-nghe-hoi-dap.md`. v1.28.1: nút loa cho câu ví dụ và mp3 Ava cho cụm từ ở màn "Cụm từ hay đi kèm" của Học từ.
 
+- v1.29.0 (2026-12-29): Luyện đề đợt 1, Part 5 và Part 2 mỗi Part 60 câu tự soạn, lời giải, sổ lỗi sai, tiến độ. Thiết kế: `docs/SPEC-v1.29-luyen-de.md`.
+
 ## 7. Chưa làm (đã cân nhắc, để sau)
 
 - Giới hạn thẻ mỗi phiên (gợi ý mục 3 ngày 2026-09-28).

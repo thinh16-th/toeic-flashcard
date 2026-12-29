@@ -1,0 +1,29 @@
+/* Luyện đề v1.29 — chỉ dùng token màu của app nên chạy cả sáng lẫn tối */
+.pr-row { display: grid; grid-template-columns: minmax(0, 1fr) 5rem 5.5rem; align-items: center; gap: .75rem; width: 100%; min-height: 2.75rem; padding: .25rem .5rem; border-radius: var(--radius); text-align: left; font-size: .9375rem; cursor: pointer; }
+.pr-row:hover { background: var(--muted); }
+.pr-row-n { text-align: right; font-size: .8125rem; color: var(--muted-foreground); }
+.pr-meter { height: .4rem; border-radius: 999px; overflow: hidden; background: var(--muted); }
+.pr-row:hover .pr-meter { background: var(--border); }
+.pr-meter i { display: block; height: 100%; border-radius: inherit; background: var(--p04-mint); }
+.pr-wrong { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem .75rem; border-radius: var(--radius); background: color-mix(in oklab, var(--p04-coral) 14%, var(--card)); font-size: .9375rem; }
+.pr-run { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; font-size: .875rem; }
+.pr-q { font-size: 1.25rem; line-height: 1.7; }
+.pr-gap { display: inline-block; min-width: 4.5rem; border-bottom: 2px solid var(--foreground); text-align: center; line-height: 1.3; }
+.pr-gap.is-filled { min-width: 0; padding: 0 .2rem; font-weight: 600; color: var(--status-good); border-color: var(--status-good); }
+.pr-listen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3.5rem; }
+.pr-listen > p { flex: 1 1 14rem; }
+#pr-opts .is-saying { border-color: var(--p04-sky); box-shadow: 0 0 0 1px var(--p04-sky); }
+#pr-opts .is-picked { border-color: var(--p04-sky); box-shadow: 0 0 0 1px var(--p04-sky); background: color-mix(in oklab, var(--p04-sky) 16%, var(--card)); }
+#pr-fb > * + *, .pr-item-b > * + * { margin-top: .75rem; }
+.pr-why { list-style: none; padding: 0; font-size: .9375rem; line-height: 1.6; }
+.pr-why li { padding: .4rem 0; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.pr-why li b { font-weight: 600; }
+.pr-why li.is-right b { color: var(--status-good); }
+.pr-why li.is-wrong b { color: var(--status-critical); }
+.pr-words { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pr-score { display: flex; align-items: center; gap: 1rem; }
+.pr-item { border-bottom: 1px solid var(--border); }
+.pr-item summary { display: flex; gap: .75rem; padding: .7rem 0; cursor: pointer; font-size: .9375rem; list-style: none; }
+.pr-item summary::-webkit-details-marker { display: none; }
+.pr-mark { flex: 0 0 4.25rem; font-weight: 500; }
+.pr-item-b { padding: 0 0 1rem; }

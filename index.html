@@ -889,6 +889,17 @@
         </section>
       </section>
 
+      <!-- custom: practice — Luyện đề v1.29, chữ do JS điền qua L() -->
+      <section id="prc-card" class="card" data-size="sm">
+        <section class="flex flex-wrap items-center gap-4">
+          <div class="min-w-0 flex-1 space-y-1">
+            <h2 class="text-lg font-semibold" id="prc-t"></h2>
+            <p class="text-muted-foreground text-sm" id="prc-d"></p>
+          </div>
+          <button type="button" class="btn w-full sm:w-auto" data-size="lg" id="prc-go"></button>
+        </section>
+      </section>
+
       <section class="space-y-3" aria-labelledby="modes-title">
         <div class="flex items-end justify-between gap-3">
           <h2 class="text-lg font-semibold" id="modes-title">Chế độ</h2>
@@ -1562,6 +1573,19 @@
         </div>
       </div>
     </footer>
+  </main>
+
+  <!-- LUYỆN ĐỀ (v1.29): nội dung do assets/practice/practice.js vẽ -->
+  <main id="scr-prac" class="fixed inset-0 z-40 flex h-dvh flex-col overflow-hidden bg-background safe-t" hidden>
+    <header class="flex h-14 shrink-0 items-center gap-2 px-3">
+      <button class="btn" data-variant="ghost" data-size="icon" type="button" id="pr-back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg></button>
+      <div class="min-w-0 flex-1"><p class="truncate text-sm font-medium" id="pr-title"></p><p class="text-muted-foreground truncate text-xs" data-num id="pr-sub"></p></div>
+      <span class="badge shrink-0" data-variant="secondary" data-num id="pr-clock" hidden></span>
+      <button class="btn mute-btn shrink-0" data-variant="ghost" data-size="icon" type="button"></button>
+    </header>
+    <div class="shrink-0 px-3"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pr-bar" hidden><span style="width:0%"></span></div></div>
+    <div class="min-h-0 flex-1 overflow-y-auto px-3 py-4" id="pr-scroll"><div class="mx-auto max-w-2xl" id="pr-body"></div></div>
+    <footer class="border-border shrink-0 border-t px-3 py-3 safe-b" id="pr-foot" hidden><div class="mx-auto max-w-2xl"><button class="btn w-full" data-size="lg" type="button" id="pr-next"></button></div></footer>
   </main>
 
   <main id="scr-sent" class="fixed inset-0 z-40 flex h-dvh flex-col overflow-hidden bg-background safe-t" hidden>
@@ -2447,7 +2471,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.28.1";
+    const APP_VER = "1.29.0";
     // P4: hiệu ứng dùng chung 2 app (keyframe ring-close, flame-flicker, chest-wobble, lid-spring, badge-stamp…); thiếu file thì chỉ mất chuyển động
     try { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/daily/daily-fx.css?v=" + APP_VER; document.head.appendChild(l); } catch (e) {}
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
@@ -2460,6 +2484,47 @@
     const RETRY_FAST_MS = 20000;
     const USER_RE = /^[a-z0-9_.-]{2,32}$/;
     const LS_PREFIX = "ets-fc:";
+    // <PRAC-CORE> Luyện đề: hàm thuần, không đụng DOM (test: docs/test/prac_core.test.js). Spec: docs/SPEC-v1.29-luyen-de.md
+    // q[id] = { n: số lần làm, k: số lần đúng, w: 1 = đang ở sổ lỗi, s: số lần đúng liên tiếp từ khi vào sổ, t: lần cuối (ISO) }
+    const PRAC_OUT = 2, PRAC_RUNS = 20;
+    function pracNorm(o) {
+      const out = { q: {}, runs: [] }; if (!o || typeof o !== "object" || Array.isArray(o)) return out;
+      const num = (v) => Math.max(0, Math.floor(Number(v) || 0));
+      for (const [id, v] of Object.entries(o.q && typeof o.q === "object" ? o.q : {})) {
+        if (!/^p\d-\d{3,}$/.test(id) || !v || typeof v !== "object" || !num(v.n)) continue;
+        out.q[id] = { n: num(v.n), k: Math.min(num(v.k), num(v.n)), w: v.w ? 1 : 0, s: num(v.s), t: typeof v.t === "string" ? v.t : "" };
+      }
+      const seen = new Map();
+      for (const r of Array.isArray(o.runs) ? o.runs : []) if (r && typeof r.t === "string" && r.t) seen.set(r.t + "|" + num(r.part), { t: r.t, part: num(r.part), mode: r.mode === "timed" ? "timed" : "step", n: num(r.n), k: num(r.k), sec: num(r.sec) });
+      out.runs = [...seen.values()].sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0)).slice(-PRAC_RUNS);
+      return out;
+    }
+    /** một câu trả lời: sai → vào sổ lỗi, đếm lại; đúng PRAC_OUT lần liên tiếp → ra khỏi sổ */
+    function pracRec(prev, ok, t) {
+      const c = prev || { n: 0, k: 0, w: 0, s: 0, t: "" }, r = { n: c.n + 1, k: c.k + (ok ? 1 : 0), w: c.w, s: c.s, t };
+      if (!ok) { r.w = 1; r.s = 0; } else if (r.w) { r.s++; if (r.s >= PRAC_OUT) { r.w = 0; r.s = 0; } }
+      return r;
+    }
+    /** gộp hai máy: từng câu lấy bản t mới hơn (bằng nhau: bản làm nhiều hơn); runs hợp theo t */
+    function pracMerge(a, b) {
+      const x = pracNorm(a), y = pracNorm(b), q = Object.assign({}, x.q);
+      for (const [id, v] of Object.entries(y.q)) { const u = q[id]; if (!u || v.t > u.t || (v.t === u.t && v.n > u.n)) q[id] = v; }
+      return pracNorm({ q, runs: [...x.runs, ...y.runs] });
+    }
+    /** chọn n câu: chưa làm trước, rồi câu làm lâu nhất; opt.tag lọc dạng, opt.wrong chỉ lấy sổ lỗi. Trộn thứ tự bằng rnd */
+    function pracPick(items, q, n, opt, rnd) {
+      const o = opt || {}, r = rnd || Math.random;
+      const pool = items.filter((i) => (!o.tag || i.tag === o.tag) && (!o.wrong || (q[i.id] && q[i.id].w))).map((i) => ({ i, t: q[i.id] ? q[i.id].t || "0" : "", z: r() }));
+      pool.sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : a.z - b.z));
+      return pool.slice(0, n).map((p) => ({ i: p.i, z: r() })).sort((a, b) => a.z - b.z).map((p) => p.i);
+    }
+    /** tổng hợp một nhóm câu: total, done (đã làm), n lượt, k đúng, w (đang ở sổ lỗi) */
+    function pracStats(items, q) {
+      const s = { total: items.length, done: 0, n: 0, k: 0, w: 0 };
+      for (const i of items) { const c = q[i.id]; if (c) { s.done++; s.n += c.n; s.k += c.k; s.w += c.w; } }
+      return s;
+    }
+    // </PRAC-CORE>
     // <MEM-CORE> lõi điểm nhớ: hàm thuần, không đụng DOM (test: docs/test/mem_core.test.js). Spec: docs/SPEC-v1.6-hu-diem-nho.md
     // Hũ = dải điểm: 1 [0,5) · 2 [5,15) · 3 [15,30) · 4 [30,50) · 5 [50,100) · 6 = Hũ vàng (100, khoá)
     const JAR_MIN = [0, 0, 5, 15, 30, 50, 100];
@@ -2684,6 +2749,7 @@
       p.lvlMax = Math.max(1, Number(p.lvlMax) || 1);
       // đợt 2-4 P3: sticker album {vocab id: ngày vào Hũ vàng lần đầu}; rớt hạng vẫn giữ sticker
       if (!p.stickers || typeof p.stickers !== "object" || Array.isArray(p.stickers)) p.stickers = {};
+      p.prac = pracNorm(p.prac);   // v1.29 Luyện đề
       p.edits = edNorm(p.edits); p.hidden = hidNorm(p.hidden);   // v1.26.0 hũ: sửa từ + bỏ khỏi bộ ôn
       p.settings.test = normTest(p.settings.test); p.tests = normTests(p.tests);
       migrateAll(p);
@@ -2754,6 +2820,7 @@
       out.lvlMax = Math.max(Number(a.lvlMax) || 1, Number(b.lvlMax) || 1);
       out.stickers = Object.assign({}, b.stickers || {}, a.stickers || {});   // đợt 2-4 P3: hợp, giữ ngày có sticker sớm nhất
       for (const k of Object.keys(b.stickers || {})) if (a.stickers && a.stickers[k] && b.stickers[k] < a.stickers[k]) out.stickers[k] = b.stickers[k];
+      out.prac = pracMerge(a.prac, b.prac);   // v1.29 Luyện đề: theo từng câu
       out.edits = tMerge(edNorm(a.edits), edNorm(b.edits)); out.hidden = tMerge(hidNorm(a.hidden), hidNorm(b.hidden));   // v1.26.0 hũ: theo từng từ, mốc t mới hơn thắng
       out.equipped = eqNorm(base.equipped || other.equipped);   // đợt 2 P2: lựa chọn trang bị mới hơn thắng (cùng luật với settings)
       const da = a.daily || { date: "", new: 0, reviews: 0 }, db = b.daily || { date: "", new: 0, reviews: 0 };
@@ -3011,7 +3078,7 @@
       if (!["card", "reverse", "quiz"].includes(state.progress.settings.mode)) state.progress.settings.mode = "card";
       renderGameTiles();
       renderHistory();
-      if (!LEARN) learnLoad(); renderLearnCard();
+      if (!LEARN) learnLoad(); renderLearnCard(); pracCard();
       const d = deckById(state.deck); const st = deckStats(state.deck); const sm = deckStats(state.deck, state.progress.settings.mode);
       $("home-date").textContent = new Date().toLocaleDateString(LOCALE, { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
       renderGoal();   // đợt 2 P1: vòng mục tiêu + lửa + rương + cấp (đặt cả #home-streak)
@@ -6696,6 +6763,55 @@
       else if (e.key === "ArrowLeft") lsGo(-1);
       else if (e.key === "ArrowRight") lsGo(1);
     });
+
+    // ================================================================
+    // LUYỆN ĐỀ (v1.29): màn ở assets/practice/practice.js, chỉ tải khi mở. window.FC = cầu nối tới tiến độ, giọng đọc, hũ
+    // ================================================================
+    const pracGet = () => { const p = state.progress; if (!p.prac || !p.prac.q || !p.prac.runs) p.prac = pracNorm(p.prac); return p.prac; };
+    let vocabIx = null;
+    window.FC = {
+      L, ui, esc: escapeHtml, ver: APP_VER, prac: pracGet, pick: pracPick, stats: pracStats, muteHint, stop: () => ttsStop(),
+      /** ghi các câu đã trả lời [{ id, ok }] và (nếu có) kết quả cả lượt */
+      record(ans, run) {
+        const d = pracGet(), t = nowIso();
+        for (const a of ans) d.q[a.id] = pracRec(d.q[a.id], a.ok, t);
+        if (run) { d.runs.push(Object.assign({ t }, run)); d.runs = d.runs.slice(-PRAC_RUNS); }
+        if (ans.length) shTick(ans.length);
+        markDirty();
+      },
+      /** đọc một câu, xong thì gọi end. engine "voice" = giọng trình duyệt */
+      say: (t, engine, end) => speak(t, { engine, onend: end }), hasClip: (t) => clipHas(t),
+      /** từ của bộ thẻ có trong câu mà chưa học */
+      words(text) {
+        if (!vocabIx) { vocabIx = new Map(); for (const e of VOCAB) { const w = stripParen(e.word).toLowerCase(); if (/^[a-z-]{4,}$/.test(w) && !vocabIx.has(w)) vocabIx.set(w, e.id); } }
+        const out = new Map();
+        for (const w of String(text).toLowerCase().match(/[a-z-]{4,}/g) || [])
+          for (const f of [w, w.replace(/s$/, ""), w.replace(/ed$/, ""), w.replace(/d$/, ""), w.replace(/ing$/, ""), w.replace(/ing$/, "e")]) {
+            const id = vocabIx.get(f); if (id) { if (!cardState(id)) out.set(id, stripParen(BY_ID.get(id).word)); break; }
+          }
+        return [...out].map(([id, word]) => ({ id, word }));
+      },
+      addWord(id) { if (!cardState(id)) { const c = manualCard(null, 1, todayStr()); c.updated = nowIso(); state.progress.cards[id] = c; markDirty(); } },
+      exit() { ttsStop(); $("scr-prac").hidden = true; $("shell").hidden = false; show("home"); renderAll(); },
+    };
+    function pracCard() {
+      const n = Object.values(pracGet().q), w = n.filter((c) => c.w).length;
+      $("prc-t").textContent = L("Luyện đề", "TOEIC practice");
+      $("prc-d").textContent = w ? L(`Part 2, Part 5 · ${w} câu trong sổ lỗi`, `Parts 2 and 5 · ${w} in your mistake book`) : n.length ? L(`Part 2, Part 5 · đã làm ${n.length} câu`, `Parts 2 and 5 · ${n.length} questions done`) : "Part 2, Part 5";
+      $("prc-go").textContent = L("Vào luyện", "Start");
+    }
+    let pracLoad = null;
+    function pracOpen() {
+      if (!pracLoad) pracLoad = new Promise((ok, bad) => {
+        const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/practice/practice.css?v=" + APP_VER; document.head.appendChild(l);
+        const s = document.createElement("script"); s.src = "assets/practice/practice.js?v=" + APP_VER; s.onload = ok; s.onerror = bad; document.head.appendChild(s);
+      }).then(() => window.PRAC.load());
+      $("prc-go").disabled = true;
+      pracLoad.then(() => { $("shell").hidden = true; $("scr-prac").hidden = false; window.scrollTo(0, 0); window.PRAC.open(); })
+        .catch(() => { pracLoad = null; ui.toast(L("Chưa tải được câu hỏi", "Couldn't load the questions"), L("Kiểm tra mạng rồi thử lại.", "Check your connection and try again."), "warning"); })
+        .finally(() => { $("prc-go").disabled = false; });
+    }
+    $("prc-go").addEventListener("click", pracOpen);
 
     // ================================================================
     // LOOP TỪ VỰNG: đọc các từ đã tick theo thứ tự. Kiểu "Từ": mỗi từ lặp N giây; kiểu "Từ đồng nghĩa": từ + từng đồng nghĩa, 2 lượt.

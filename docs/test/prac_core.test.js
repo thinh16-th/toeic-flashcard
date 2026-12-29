@@ -1,0 +1,44 @@
+// node docs/test/prac_core.test.js index.html — luật Luyện đề giữa hai mốc <PRAC-CORE>
+const fs = require("fs"), assert = require("assert");
+const m = fs.readFileSync(process.argv[2] || "index.html", "utf8").match(/\/\/ <PRAC-CORE>([\s\S]*?)\/\/ <\/PRAC-CORE>/);
+assert(m, "PRAC-CORE block not found");
+const { pracNorm, pracRec, pracMerge, pracPick, pracStats } = new Function("//" + m[1] + "\nreturn { pracNorm, pracRec, pracMerge, pracPick, pracStats };")();
+let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok -", name); };
+const run = (seq) => seq.reduce((c, ok, i) => pracRec(c, ok, "2026-12-29T10:00:0" + i), null);
+const items = [1, 2, 3, 4].map((i) => ({ id: "p5-00" + i, tag: i < 3 ? "form" : "verb" }));
+
+t("đúng ngay thì không vào sổ lỗi", () => assert.deepStrictEqual(run([true]), { n: 1, k: 1, w: 0, s: 0, t: "2026-12-29T10:00:00" }));
+t("sai thì vào sổ, đúng 1 lần vẫn còn", () => { assert.strictEqual(run([false]).w, 1); const c = run([false, true]); assert.deepStrictEqual([c.w, c.s], [1, 1]); });
+t("đúng 2 lần liên tiếp thì ra sổ", () => { const c = run([false, true, true]); assert.deepStrictEqual([c.w, c.s, c.n, c.k], [0, 0, 3, 2]); });
+t("đúng rồi sai lại thì đếm từ đầu", () => { const c = run([false, true, false, true]); assert.deepStrictEqual([c.w, c.s], [1, 1]); });
+t("pracRec không sửa bản cũ", () => { const a = run([false]); pracRec(a, true, "z"); assert.strictEqual(a.n, 1); });
+t("dữ liệu hỏng hoặc thiếu", () => {
+  for (const v of [undefined, null, 5, [], "x", { q: 1, runs: {} }]) assert.deepStrictEqual(pracNorm(v), { q: {}, runs: [] });
+  assert.deepStrictEqual(pracNorm({ q: { bad: { n: 1 }, "p5-001": { n: 2, k: 9, w: true } } }).q, { "p5-001": { n: 2, k: 2, w: 1, s: 0, t: "" } });
+});
+t("gộp: câu mới hơn thắng, câu riêng mỗi máy đều giữ, đổi chiều không đổi kết quả", () => {
+  const a = { q: { "p5-001": { n: 1, k: 0, w: 1, s: 0, t: "1" }, "p5-002": { n: 1, k: 1, w: 0, s: 0, t: "1" } }, runs: [{ t: "1", part: 5, mode: "step", n: 10, k: 7, sec: 9 }] };
+  const b = { q: { "p5-001": { n: 3, k: 2, w: 0, s: 0, t: "2" } }, runs: [{ t: "2", part: 2, mode: "timed", n: 10, k: 8, sec: 9 }, a.runs[0]] };
+  const r = pracMerge(a, b); assert.strictEqual(r.q["p5-001"].w, 0); assert.ok(r.q["p5-002"]); assert.strictEqual(r.runs.length, 2);
+  assert.deepStrictEqual(pracMerge(b, a).runs, r.runs); assert.deepStrictEqual(pracMerge(b, a).q["p5-001"], r.q["p5-001"]);
+  assert.deepStrictEqual(pracMerge(undefined, a).q, pracNorm(a).q);
+});
+t("giữ 20 lượt mới nhất", () => { const runs = Array.from({ length: 30 }, (_, i) => ({ t: String(100 + i), part: 5 })); const r = pracNorm({ runs }).runs; assert.deepStrictEqual([r.length, r[19].t], [20, "129"]); });
+t("chọn câu: chưa làm trước, rồi câu làm lâu nhất", () => {
+  const q = { "p5-001": { n: 1, k: 1, w: 0, t: "3" }, "p5-002": { n: 1, k: 1, w: 0, t: "1" }, "p5-003": { n: 1, k: 1, w: 0, t: "2" } };
+  assert.deepStrictEqual(pracPick(items, q, 2).map((i) => i.id).sort(), ["p5-002", "p5-004"]);
+});
+t("lọc theo dạng và sổ lỗi", () => {
+  const q = { "p5-002": { n: 1, k: 0, w: 1, t: "1" } };
+  assert.strictEqual(pracPick(items, q, 9, { tag: "verb" }).length, 2); assert.deepStrictEqual(pracPick(items, q, 9, { wrong: true }).map((i) => i.id), ["p5-002"]);
+});
+t("thống kê", () => assert.deepStrictEqual(pracStats(items, { "p5-001": { n: 4, k: 3, w: 1 } }), { total: 4, done: 1, n: 4, k: 3, w: 1 }));
+t("120 câu: đáp án nằm trong danh sách, mã không trùng", () => {
+  for (const [p, o] of [[5, 4], [2, 3]]) { const d = JSON.parse(fs.readFileSync(`assets/practice/part${p}.json`, "utf8")); assert.strictEqual(new Set(d.map((x) => x.id)).size, 60); for (const x of d) assert.ok(x.o.length === o && x.x.length === o && x.o[x.a], x.id); }
+});
+t("index.html không có id trùng nhau", () => {
+  const html = fs.readFileSync(process.argv[2] || "index.html", "utf8").replace(/<script[\s\S]*?<\/script>/g, ""), seen = new Set(), dup = [];
+  for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) { if (seen.has(id)) dup.push(id); seen.add(id); }
+  assert.deepStrictEqual(dup, []);
+});
+console.log(n + " tests passed");
