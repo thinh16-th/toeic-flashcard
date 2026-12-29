@@ -134,6 +134,7 @@ Mỗi bước bàn giao file lẻ (không zip), ghi đè cùng tên. Bước 2 v
 - v1.31.0 (2026-12-29): đợt 3, Part 6 (8 đoạn, 32 câu) và Part 7 (12 bài, 42 câu) tự soạn, màn đọc hai cột. Thiết kế: `docs/SPEC-v1.31-part-6-7.md`.
 - v1.32.0 (2026-12-29): đợt 4, Part 1 (8 tranh tự vẽ), Part 3 (13 hội thoại), Part 4 (10 bài nói) với 6 giọng, Thi thử 200 câu và đề ngắn, thêm 4 bài Part 7. Thiết kế: `docs/SPEC-v1.32-nghe-thi-thu.md`.
 - v1.33.0 (2026-12-29): đợt 5, luyện nhiều dạng, chính tả + shadowing Part 1–4, Đề 1 và Đề 2 cố định không trùng câu. Thiết kế: `docs/SPEC-v1.33-dang-nghe-noi-de-2.md`.
+- v1.34.0 (2026-12-29): Lịch 800, việc mỗi ngày để tích đến 27/02/2027, mặc định tắt. Thiết kế: `docs/SPEC-v1.34-lich-800.md`.
 
 ## 7. Chưa làm (đã cân nhắc, để sau)
 

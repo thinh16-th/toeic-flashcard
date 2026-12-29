@@ -735,6 +735,15 @@
     .mchip.got { border-style: solid; border-color: color-mix(in oklab, var(--primary) 55%, var(--border)); color: var(--foreground); background: color-mix(in oklab, var(--primary) 9%, var(--card)); }
     .mchip[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--primary); }
     @media (prefers-reduced-motion: reduce) { .stk.fresh img { animation: none; } .dmap { transition: none; } }
+    /* v1.34 Lịch 800 */
+    #pln-card .btn { min-height: 2.75rem; }
+    #pln-prev, #pln-next { min-width: 2.75rem; }
+    .pln-row { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; border-top: 1px solid var(--border); }
+    .pln-row label { display: flex; flex: 1 1 auto; align-items: center; gap: .75rem; min-width: 0; min-height: 3.25rem; cursor: pointer; }
+    .pln-row input { flex-shrink: 0; }
+    .pln-name { flex: 1 1 auto; min-width: 0; }
+    .pln-min { flex-shrink: 0; font-size: .875rem; color: var(--muted-foreground); }
+    .pln-row.is-done .pln-name { color: var(--muted-foreground); text-decoration: line-through; }
   </style>
 
   <!-- 4. Theme init TRUOC khi paint de khong flash. -->
@@ -889,6 +898,22 @@
         </section>
       </section>
 
+      <!-- custom: plan — Lịch 800 v1.34, chữ và việc do JS điền -->
+      <section id="pln-card" class="card" data-size="sm" aria-labelledby="pln-t" hidden>
+        <section class="space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0"><h2 class="text-lg font-semibold" id="pln-t"></h2><p class="text-muted-foreground text-sm" id="pln-d"></p></div>
+            <div class="flex items-center gap-1">
+              <button type="button" class="btn" data-variant="ghost" id="pln-prev"><span aria-hidden="true">←</span></button>
+              <button type="button" class="btn" data-variant="ghost" id="pln-now"></button>
+              <button type="button" class="btn" data-variant="ghost" id="pln-next"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <ul id="pln-list"></ul>
+          <div class="flex items-center justify-between gap-2"><p class="text-sm font-medium" id="pln-sum" aria-live="polite"></p><button type="button" class="btn" data-variant="ghost" data-size="sm" id="pln-off"></button></div>
+        </section>
+      </section>
+
       <!-- custom: practice — Luyện đề v1.29, chữ do JS điền qua L() -->
       <section id="prc-card" class="card" data-size="sm">
         <section class="flex flex-wrap items-center gap-4">
@@ -896,6 +921,7 @@
             <h2 class="text-lg font-semibold" id="prc-t"></h2>
             <p class="text-muted-foreground text-sm" id="prc-d"></p>
           </div>
+          <button type="button" class="btn w-full sm:w-auto" data-variant="outline" data-size="lg" id="pln-on" hidden></button>
           <button type="button" class="btn w-full sm:w-auto" data-size="lg" id="prc-go"></button>
         </section>
       </section>
@@ -2471,7 +2497,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.33.0";
+    const APP_VER = "1.34.0";
     // P4: hiệu ứng dùng chung 2 app (keyframe ring-close, flame-flicker, chest-wobble, lid-spring, badge-stamp…); thiếu file thì chỉ mất chuyển động
     try { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/daily/daily-fx.css?v=" + APP_VER; document.head.appendChild(l); } catch (e) {}
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
@@ -2574,6 +2600,52 @@
       return s;
     }
     // </PRAC-CORE>
+    // <PLAN-CORE> Lịch 800 điểm 29/12/2026 → 27/02/2027: hàm thuần (test: docs/test/plan_core.test.js). Spec: docs/SPEC-v1.34-lich-800.md
+    // p.plan = { on: {v, t}, "2026-12-30.rev": {v, t} } — v 1 = bật / đã tích; gộp hai máy bằng tMerge
+    const PLAN_FROM = "2026-12-29", PLAN_EXAM = "2027-02-27", PLAN_MON = "2026-12-28";
+    // mỗi tuần: vi/en = trọng tâm, d = 7 ngày từ thứ Hai. pN = luyện Part N, weak = Part yếu, wrong = câu sai, mock = thi thử, fix = chữa đề; số = chặng
+    const PLAN_WEEKS = [
+      { vi: "Làm quen, tìm Part yếu", en: "Warm up, find weak parts", d: [[], ["setup"], ["p1", 1], ["p2", 2], ["p5"], ["mock"], ["fix"]], m: ["đề đầu vào", "placement test"] },
+      { vi: "Part 1, 2, 5", en: "Parts 1, 2, 5", d: [["p1", 3], ["p2", 4], ["p5", 5], ["p5", 6], ["p2"], ["ets"], ["fix"]] },
+      { vi: "Part 2, 5, 6", en: "Parts 2, 5, 6", d: [["p2", 7], ["p5", 8], ["p6", 9], ["p5", 10], ["p6"], ["mock"], ["fix"]] },
+      { vi: "Part 3, Part 7 đoạn đơn", en: "Part 3, Part 7 single texts", d: [["p3", 11], ["p7", 12], ["p3", 13], ["p7", 14], ["p3"], ["mock"], ["fix"]], m: ["mốc 650+", "goal 650+"] },
+      { vi: "Part 4, Part 7 đoạn đôi, ba", en: "Part 4, Part 7 multiple texts", d: [["p4", 15], ["p7", 16], ["p4", 17], ["p7", 18], ["p4"], ["mock"], ["fix"]] },
+      { vi: "Tết, học nhẹ", en: "Tet, light week", d: [["bbc", 19], ["bbc", 20], ["bbc"], ["bbc"], ["bbc"], ["bbc"], ["bbc"]] },
+      { vi: "Hai Part yếu nhất", en: "Your two weakest parts", d: [["weak", 21], ["weak", 22], ["weak", 23], ["weak", 24], ["weak"], ["mock"], ["fix"]], m: ["mốc 730+", "goal 730+"] },
+      { vi: "Tốc độ và sức bền", en: "Speed and stamina", d: [["weak", 25], ["weak", 26], ["mock"], ["fix"], ["weak"], ["mock"], ["fix"]], m: ["mốc 780+", "goal 780+"] },
+      { vi: "Ôn câu sai, giữ sức", en: "Review mistakes, rest", d: [["wrong"], ["mock"], ["fix"], ["wrong"], ["bag"], ["exam"]], m: ["đề cuối", "last mock"] },
+    ];
+    const planGap = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
+    /** việc của một ngày: { week, vi, en, left, tasks: [{ k, vi, en, min, go }] }; ngoài lịch → null. go: màn trong app hoặc link */
+    function planDay(date) {
+      if (date < PLAN_FROM || date > PLAN_EXAM) return null;
+      const n = planGap(PLAN_MON, date), wd = n % 7, w = Math.floor(n / 7), W = PLAN_WEEKS[w], [main, stage] = W.d[wd], tasks = [];
+      const add = (k, vi, en, min, go) => tasks.push({ k, vi, en, min, go: go || "" });
+      const TOO = "https://tooich.com/toeic", rev = (min) => add("rev", "Ôn thẻ đến hạn", "Review due cards", min, "study");
+      const road = () => { if (stage) add("stage", `Chặng ${stage}`, `Stage ${stage}`, 15, "road"); };
+      const why = (min) => add("why", "Ghi lý do từng câu sai", "Note why each answer was wrong", min);
+      const mark = W.m ? [` · ${W.m[0]}`, ` · ${W.m[1]}`] : ["", ""];
+      if (main === "exam") add("exam", "Đi thi", "Exam day", 0);
+      else if (main === "bag") { rev(15); add("bag", "Soạn giấy tờ, xem đường đi, ngủ sớm", "Pack your ID, check the route, sleep early", 0); }
+      else if (main === "setup") { add("reg", "Xem lịch và đăng ký thi", "Check dates and register", 15, "https://online.iigvietnam.com"); add("acc", "Đăng nhập Tooich", "Sign in to Tooich", 5, TOO); rev(20); }
+      else if (main === "mock" || main === "ets") { rev(10); add("mock", (main === "ets" ? "Đề mẫu ETS" : "Thi thử trên Tooich") + mark[0], (main === "ets" ? "ETS sample test" : "Mock test on Tooich") + mark[1], 120, main === "ets" ? "https://www.ets.org/toeic/test-takers/listening-reading/prepare/sample-test.html" : TOO); }
+      else if (main === "fix") { rev(15); add("fix", "Chữa đề, xem lại câu sai", "Go over the mock test", 90, TOO); }
+      else if (main === "bbc") { rev(20); road(); add("bbc", "Nghe BBC 6 Minute English", "Listen to BBC 6 Minute English", 15, "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english"); }
+      else {
+        rev(stage ? 10 : 25); road();
+        if (wd === 4) add("ear", "Daily Dictation", "Daily Dictation", 25, "https://dailydictation.com");
+        else add("ear", wd % 2 ? "Shadowing" : "Chép chính tả", wd % 2 ? "Shadowing" : "Dictation", 25, "talk");
+        const part = main[0] === "p" ? main[1] : "";
+        add("part", part ? `Part ${part} trên Tooich` : main === "weak" ? "Part yếu nhất trên Tooich" : "Làm lại câu sai trên Tooich", part ? `Part ${part} on Tooich` : main === "weak" ? "Weakest part on Tooich" : "Redo mistakes on Tooich", 50, TOO); why(20);
+      }
+      return { week: w + 1, vi: W.vi, en: W.en, left: planGap(date, PLAN_EXAM), tasks };
+    }
+    function planNorm(o) {
+      const out = {}; if (!o || typeof o !== "object" || Array.isArray(o)) return out;
+      for (const [k, v] of Object.entries(o)) if (/^(on|\d{4}-\d\d-\d\d\.[a-z]+)$/.test(k) && v && typeof v === "object") out[k] = { v: v.v ? 1 : 0, t: typeof v.t === "string" ? v.t : "" };
+      return out;
+    }
+    // </PLAN-CORE>
     // <MEM-CORE> lõi điểm nhớ: hàm thuần, không đụng DOM (test: docs/test/mem_core.test.js). Spec: docs/SPEC-v1.6-hu-diem-nho.md
     // Hũ = dải điểm: 1 [0,5) · 2 [5,15) · 3 [15,30) · 4 [30,50) · 5 [50,100) · 6 = Hũ vàng (100, khoá)
     const JAR_MIN = [0, 0, 5, 15, 30, 50, 100];
@@ -2799,6 +2871,7 @@
       // đợt 2-4 P3: sticker album {vocab id: ngày vào Hũ vàng lần đầu}; rớt hạng vẫn giữ sticker
       if (!p.stickers || typeof p.stickers !== "object" || Array.isArray(p.stickers)) p.stickers = {};
       p.prac = pracNorm(p.prac);   // v1.29 Luyện đề
+      p.plan = planNorm(p.plan);   // v1.34 Lịch 800
       p.edits = edNorm(p.edits); p.hidden = hidNorm(p.hidden);   // v1.26.0 hũ: sửa từ + bỏ khỏi bộ ôn
       p.settings.test = normTest(p.settings.test); p.tests = normTests(p.tests);
       migrateAll(p);
@@ -2869,6 +2942,7 @@
       out.lvlMax = Math.max(Number(a.lvlMax) || 1, Number(b.lvlMax) || 1);
       out.stickers = Object.assign({}, b.stickers || {}, a.stickers || {});   // đợt 2-4 P3: hợp, giữ ngày có sticker sớm nhất
       for (const k of Object.keys(b.stickers || {})) if (a.stickers && a.stickers[k] && b.stickers[k] < a.stickers[k]) out.stickers[k] = b.stickers[k];
+      out.plan = tMerge(planNorm(a.plan), planNorm(b.plan));   // v1.34 Lịch 800: theo từng việc
       out.prac = pracMerge(a.prac, b.prac);   // v1.29 Luyện đề: theo từng câu
       out.edits = tMerge(edNorm(a.edits), edNorm(b.edits)); out.hidden = tMerge(hidNorm(a.hidden), hidNorm(b.hidden));   // v1.26.0 hũ: theo từng từ, mốc t mới hơn thắng
       out.equipped = eqNorm(base.equipped || other.equipped);   // đợt 2 P2: lựa chọn trang bị mới hơn thắng (cùng luật với settings)
@@ -3127,7 +3201,7 @@
       if (!["card", "reverse", "quiz"].includes(state.progress.settings.mode)) state.progress.settings.mode = "card";
       renderGameTiles();
       renderHistory();
-      if (!LEARN) learnLoad(); renderLearnCard(); pracCard();
+      if (!LEARN) learnLoad(); renderLearnCard(); pracCard(); planCard();
       const d = deckById(state.deck); const st = deckStats(state.deck); const sm = deckStats(state.deck, state.progress.settings.mode);
       $("home-date").textContent = new Date().toLocaleDateString(LOCALE, { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
       renderGoal();   // đợt 2 P1: vòng mục tiêu + lửa + rương + cấp (đặt cả #home-streak)
@@ -6879,6 +6953,47 @@
         .finally(() => { $("prc-go").disabled = false; });
     }
     $("prc-go").addEventListener("click", () => pracOpen("road"));
+
+    // LỊCH 800 (v1.34): việc mỗi ngày để tích; mặc định tắt, bật ở thẻ Luyện TOEIC
+    let planAt = null;   // ngày đang xem, null = hôm nay
+    const planGet = () => (state.progress.plan = state.progress.plan || {});
+    const planSet = (k, v) => { planGet()[k] = { v: v ? 1 : 0, t: nowIso() }; markDirty(); };
+    const planToday = () => { const t = todayStr(); return t < PLAN_FROM ? PLAN_FROM : t; };
+    function planCard() {
+      const P = planGet(), today = planToday(), live = today <= PLAN_EXAM, on = live && !!(P.on && P.on.v);
+      $("pln-on").hidden = !live || on; $("pln-on").textContent = L("Lịch 800 điểm", "800-point plan");
+      $("pln-card").hidden = !on; if (!on) return;
+      const at = planAt || today, day = planDay(at), left = planGap(today, PLAN_EXAM), done = day.tasks.filter((x) => P[at + "." + x.k] && P[at + "." + x.k].v).length;
+      $("pln-t").textContent = left ? L(`Lịch 800 · còn ${left} ngày`, `800 plan · ${left} day${left === 1 ? "" : "s"} left`) : L("Lịch 800 · hôm nay thi", "800 plan · exam today");
+      $("pln-d").textContent = L(`Tuần ${day.week}: ${day.vi}`, `Week ${day.week}: ${day.en}`);
+      $("pln-now").textContent = at === today ? L("Hôm nay", "Today") : new Date(at + "T00:00:00").toLocaleDateString(LOCALE, { weekday: "short", day: "2-digit", month: "2-digit" });
+      $("pln-now").title = L("Về hôm nay", "Back to today");
+      $("pln-prev").disabled = at <= PLAN_FROM; $("pln-next").disabled = at >= PLAN_EXAM;
+      $("pln-prev").setAttribute("aria-label", L("Ngày trước", "Previous day")); $("pln-next").setAttribute("aria-label", L("Ngày sau", "Next day"));
+      $("pln-list").innerHTML = day.tasks.map((x) => {
+        const ok = !!(P[at + "." + x.k] && P[at + "." + x.k].v), name = escapeHtml(L(x.vi, x.en)), open = L("Mở", "Open");
+        const go = !x.go ? "" : /^https/.test(x.go) ? `<a class="btn" data-variant="outline" href="${x.go}" target="_blank" rel="noopener" aria-label="${open} ${name}">${open}</a>` : `<button type="button" class="btn" data-variant="outline" data-plan-go="${x.go}" aria-label="${open} ${name}">${open}</button>`;
+        return `<li class="pln-row${ok ? " is-done" : ""}"><label><input type="checkbox" class="input" data-plan="${x.k}"${ok ? " checked" : ""}><span class="pln-name">${name}</span>${x.min ? `<span class="pln-min">${x.min} ${L("phút", "min")}</span>` : ""}</label>${go}</li>`;
+      }).join("");
+      $("pln-sum").textContent = done === day.tasks.length ? L("Xong hết", "All done") : L(`Xong ${done}/${day.tasks.length}`, `${done}/${day.tasks.length} done`);
+      $("pln-off").textContent = L("Ẩn lịch", "Hide plan");
+    }
+    const planMove = (n) => { planAt = addDays(planAt || planToday(), n); if (planAt === planToday()) planAt = null; planCard(); };
+    $("pln-prev").addEventListener("click", () => planMove(-1)); $("pln-next").addEventListener("click", () => planMove(1));
+    $("pln-now").addEventListener("click", () => { planAt = null; planCard(); });
+    $("pln-on").addEventListener("click", () => { planSet("on", 1); planAt = null; planCard(); $("pln-card").scrollIntoView({ block: "center" }); });
+    $("pln-off").addEventListener("click", () => { planSet("on", 0); planCard(); });
+    $("pln-list").addEventListener("change", (e) => {
+      const k = e.target.dataset.plan; if (!k) return;
+      planSet((planAt || planToday()) + "." + k, e.target.checked); planCard();
+      const b = $("pln-list").querySelector(`[data-plan="${k}"]`); if (b) b.focus({ preventScroll: true });
+    });
+    $("pln-list").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-plan-go]"); if (!b) return;
+      if (b.dataset.planGo !== "study") pracOpen(b.dataset.planGo);
+      else if ($("btn-study").hidden) ui.toast(L("Hết thẻ đến hạn", "No cards due"), L("Tích xong việc này được rồi.", "You can tick this one off."));
+      else $("btn-study").click();
+    });
 
     // ================================================================
     // LOOP TỪ VỰNG: đọc các từ đã tick theo thứ tự. Kiểu "Từ": mỗi từ lặp N giây; kiểu "Từ đồng nghĩa": từ + từng đồng nghĩa, 2 lượt.
