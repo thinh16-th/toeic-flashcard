@@ -68,6 +68,16 @@
 .pr-vi > p, .pr-vi .pr-vi > p { margin: 0 0 .6rem; line-height: 1.65; }
 #pr-setvi .pr-words { margin-top: .75rem; }
 @media (min-width: 900px) {
-  .pr-set { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
-  .pr-pass { position: sticky; top: 0; max-height: calc(100dvh - 11rem); overflow-y: auto; }
+  .is-wide .pr-set { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .is-wide .pr-pass { position: sticky; top: 0; max-height: calc(100dvh - 11rem); overflow-y: auto; }
 }
+/* v1.32: tranh, lời thoại, thi thử */
+.pr-img { display: block; width: 100%; height: auto; max-height: 46dvh; object-fit: contain; border-radius: var(--radius); }
+.pr-line { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: .5rem; width: 100%; padding: .55rem .4rem; border-radius: var(--radius); text-align: left; line-height: 1.55; cursor: pointer; }
+.pr-line:hover, .pr-line.is-saying { background: var(--muted); }
+.pr-line span > span { display: block; }
+.pr-who { font-size: .875rem; font-weight: 600; color: var(--muted-foreground); padding-top: .1rem; }
+div.pr-row { cursor: default; }
+div.pr-row:hover { background: none; }
+@media (max-width: 480px) { .pr-tabs { gap: 1rem; } .pr-row { grid-template-columns: minmax(0, 1fr) 3.5rem 5rem; } }
+.pr-qs > #pr-setvi { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }

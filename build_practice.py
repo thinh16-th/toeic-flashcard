@@ -21,8 +21,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC, OUT = HERE / "practice_src", HERE / "assets" / "practice"
-TAGS = {6: {"form", "verb", "prep", "conj", "pron", "vocab", "sent"}, 7: {"main", "detail", "infer", "near", "cross"}, 5: {"form", "verb", "prep", "conj", "pron", "vocab"}, 2: {"who", "when", "why", "yesno", "tag", "state"}}
-N_OPT = {5: 4, 6: 4, 7: 4, 2: 3}
+TAGS = {1: {"person", "thing"}, 3: {"main", "detail", "infer", "next", "graph"}, 4: {"main", "detail", "infer", "next", "graph"}, 6: {"form", "verb", "prep", "conj", "pron", "vocab", "sent"}, 7: {"main", "detail", "infer", "near", "cross"}, 5: {"form", "verb", "prep", "conj", "pron", "vocab"}, 2: {"who", "when", "why", "yesno", "tag", "state"}}
+N_OPT = {1: 4, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4, 2: 3}
+# Giọng đọc Part 3, 4: Mỹ (A), Anh (B), Úc (U); F = nữ, M = nam
+VOICES = {"AF": "en-US-AvaNeural", "AM": "en-US-AndrewNeural", "BF": "en-GB-HollieNeural", "BM": "en-GB-OliverNeural",
+          "UF": "en-AU-NatashaNeural", "UM": "en-AU-WilliamMultilingualNeural"}
 
 
 def order(part: int, i: int) -> list[int]:
@@ -72,11 +75,32 @@ def build(part: int) -> tuple[list[dict], list[str]]:
     return out, errs
 
 
+def build_part1() -> tuple[list[dict], list[str]]:
+    """Part 1: tranh + 4 câu mô tả. x của đáp án đúng = mô tả tranh."""
+    out, errs = [], []
+    for i, (img, opts, tag, scene, ovi, bad) in enumerate(json.loads((SRC / "part1.json").read_text(encoding="utf-8"))):
+        qid = f"p1-{i + 1:03d}"
+        if tag not in TAGS[1] or len({o.lower() for o in opts}) != 4 or len(ovi) != 4 or len(bad) != 3 or not (OUT / "p1" / img).exists():
+            errs.append(f"{qid}: câu lỗi hoặc thiếu tranh {img}")
+            continue
+        o = order(1, i)
+        out.append({"id": qid, "tag": tag, "img": img, "q": "", "vi": "", "o": [opts[k] for k in o], "ov": [ovi[k] for k in o], "a": o.index(0),
+                    "x": [scene if k == 0 else bad[k - 1] for k in o]})
+    return out, errs
+
+
 def build_sets(part: int) -> tuple[list[dict], list[str]]:
-    """Part 6 / 7: bài đọc kèm câu hỏi. Mã câu = số bài × 10 + số câu (p6-032 = bài 3 câu 2)."""
+    """Part 3, 4 (lời thoại) và Part 6, 7 (bài đọc) kèm câu hỏi. Mã câu = số bài × 10 + số câu (p6-032 = bài 3 câu 2)."""
     out, errs, k = [], [], 0
     for si, s in enumerate(json.loads((SRC / f"part{part}.json").read_text(encoding="utf-8"))):
         name, items = f"part{part} bài {si + 1}", []
+        audio = part in (3, 4)
+        if audio:
+            if {ln[0] for ln in s["lines"]} != set(s["voices"]) or not set(s["voices"].values()) <= VOICES.keys() or any(len(ln) != 3 or not all(ln) for ln in s["lines"]):
+                errs.append(f"{name}: lời thoại hoặc giọng đọc sai")
+            if any(i[0] == "graph" for i in s["items"]) != ("graphic" in s):
+                errs.append(f"{name}: câu nhìn bảng và bảng không đi cùng nhau")
+            s["docs"], s["vi"] = s.get("graphic", []), [ln[2] for ln in s["lines"]]
         text = json.dumps(s["docs"], ensure_ascii=False)
         gaps = re.findall(r"\[\[(\d)\]\]", text)
         if gaps != ([str(i + 1) for i in range(len(s["items"]))] if part == 6 else []):
@@ -92,7 +116,8 @@ def build_sets(part: int) -> tuple[list[dict], list[str]]:
             o = order(part, k)
             k += 1
             items.append({"id": qid, "tag": tag, "n": i + 1, "q": q, "vi": vi, "o": [opts[j] for j in o], "a": o.index(0), "x": [why if j == 0 else bad[j - 1] for j in o]})
-        out.append({"title": s["title"], "docs": s["docs"], "vi": s["vi"], "items": items})
+        extra = {"lines": [[ln[0], VOICES[s["voices"][ln[0]]], ln[1], ln[2]] for ln in s["lines"]]} if audio else {"vi": s["vi"]}
+        out.append({"title": s["title"], "docs": s["docs"], **extra, "items": items})
     return out, errs
 
 
@@ -141,7 +166,10 @@ def main() -> int:
         errs += e
         print(f"[PART {part}] {len(built[part])} câu | vị trí đáp án {dict(sorted(Counter(x['a'] for x in built[part]).items()))}"
               f" | dạng {dict(Counter(x['tag'] for x in built[part]))}")
-    for part in (6, 7):
+    built[1], e = build_part1()
+    errs += e
+    print(f"[PART 1] {len(built[1])} tranh")
+    for part in (3, 4, 6, 7):
         built[part], e = build_sets(part)
         errs += e
         flat = [i for s in built[part] for i in s["items"]]

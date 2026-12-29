@@ -1,0 +1,97 @@
+[
+{"title":"Voice mail from a dentist","voices":{"W":"BF"},"lines":[
+["W","Hello, this message is for Mr. Tran. This is Elena calling from Dr. Moss's dental office.","Xin chào, tin nhắn này gửi ông Trần. Tôi là Elena gọi từ phòng nha của bác sĩ Moss."],
+["W","I'm calling about your appointment on Wednesday at nine. Unfortunately, Dr. Moss will be at a conference that day.","Tôi gọi về lịch hẹn của ông lúc chín giờ thứ Tư. Rất tiếc hôm đó bác sĩ Moss dự hội nghị."],
+["W","We could see you on Thursday afternoon or first thing on Friday.","Chúng tôi có thể khám cho ông vào chiều thứ Năm hoặc đầu giờ sáng thứ Sáu."],
+["W","Please call us back by five today to let us know which you prefer. Thank you, and we're sorry for the trouble.","Vui lòng gọi lại trước năm giờ hôm nay để cho biết ông chọn lúc nào. Cảm ơn và xin lỗi vì sự phiền phức này."]],
+"items":[["main","What is the purpose of the message?",["To reschedule a visit","To confirm a payment","To describe a treatment","To announce a new office"],"Mục đích của tin nhắn là gì?","Bác sĩ bận nên phải đổi lịch hẹn.",["Không nhắc đến thanh toán.","Không nói về điều trị.","Không nhắc đến phòng khám mới."]],
+["detail","Why is Dr. Moss unavailable on Wednesday?",["She is attending a conference.","She is on vacation.","She is moving.","She is training staff."],"Vì sao bác sĩ Moss bận vào thứ Tư?","Bác sĩ dự hội nghị.",["Không nhắc đến kỳ nghỉ.","Không nhắc đến chuyển chỗ.","Không nhắc đến đào tạo."]],
+["next","What is Mr. Tran asked to do?",["Return a call","Arrive early","Send an e-mail","Bring a form"],"Ông Trần được yêu cầu làm gì?","Gọi lại trước năm giờ.",["Không yêu cầu đến sớm.","Yêu cầu gọi điện, không phải email.","Không nhắc đến mẫu đơn."]]]},
+
+{"title":"Store announcement","voices":{"M":"AM"},"lines":[
+["M","Attention, Fairway Market shoppers. The store will close in thirty minutes.","Quý khách của siêu thị Fairway xin chú ý. Cửa hàng sẽ đóng cửa sau ba mươi phút."],
+["M","Before you go, stop by our bakery counter. All bread baked today is now half price.","Trước khi về, mời quý khách ghé quầy bánh. Mọi loại bánh mì nướng hôm nay đang giảm nửa giá."],
+["M","Please note that the north exit is locked for repairs. Use the doors near the pharmacy instead.","Xin lưu ý cửa ra phía bắc đang khóa để sửa. Vui lòng dùng cửa gần quầy thuốc."],
+["M","We open again tomorrow at seven. Thank you for shopping with us, and have a safe trip home.","Ngày mai chúng tôi mở cửa lúc bảy giờ. Cảm ơn quý khách, chúc quý khách về nhà an toàn."]],
+"items":[["infer","Where is the announcement being made?",["In a supermarket","In a pharmacy","In a train station","In a bakery school"],"Thông báo được phát ở đâu?","Có quầy bánh, quầy thuốc và khách mua sắm.",["Quầy thuốc chỉ là một góc trong cửa hàng.","Không nhắc đến tàu.","Quầy bánh chỉ là một phần của cửa hàng."]],
+["detail","What is being offered at a discount?",["Bread","Medicine","Fruit","Coffee"],"Món nào đang giảm giá?","Bánh mì nướng hôm nay giảm nửa giá.",["Quầy thuốc chỉ để chỉ đường.","Không nhắc đến trái cây.","Không nhắc đến cà phê."]],
+["detail","What does the speaker say about the north exit?",["It cannot be used.","It is close to the bakery.","It opens at seven.","It has new doors."],"Người nói cho biết gì về cửa phía bắc?","Cửa đang khóa để sửa.",["Không nói gần quầy bánh.","Bảy giờ là giờ mở cửa hàng.","Đang sửa, chưa có cửa mới."]]]},
+
+{"title":"Factory tour","voices":{"W":"AF"},"graphic":[{"type":"Tour map","head":[],"body":[[["Stop","Area"],["1","Sorting room"],["2","Roasting hall"],["3","Tasting lab"],["4","Packing line"]]]}],"lines":[
+["W","Welcome to Larkspur Coffee. I'm Joanne, and I'll be showing you around this morning.","Chào mừng đến với Larkspur Coffee. Tôi là Joanne, sáng nay tôi sẽ dẫn các bạn tham quan."],
+["W","We'll normally visit four areas, but the roasting hall is being cleaned today, so we'll skip it.","Bình thường chúng ta đi bốn khu, nhưng hôm nay phòng rang đang được vệ sinh nên sẽ bỏ qua."],
+["W","Because the floors can be slippery, please keep your shoe covers on at all times.","Vì sàn có thể trơn, vui lòng luôn mang bọc giày."],
+["W","At the end, you'll each get a bag of our newest blend to take home.","Cuối buổi, mỗi người sẽ được tặng một túi cà phê pha trộn mới nhất để mang về."],
+["W","Now, if everyone is ready, let's start with the sorting room.","Nào, nếu mọi người đã sẵn sàng, chúng ta bắt đầu từ phòng phân loại."]],
+"items":[["graph","Look at the graphic. Which stop will the group miss?",["Stop 2","Stop 1","Stop 3","Stop 4"],"Nhìn bảng. Nhóm sẽ bỏ qua điểm dừng nào?","Phòng rang (Roasting hall) là điểm số 2.",["Đây là phòng phân loại, nơi bắt đầu.","Đây là phòng nếm thử.","Đây là dây chuyền đóng gói."]],
+["detail","What are the listeners told to do?",["Wear shoe covers","Turn off their phones","Stay in pairs","Wash their hands"],"Người nghe được yêu cầu làm gì?","Luôn mang bọc giày vì sàn trơn.",["Không nhắc đến điện thoại.","Không nhắc đến đi theo cặp.","Không nhắc đến rửa tay."]],
+["detail","What will the listeners receive?",["Some coffee","A map","A discount card","A photograph"],"Người nghe sẽ được nhận gì?","Một túi cà phê mới.",["Không nói tặng bản đồ.","Không nhắc đến thẻ giảm giá.","Không nhắc đến ảnh."]]]},
+
+{"title":"Traffic report","voices":{"M":"UM"},"lines":[
+["M","Good morning, this is Kel Barton with your seven thirty traffic update.","Chào buổi sáng, tôi là Kel Barton với bản tin giao thông lúc bảy giờ rưỡi."],
+["M","The Eastgate Bridge is down to one lane because of a stalled truck. Expect delays of about twenty minutes.","Cầu Eastgate chỉ còn một làn do một xe tải chết máy. Dự kiến chậm khoảng hai mươi phút."],
+["M","If you're heading downtown, take River Road instead. It's moving well.","Nếu bạn vào trung tâm, hãy đi đường River Road. Đường đó đang thông thoáng."],
+["M","And a reminder: the city marathon is this Sunday, so many streets will be closed until two.","Xin nhắc: giải chạy marathon thành phố diễn ra Chủ nhật này, nhiều đường sẽ đóng đến hai giờ."],
+["M","Stay tuned. Tara has the weather right after this song.","Đừng chuyển kênh. Tara sẽ báo thời tiết ngay sau bài hát này."]],
+"items":[["detail","What has caused a delay?",["A vehicle has broken down.","A bridge is being painted.","A road is flooded.","A race is taking place."],"Nguyên nhân gây chậm trễ là gì?","Một xe tải chết máy trên cầu.",["Không nhắc đến sơn cầu.","Không nhắc đến ngập.","Giải chạy diễn ra Chủ nhật."]],
+["detail","What does the speaker recommend?",["Using a different road","Taking the train","Leaving after two","Staying at home"],"Người nói khuyên điều gì?","Đi River Road thay vì qua cầu.",["Không nhắc đến tàu.","Hai giờ là giờ mở lại đường hôm Chủ nhật.","Không khuyên ở nhà."]],
+["next","What will listeners hear next?",["Music","A weather report","An interview","An advertisement"],"Người nghe sẽ nghe gì tiếp theo?","Có một bài hát trước, sau đó mới đến thời tiết.",["Thời tiết phát sau bài hát.","Không nhắc đến phỏng vấn.","Không nhắc đến quảng cáo."]]]},
+
+{"title":"Staff meeting","voices":{"W":"UF"},"lines":[
+["W","Thanks for coming, everyone. I'll keep this short.","Cảm ơn mọi người đã đến. Tôi sẽ nói ngắn gọn."],
+["W","As you know, customers have complained about waiting too long on the phone.","Như các bạn biết, khách hàng phàn nàn vì phải chờ điện thoại quá lâu."],
+["W","Starting Monday, we're trying something new. Callers can leave their number, and we'll call them back within an hour.","Từ thứ Hai, chúng ta thử cách mới. Người gọi có thể để lại số và chúng ta sẽ gọi lại trong vòng một tiếng."],
+["W","I know that some of you are worried about the extra work. Two more people are joining the team next week.","Tôi biết vài bạn lo việc sẽ nhiều thêm. Tuần sau có thêm hai người vào nhóm."],
+["W","Marcus is going to hand out a guide to the new system. Please read it before you leave today.","Marcus sẽ phát tài liệu hướng dẫn hệ thống mới. Vui lòng đọc trước khi về hôm nay."]],
+"items":[["detail","What problem does the speaker mention?",["Long waiting times","Low sales","Broken telephones","Late deliveries"],"Người nói nhắc đến vấn đề gì?","Khách phải chờ điện thoại quá lâu.",["Không nhắc đến doanh số.","Điện thoại không hỏng.","Không nhắc đến giao hàng."]],
+["infer","Why does the speaker say, \"Two more people are joining the team next week\"?",["To reassure the listeners","To introduce a guest","To cancel a plan","To request a larger office"],"Vì sao người nói bảo \"Two more people are joining the team next week\"?","Trấn an những người lo việc nhiều thêm.",["Hai người mới chưa có mặt.","Kế hoạch vẫn tiếp tục.","Không nhắc đến văn phòng."]],
+["next","What are the listeners asked to do today?",["Read a guide","Call some customers","Meet new employees","Write a report"],"Hôm nay người nghe được yêu cầu làm gì?","Đọc tài liệu hướng dẫn trước khi về.",["Cách gọi lại bắt đầu từ thứ Hai.","Người mới đến tuần sau.","Không nhắc đến báo cáo."]]]},
+
+{"title":"Podcast introduction","voices":{"M":"BM"},"lines":[
+["M","Welcome back to Small Shop Stories, the podcast about people who run their own businesses.","Chào mừng trở lại với Small Shop Stories, podcast về những người tự kinh doanh."],
+["M","My guest today is Ingrid Vale. Ten years ago, she was an accountant who repaired clocks as a hobby.","Khách mời hôm nay là Ingrid Vale. Mười năm trước, cô là kế toán và sửa đồng hồ như một thú vui."],
+["M","Now she has three workshops and teaches the craft to teenagers every summer.","Giờ cô có ba xưởng và mỗi mùa hè dạy nghề cho thanh thiếu niên."],
+["M","We'll talk about the mistake that nearly closed her first shop.","Chúng tôi sẽ nói về sai lầm suýt khiến cửa hàng đầu tiên của cô đóng cửa."],
+["M","If you have a question for Ingrid, post it on our website, and we'll answer a few at the end.","Nếu bạn có câu hỏi cho Ingrid, hãy đăng lên trang web, chúng tôi sẽ trả lời vài câu ở cuối."]],
+"items":[["main","What is the podcast about?",["Small businesses","Summer travel","Famous museums","School subjects"],"Podcast nói về điều gì?","Về những người tự kinh doanh.",["Mùa hè chỉ là lúc cô ấy dạy.","Không nhắc đến bảo tàng.","Không nói về môn học."]],
+["detail","What did Ms. Vale do ten years ago?",["She worked as an accountant.","She taught teenagers.","She opened a third workshop.","She hosted a podcast."],"Mười năm trước cô Vale làm gì?","Cô ấy là kế toán.",["Đó là việc hiện nay.","Đó là chuyện sau này.","Cô ấy là khách mời."]],
+["next","How can listeners ask a question?",["By using a website","By calling the studio","By sending a letter","By visiting a shop"],"Người nghe đặt câu hỏi bằng cách nào?","Đăng câu hỏi lên trang web.",["Không nhắc đến gọi điện.","Không nhắc đến gửi thư.","Không nhắc đến ghé cửa hàng."]]]},
+
+{"title":"Boarding announcement","voices":{"W":"AF"},"lines":[
+["W","Good evening, passengers on Flight 208 to Lisbon. We have a change to announce.","Chào buổi tối quý khách chuyến bay 208 đi Lisbon. Chúng tôi có một thay đổi cần thông báo."],
+["W","Your flight will now leave from gate fifteen, not gate nine.","Chuyến bay của quý khách sẽ khởi hành từ cổng mười lăm, không phải cổng chín."],
+["W","The departure time has not changed, so please walk there now. It takes about ten minutes.","Giờ bay không đổi, nên xin quý khách đi đến đó ngay. Mất khoảng mười phút."],
+["W","The flight is full tonight. If you have a large carry-on bag, our staff will be glad to check it at no cost.","Chuyến bay tối nay kín chỗ. Nếu quý khách có túi xách tay lớn, nhân viên sẽ ký gửi miễn phí."]],
+"items":[["main","What has changed?",["The gate","The destination","The departure time","The flight number"],"Điều gì đã thay đổi?","Từ cổng chín sang cổng mười lăm.",["Vẫn đi Lisbon.","Giờ bay không đổi.","Vẫn là chuyến 208."]],
+["next","What are listeners asked to do immediately?",["Go to another area","Show their passports","Choose a seat","Order a meal"],"Người nghe được yêu cầu làm gì ngay?","Đi bộ đến cổng mới.",["Không nhắc đến hộ chiếu.","Không nhắc đến chọn chỗ.","Không nhắc đến suất ăn."]],
+["detail","What is offered for free?",["Checking a bag","A seat upgrade","A hot drink","Internet access"],"Điều gì được miễn phí?","Ký gửi túi xách tay lớn.",["Chuyến bay đã kín chỗ.","Không nhắc đến đồ uống.","Không nhắc đến mạng."]]]},
+
+{"title":"Workshop schedule","voices":{"M":"AM"},"graphic":[{"type":"Afternoon program","head":[],"body":[[["Time","Speaker"],["1:00","Olga Stein"],["2:00","Devon Hart"],["3:00","Mina Sato"],["4:00","Paul Reyes"]]]}],"lines":[
+["M","I hope you all enjoyed lunch. Before we continue, I have two announcements.","Hy vọng các bạn đã có bữa trưa ngon miệng. Trước khi tiếp tục, tôi có hai thông báo."],
+["M","First, Mina Sato's train is late, so she and Paul Reyes will trade times.","Thứ nhất, tàu của Mina Sato bị trễ, nên cô ấy và Paul Reyes sẽ đổi giờ cho nhau."],
+["M","Second, the talk on package design has become so popular that we're moving it to the main hall.","Thứ hai, bài nói về thiết kế bao bì được quan tâm quá nên chúng tôi chuyển sang hội trường chính."],
+["M","Please remember to fill out the comment card on your chair. We read every one of them when we plan next year's event.","Xin nhớ điền thẻ góp ý trên ghế. Chúng tôi đọc tất cả khi lên kế hoạch cho sự kiện năm sau."]],
+"items":[["graph","Look at the graphic. When will Mina Sato speak?",["At 4:00","At 1:00","At 2:00","At 3:00"],"Nhìn bảng. Mina Sato sẽ nói lúc mấy giờ?","Cô ấy đổi giờ với Paul Reyes, người nói lúc 4:00.",["Đây là giờ của Olga Stein.","Đây là giờ của Devon Hart.","Đây là giờ ban đầu của cô ấy."]],
+["detail","Why was a talk moved to the main hall?",["Many people want to attend.","A room is too warm.","A screen is broken.","The hall is closer."],"Vì sao một bài nói được chuyển sang hội trường chính?","Bài nói được rất nhiều người quan tâm.",["Không nhắc đến nhiệt độ.","Không nhắc đến màn hình.","Không nhắc đến khoảng cách."]],
+["next","What are listeners encouraged to do?",["Give feedback","Buy a book","Change seats","Take photographs"],"Người nghe được khuyến khích làm gì?","Điền thẻ góp ý.",["Không nhắc đến sách.","Ghế chỉ là nơi để thẻ.","Không nhắc đến chụp ảnh."]]]},
+
+{"title":"Library recording","voices":{"W":"BF"},"lines":[
+["W","You have reached the Penrose Town Library. We are closed today for the public holiday.","Bạn đang gọi đến Thư viện thị trấn Penrose. Hôm nay chúng tôi nghỉ lễ."],
+["W","Books that were due today may be returned tomorrow without a fine.","Sách đến hạn hôm nay có thể trả vào ngày mai mà không bị phạt."],
+["W","To renew an item, press one. To reserve a study room, press two.","Để gia hạn, bấm phím một. Để đặt phòng học, bấm phím hai."],
+["W","Our spring book sale begins on Saturday. We are still looking for volunteers to help set up tables.","Hội bán sách mùa xuân bắt đầu vào thứ Bảy. Chúng tôi vẫn cần tình nguyện viên giúp kê bàn."],
+["W","If you are interested, please stay on the line and leave your name.","Nếu bạn quan tâm, vui lòng giữ máy và để lại tên."]],
+"items":[["detail","Why is the library closed?",["It is a holiday.","It is being painted.","It is hosting a sale.","It has no electricity."],"Vì sao thư viện đóng cửa?","Hôm nay là ngày nghỉ lễ.",["Không nhắc đến sơn.","Hội bán sách bắt đầu thứ Bảy.","Không nhắc đến mất điện."]],
+["detail","What does the speaker say about books due today?",["No fine will be charged.","They must be mailed.","They cannot be renewed.","They will be sold."],"Người nói cho biết gì về sách đến hạn hôm nay?","Trả ngày mai không bị phạt.",["Không nhắc đến gửi bưu điện.","Có thể gia hạn bằng phím một.","Sách bán là chuyện khác."]],
+["next","Why should some listeners stay on the line?",["To volunteer","To report a lost card","To speak with a doctor","To order a table"],"Vì sao một số người nghe nên giữ máy?","Để lại tên làm tình nguyện viên.",["Không nhắc đến mất thẻ.","Không liên quan đến bác sĩ.","Bàn là để tình nguyện viên kê."]]]},
+
+{"title":"Product launch","voices":{"M":"UM"},"lines":[
+["M","Good afternoon. On behalf of Tidewell, I'm proud to show you our new travel backpack, the Drift.","Xin chào. Thay mặt Tidewell, tôi tự hào giới thiệu ba lô du lịch mới của chúng tôi, chiếc Drift."],
+["M","We asked two hundred travelers what annoyed them most. The answer was wet clothes.","Chúng tôi hỏi hai trăm người hay đi du lịch điều gì làm họ khó chịu nhất. Câu trả lời là quần áo ướt."],
+["M","So the Drift has a separate waterproof pocket that keeps everything else dry.","Vì vậy Drift có một ngăn chống nước riêng giúp mọi thứ khác luôn khô."],
+["M","It will be in stores on May first, but everyone in this room can order one today.","Sản phẩm có mặt ở cửa hàng từ ngày một tháng Năm, nhưng mọi người trong phòng này có thể đặt ngay hôm nay."],
+["M","Now, Bea will come around with samples. Go ahead, open them up and try them on.","Bây giờ Bea sẽ mang hàng mẫu đến. Mời các bạn mở ra và đeo thử."]],
+"items":[["detail","What did the company learn from travelers?",["They dislike wet clothing.","They want lower prices.","They prefer small bags.","They travel mostly by train."],"Công ty biết được gì từ người đi du lịch?","Điều khó chịu nhất là quần áo ướt.",["Không nhắc đến giá.","Không nhắc đến cỡ túi.","Không nhắc đến tàu."]],
+["detail","What is special about the backpack?",["It has a waterproof pocket.","It charges a phone.","It folds flat.","It has wheels."],"Chiếc ba lô có gì đặc biệt?","Có ngăn chống nước riêng.",["Không nhắc đến sạc điện thoại.","Không nhắc đến gấp phẳng.","Không nhắc đến bánh xe."]],
+["next","What will happen next?",["Samples will be passed around.","A video will be shown.","Orders will be shipped.","A winner will be named."],"Điều gì sẽ diễn ra tiếp theo?","Bea mang hàng mẫu đến cho mọi người thử.",["Không nhắc đến video.","Hôm nay chỉ nhận đặt hàng.","Không có cuộc thi."]]]}
+]

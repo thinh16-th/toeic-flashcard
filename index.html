@@ -1585,7 +1585,7 @@
     </header>
     <div class="shrink-0 px-3"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pr-bar" hidden><span style="width:0%"></span></div></div>
     <div class="min-h-0 flex-1 overflow-y-auto px-3 py-4" id="pr-scroll"><div class="mx-auto max-w-2xl" id="pr-body"></div></div>
-    <footer class="border-border shrink-0 border-t px-3 py-3 safe-b" id="pr-foot" hidden><div class="mx-auto max-w-2xl"><button class="btn w-full" data-size="lg" type="button" id="pr-next"></button></div></footer>
+    <footer class="border-border shrink-0 border-t px-3 py-3 safe-b" id="pr-foot" hidden><div class="mx-auto flex max-w-2xl gap-2"><button class="btn" data-variant="outline" data-size="lg" type="button" id="pr-prev" hidden></button><button class="btn min-w-0 flex-1" data-size="lg" type="button" id="pr-next"></button></div></footer>
   </main>
 
   <main id="scr-sent" class="fixed inset-0 z-40 flex h-dvh flex-col overflow-hidden bg-background safe-t" hidden>
@@ -2471,7 +2471,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.31.0";
+    const APP_VER = "1.32.0";
     // P4: hiệu ứng dùng chung 2 app (keyframe ring-close, flame-flicker, chest-wobble, lid-spring, badge-stamp…); thiếu file thì chỉ mất chuyển động
     try { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/daily/daily-fx.css?v=" + APP_VER; document.head.appendChild(l); } catch (e) {}
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
@@ -2518,10 +2518,10 @@
     const roadKey = (n, k) => (k === "g" ? "g" : "s") + String(n).padStart(2, "0") + (k === "g" ? "" : k);
     /** ghi điểm, chỉ giữ mức cao nhất; bằng nhau giữ lần đạt sớm hơn */
     function roadMark(road, k, s, t) { const c = road[k]; if (!c || s > c.s || (s === c.s && t < c.t)) road[k] = { s, t }; return road; }
-    /** việc giữa của chặng n (từ 1): chặng lẻ 1…23 là ngữ pháp bài 1…12, còn lại luyện Part 5 → 2 → 6 → 7 xoay vòng */
+    /** việc giữa của chặng n (từ 1): chặng lẻ 1…23 là ngữ pháp bài 1…12, còn lại luyện Part 5 → 2 → 3 → 6 → 4 → 7 xoay vòng */
     function roadMid(n) {
       if (n % 2 && n < ROAD_G * 2) return { g: (n + 1) / 2, key: roadKey((n + 1) / 2, "g") };
-      const k = n <= ROAD_G * 2 ? n / 2 : n - ROAD_G; return { part: [5, 2, 6, 7][(k - 1) % 4], key: roadKey(n, "m") };
+      const k = n <= ROAD_G * 2 ? n / 2 : n - ROAD_G; return { part: [5, 2, 3, 6, 4, 7][(k - 1) % 6], key: roadKey(n, "m") };
     }
     /** tình trạng chặng n: words = mã từ, has(id) = đã học. Luyện đề chỉ cần làm xong, ngữ pháp và kiểm tra cần ROAD_PASS */
     function roadStage(n, words, has, road) {
@@ -6525,7 +6525,8 @@
     const clip = { set: new Set(), au: null, run: 0, used: false, ready: false };   // một thẻ audio dùng lại: iPhone chỉ cho phát tiếp thẻ đã được chạm mở khoá
     fetch("assets/tts/manifest.json?v=" + APP_VER).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.clips) clip.set = new Set(j.clips); }).catch(() => {});
     const clipOn = () => !state.progress || state.progress.settings.clip !== false;
-    const clipHas = (t) => clipOn() && clip.set.has(ttsKey(stripParen(t)));
+    const TTS_MAIN = "en-US-AvaNeural", clipKey = (t, as) => ttsKey(as && as !== TTS_MAIN ? as + "|" + t : t);   // v1.32: opts.as = giọng riêng của từng người (hội thoại)
+    const clipHas = (t, as) => clipOn() && clip.set.has(clipKey(stripParen(t), as));
     const clipEl = () => clip.au || (clip.au = new Audio());
     function clipStop() { clip.run++; if (clip.au && !clip.au.paused) clip.au.pause(); }
     function clipPlay(key, rate, end, fail) {
@@ -6649,10 +6650,10 @@
         if (o.onstart) o.onstart(); tts.mt = setTimeout(job.end, 400 + full.length * 65 / rate); return;
       }
       // giọng chọn riêng hoặc cần mốc từng từ (màn Ngữ điệu): mp3 không đáp ứng được
-      if (o.engine === "voice" || "voice" in o || o.onboundary || !clipHas(full)) { voice(); return; }
+      if (o.engine === "voice" || "voice" in o || o.onboundary || !clipHas(full, o.as)) { voice(); return; }
       if (!o.queue) voiceCancel();   // cả câu đang nghỉ giữa hai đoạn
       if (o.sent) tts.chainId = tts.seq = (tts.seq || 0) + 1;
-      clipPlay(ttsKey(full), rate, job.end, voice);
+      clipPlay(clipKey(full, o.as), rate, job.end, voice);
       if (o.onstart) o.onstart();
     }
     /** đọc nối nhiều phần [{ t, sent }] bằng MỘT loại giọng: thiếu mp3 của bất kỳ phần nào thì cả lượt dùng giọng trình duyệt */
@@ -6824,7 +6825,7 @@
         markDirty();
       },
       /** đọc một câu, xong thì gọi end. engine "voice" = giọng trình duyệt */
-      say: (t, engine, end) => speak(t, { engine, onend: end }), hasClip: (t) => clipHas(t),
+      say: (t, engine, end, as) => speak(t, { engine, as, onend: end }), hasClip: (t, as) => clipHas(t, as), user: () => state.user,
       /** từ của bộ thẻ có trong câu mà chưa học */
       words(text) {
         if (!vocabIx) { vocabIx = new Map(); for (const e of VOCAB) { const w = stripParen(e.word).toLowerCase(); if (/^[a-z-]{4,}$/.test(w) && !vocabIx.has(w)) vocabIx.set(w, e.id); } }
@@ -6841,7 +6842,7 @@
     function pracCard() {
       const n = Object.values(pracGet().q), w = n.filter((c) => c.w).length;
       $("prc-t").textContent = L("Luyện TOEIC", "TOEIC practice");
-      $("prc-d").textContent = w ? L(`Lộ trình 26 chặng · ngữ pháp · luyện đề · ${w} câu trong sổ lỗi`, `26-stage path · grammar · practice · ${w} in your mistake book`) : L("Lộ trình 26 chặng · ngữ pháp · luyện đề", "26-stage path · grammar · practice");
+      $("prc-d").textContent = w ? L(`Lộ trình · ngữ pháp · 7 Part · thi thử · ${w} câu trong sổ lỗi`, `Path · grammar · 7 parts · mock test · ${w} in your mistake book`) : L("Lộ trình · ngữ pháp · 7 Part · thi thử", "Path · grammar · 7 parts · mock test");
       $("prc-go").textContent = L("Vào luyện", "Start");
     }
     let pracLoad = null;

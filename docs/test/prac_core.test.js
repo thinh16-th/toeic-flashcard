@@ -44,10 +44,10 @@ t("road: giữ điểm cao nhất, bỏ khoá lạ", () => {
   const r = roadMark(roadMark(roadMark({}, "s01t", 60, "1"), "s01t", 90, "2"), "s01t", 70, "3"); assert.deepStrictEqual(r.s01t, { s: 90, t: "2" });
   assert.deepStrictEqual(pracNorm({ road: { x: { s: 1 }, s1t: { s: 1 }, s02m: { s: 999 }, g03: null } }).road, { s02m: { s: 100, t: "" } });
 });
-t("26 chặng: đủ 12 bài ngữ pháp mỗi bài một lần, 14 lượt luyện chia cho 4 Part, khoá không trùng", () => {
+t("26 chặng: đủ 12 bài ngữ pháp mỗi bài một lần, 14 lượt luyện chia cho 6 Part, khoá không trùng", () => {
   const m = Array.from({ length: 26 }, (_, i) => roadMid(i + 1));
   assert.deepStrictEqual(m.filter((x) => x.g).map((x) => x.g), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-  assert.deepStrictEqual([...[5, 2, 6, 7].map((p) => m.filter((x) => x.part === p).length), new Set(m.map((x) => x.key)).size], [4, 4, 3, 3, 26]);
+  assert.deepStrictEqual([...[5, 2, 3, 6, 4, 7].map((p) => m.filter((x) => x.part === p).length), new Set(m.map((x) => x.key)).size], [3, 3, 2, 2, 2, 2, 26]);
 });
 t("chặng xong khi đủ 3 việc; ngữ pháp và kiểm tra cần 80%", () => {
   const all = () => true, st = (n, road, has = all) => roadStage(n, ["a", "b"], has, road);
@@ -63,11 +63,18 @@ t("chọn bài đọc: đủ số câu, bài chưa làm trước, giữ thứ t�
   assert.deepStrictEqual(pracPickSets(sets, q, 9, { wrong: true }).map((x) => x.items.map((i) => i.id)), [["p6-011"]]);
   assert.strictEqual(pracPickSets(sets, q, 9, { tag: "sent" }).length, 2); assert.deepStrictEqual(pracPickSets(sets, {}, 9, { wrong: true }), []);
 });
-t("Part 6, 7: mã câu hợp lệ với sổ tiến độ, không trùng", () => {
-  for (const [p, sets, n] of [[6, 8, 32], [7, 12, 42]]) {
+t("Part 3, 4, 6, 7: mã câu hợp lệ với sổ tiến độ, không trùng", () => {
+  for (const [p, sets, n] of [[3, 13, 39], [4, 10, 30], [6, 8, 32], [7, 16, 54]]) {
     const d = JSON.parse(fs.readFileSync(`assets/practice/part${p}.json`, "utf8")), it = d.flatMap((s) => s.items); assert.deepStrictEqual([d.length, it.length], [sets, n]);
     const q = {}; for (const x of it) { q[x.id] = { n: 1, k: 1 }; assert.ok(x.o.length === 4 && x.x.length === 4 && x.o[x.a], x.id); } assert.strictEqual(Object.keys(pracNorm({ q }).q).length, n);
   }
+});
+t("mọi câu nghe đều có mp3 đúng giọng", () => {
+  const key = (t) => { let h = 0x811c9dc5; for (const b of Buffer.from(t.normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase())) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
+  const have = new Set(JSON.parse(fs.readFileSync("assets/tts/manifest.json", "utf8")).clips), rd = (p) => JSON.parse(fs.readFileSync(`assets/practice/part${p}.json`, "utf8")), miss = [];
+  for (const t of ["A", "B", "C", "D", ...[1, 2].flatMap((p) => rd(p).flatMap((x) => [x.q, ...x.o]))]) if (t && !have.has(key(t))) miss.push(t);
+  for (const [, v, t] of [3, 4].flatMap((p) => rd(p).flatMap((s) => s.lines))) if (!have.has(key(v === "en-US-AvaNeural" ? t : v + "|" + t))) miss.push(v + "|" + t);
+  assert.deepStrictEqual(miss, []);
 });
 t("index.html không có id trùng nhau", () => {
   const html = fs.readFileSync(process.argv[2] || "index.html", "utf8").replace(/<script[\s\S]*?<\/script>/g, ""), seen = new Set(), dup = [];

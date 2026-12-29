@@ -3,7 +3,7 @@
 build_tts.py — tạo sẵn mp3 giọng Ava (edge-tts) cho từ, nghĩa, câu ví dụ, cụm từ hay đi kèm: assets/tts/<mã>.mp3 + manifest.json.
 
 Đọc khối vocab-data đã nhúng trong index.html (đúng chữ app đang dùng) và cụm từ trong assets/learn.json,
-nên chạy SAU build_vocab.py, build_learn.py và build_practice.py (câu nghe Luyện đề Part 2).
+nên chạy SAU build_vocab.py, build_learn.py và build_practice.py (câu nghe Luyện đề Part 1–4).
 Mã file = FNV-1a 32 bit của câu đã chuẩn hoá; tts_key() phải khớp ttsKey() trong index.html.
 Câu đã có mp3 thì bỏ qua: chạy lại chỉ tạo phần thiếu. Từ chưa có mp3, app tự dùng giọng trình duyệt.
 Câu được gửi tới dịch vụ đọc của Microsoft khi tạo file.
@@ -29,7 +29,8 @@ HERE = Path(__file__).resolve().parent
 HTML = HERE / "index.html"
 LEARN = HERE / "assets" / "learn.json"
 OUT = HERE / "assets" / "tts"
-PART2 = HERE / "assets" / "practice" / "part2.json"
+PRAC = HERE / "assets" / "practice"
+VOICED: dict[str, str] = {}  # mã → giọng, cho câu không đọc bằng VOICE (hội thoại Part 3, 4)
 VOICE = "en-US-AvaNeural"
 WORKERS = 6
 MAX_TRIES = 5  # dịch vụ edge-tts hay đóng kết nối tạm thời
@@ -68,9 +69,21 @@ def texts_of(e: dict, learn: dict) -> list[str]:
 
 
 def practice_texts() -> list[str]:
-    """Câu nghe của Luyện đề Part 2 (câu hỏi, lựa chọn, chữ A/B/C). Chạy sau build_practice.py."""
-    items = json.loads(PART2.read_text(encoding="utf-8")) if PART2.exists() else []
-    return ["A", "B", "C"] + [strip_paren(t) for x in items for t in [x["q"], *x["o"]]]
+    """Câu nghe của Luyện đề Part 1, 2 (câu hỏi, lựa chọn, chữ A–D). Chạy sau build_practice.py."""
+    items = [x for p in (1, 2) for x in json.loads((PRAC / f"part{p}.json").read_text(encoding="utf-8"))]
+    return ["A", "B", "C", "D"] + [strip_paren(t) for x in items for t in [x["q"], *x["o"]] if t]
+
+
+def voiced_texts() -> dict[str, str]:
+    """Lời thoại Part 3, 4 theo giọng từng người. Mã = tts_key("giọng|câu"); giọng Ava dùng mã thường (khớp speak({as}) trong index.html)."""
+    out = {}
+    for p in (3, 4):
+        for s in json.loads((PRAC / f"part{p}.json").read_text(encoding="utf-8")):
+            for _, voice, text, _ in s["lines"]:
+                k = tts_key(text if voice == VOICE else f"{voice}|{text}")
+                out[k] = text
+                VOICED[k] = voice
+    return out
 
 
 def collect(vocab: list[dict], learn: dict) -> dict[str, str]:
@@ -81,7 +94,7 @@ def collect(vocab: list[dict], learn: dict) -> dict[str, str]:
         if k in out and tts_key(out[k]) == k and out[k].lower().split() != t.lower().split():
             raise SystemExit(f"[LOI] Trùng mã {k}: {out[k]!r} và {t!r}")
         out.setdefault(k, t)
-    return out
+    return {**voiced_texts(), **out}
 
 
 def trim(path: Path) -> None:
@@ -116,7 +129,7 @@ async def synth(todo: dict[str, str]) -> list[str]:
         async with sem:
             for attempt in range(1, MAX_TRIES + 1):
                 try:
-                    await edge_tts.Communicate(text, VOICE).save(str(part))
+                    await edge_tts.Communicate(text, VOICED.get(key, VOICE)).save(str(part))
                     raw = part.with_suffix(".raw.mp3")
                     part.replace(raw)
                     await asyncio.to_thread(trim, raw)
