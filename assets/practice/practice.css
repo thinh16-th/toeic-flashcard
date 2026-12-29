@@ -93,3 +93,8 @@ div.pr-row:hover { background: none; }
 .pr-dict mark { padding: 0 .2rem; border-radius: .25rem; color: inherit; background: color-mix(in oklab, var(--p04-coral) 32%, var(--card)); }
 .pr-doneline { display: flex; flex-direction: column; padding: .5rem 0; border-bottom: 1px solid var(--border); }
 @media (max-width: 480px) { .pr-tabs { gap: .25rem; justify-content: space-between; } .pr-tabs button { font-size: .875rem; } }
+
+.pr-types { font-size: .875rem; } .pt-grid > .card { padding-block: .75rem; gap: 0; } .pr-tasks { padding-left: 0; }
+/* v1.35: Theo Part gọn, dạng câu mở khi cần */
+.pr-types > summary { cursor: pointer; min-height: 2.5rem; display: flex; align-items: center; font-size: .875rem; color: var(--muted-foreground); }
+.pr-types > div { max-height: 14rem; overflow: auto; }
