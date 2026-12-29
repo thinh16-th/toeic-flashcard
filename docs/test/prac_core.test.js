@@ -2,7 +2,7 @@
 const fs = require("fs"), assert = require("assert");
 const m = fs.readFileSync(process.argv[2] || "index.html", "utf8").match(/\/\/ <PRAC-CORE>([\s\S]*?)\/\/ <\/PRAC-CORE>/);
 assert(m, "PRAC-CORE block not found");
-const { pracNorm, pracRec, pracMerge, pracPick, pracStats, roadMark, roadMid, roadStage } = new Function("//" + m[1] + "\nreturn { pracNorm, pracRec, pracMerge, pracPick, pracStats, roadMark, roadMid, roadStage };")();
+const { pracNorm, pracRec, pracMerge, pracPick, pracStats, pracPickSets, roadMark, roadMid, roadStage } = new Function("//" + m[1] + "\nreturn { pracNorm, pracRec, pracMerge, pracPick, pracStats, pracPickSets, roadMark, roadMid, roadStage };")();
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok -", name); };
 const run = (seq) => seq.reduce((c, ok, i) => pracRec(c, ok, "2026-12-29T10:00:0" + i), null);
 const items = [1, 2, 3, 4].map((i) => ({ id: "p5-00" + i, tag: i < 3 ? "form" : "verb" }));
@@ -44,10 +44,10 @@ t("road: giữ điểm cao nhất, bỏ khoá lạ", () => {
   const r = roadMark(roadMark(roadMark({}, "s01t", 60, "1"), "s01t", 90, "2"), "s01t", 70, "3"); assert.deepStrictEqual(r.s01t, { s: 90, t: "2" });
   assert.deepStrictEqual(pracNorm({ road: { x: { s: 1 }, s1t: { s: 1 }, s02m: { s: 999 }, g03: null } }).road, { s02m: { s: 100, t: "" } });
 });
-t("26 chặng: đủ 12 bài ngữ pháp mỗi bài một lần, 7 lượt mỗi Part, khoá không trùng", () => {
+t("26 chặng: đủ 12 bài ngữ pháp mỗi bài một lần, 14 lượt luyện chia cho 4 Part, khoá không trùng", () => {
   const m = Array.from({ length: 26 }, (_, i) => roadMid(i + 1));
   assert.deepStrictEqual(m.filter((x) => x.g).map((x) => x.g), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-  assert.deepStrictEqual([m.filter((x) => x.part === 5).length, m.filter((x) => x.part === 2).length, new Set(m.map((x) => x.key)).size], [7, 7, 26]);
+  assert.deepStrictEqual([...[5, 2, 6, 7].map((p) => m.filter((x) => x.part === p).length), new Set(m.map((x) => x.key)).size], [4, 4, 3, 3, 26]);
 });
 t("chặng xong khi đủ 3 việc; ngữ pháp và kiểm tra cần 80%", () => {
   const all = () => true, st = (n, road, has = all) => roadStage(n, ["a", "b"], has, road);
@@ -55,6 +55,19 @@ t("chặng xong khi đủ 3 việc; ngữ pháp và kiểm tra cần 80%", () =>
   assert.strictEqual(st(1, { g01: { s: 67 }, s01t: { s: 80 } }).done, false);
   assert.strictEqual(st(2, { s02m: { s: 10 }, s02t: { s: 80 } }).done, true);
   const r = st(1, {}, (id) => id === "a"); assert.deepStrictEqual([r.learned, r.w, r.n], [1, false, 0]);
+});
+t("chọn bài đọc: đủ số câu, bài chưa làm trước, giữ thứ tự câu", () => {
+  const mk = (s, tags) => ({ title: "b" + s, items: tags.map((tag, i) => ({ id: `p6-0${s}${i + 1}`, tag })) }), sets = [mk(1, ["form", "sent"]), mk(2, ["verb", "sent"]), mk(3, ["form", "verb"])];
+  const q = { "p6-011": { n: 1, w: 1, t: "5" }, "p6-012": { n: 1, w: 0, t: "5" }, "p6-021": { n: 1, w: 0, t: "2" }, "p6-022": { n: 1, w: 0, t: "2" } };
+  const r = pracPickSets(sets, q, 3); assert.deepStrictEqual(r.map((x) => x.set.title), ["b3", "b2"]); assert.deepStrictEqual(r[0].items.map((i) => i.id), ["p6-031", "p6-032"]);
+  assert.deepStrictEqual(pracPickSets(sets, q, 9, { wrong: true }).map((x) => x.items.map((i) => i.id)), [["p6-011"]]);
+  assert.strictEqual(pracPickSets(sets, q, 9, { tag: "sent" }).length, 2); assert.deepStrictEqual(pracPickSets(sets, {}, 9, { wrong: true }), []);
+});
+t("Part 6, 7: mã câu hợp lệ với sổ tiến độ, không trùng", () => {
+  for (const [p, sets, n] of [[6, 8, 32], [7, 12, 42]]) {
+    const d = JSON.parse(fs.readFileSync(`assets/practice/part${p}.json`, "utf8")), it = d.flatMap((s) => s.items); assert.deepStrictEqual([d.length, it.length], [sets, n]);
+    const q = {}; for (const x of it) { q[x.id] = { n: 1, k: 1 }; assert.ok(x.o.length === 4 && x.x.length === 4 && x.o[x.a], x.id); } assert.strictEqual(Object.keys(pracNorm({ q }).q).length, n);
+  }
 });
 t("index.html không có id trùng nhau", () => {
   const html = fs.readFileSync(process.argv[2] || "index.html", "utf8").replace(/<script[\s\S]*?<\/script>/g, ""), seen = new Set(), dup = [];

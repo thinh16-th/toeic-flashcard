@@ -44,3 +44,30 @@
 .pr-ex { display: flex; flex-direction: column; margin-top: .5rem; }
 .pr-ex span:first-child { font-size: 1.0625rem; }
 @media (max-width: 480px) { .pr-tasks { padding-left: 0; } }
+/* v1.31: Part 6, 7 — bài đọc và câu hỏi */
+#pr-body.is-wide { max-width: 72rem; }
+.pr-set { display: grid; gap: 1.5rem; }
+.pr-doc { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); line-height: 1.7; }
+.pr-doc + .pr-doc { margin-top: 1rem; }
+.pr-doc > * + * { margin-top: .75rem; }
+.pr-doc-t { font-size: .875rem; font-weight: 600; color: var(--muted-foreground); }
+.pr-doc-h { padding-bottom: .6rem; border-bottom: 1px solid var(--border); font-size: .9375rem; }
+.pr-doc-h b { font-weight: 600; }
+.pr-doc .pr-gap { min-width: 3.5rem; font-weight: 600; }
+.pr-doc .pr-gap.is-filled { display: inline; min-width: 0; }
+.pr-tbl { overflow-x: auto; }
+.pr-tbl table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+.pr-tbl th, .pr-tbl td { padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--border); text-align: left; }
+.pr-tbl th { font-weight: 600; }
+.pr-qs > section + section { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.pr-qh { margin-bottom: .6rem; font-weight: 600; line-height: 1.5; }
+.pr-qfb > *:first-child { margin-top: .75rem; }
+.pr-qfb > * + * { margin-top: .5rem; }
+.pr-vi { margin-top: 1rem; }
+.pr-vi summary { min-height: 2.5rem; padding: .4rem 0; font-weight: 500; cursor: pointer; }
+.pr-vi > p, .pr-vi .pr-vi > p { margin: 0 0 .6rem; line-height: 1.65; }
+#pr-setvi .pr-words { margin-top: .75rem; }
+@media (min-width: 900px) {
+  .pr-set { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .pr-pass { position: sticky; top: 0; max-height: calc(100dvh - 11rem); overflow-y: auto; }
+}

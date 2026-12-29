@@ -131,6 +131,7 @@ Mỗi bước bàn giao file lẻ (không zip), ghi đè cùng tên. Bước 2 v
 
 - v1.29.0 (2026-12-29): Luyện đề đợt 1, Part 5 và Part 2 mỗi Part 60 câu tự soạn, lời giải, sổ lỗi sai, tiến độ. Thiết kế: `docs/SPEC-v1.29-luyen-de.md`.
 - v1.30.0 (2026-12-29): đợt 2, Lộ trình 26 chặng (316 từ có bài học) và 12 bài Ngữ pháp. Thiết kế: `docs/SPEC-v1.30-ngu-phap-lo-trinh.md`.
+- v1.31.0 (2026-12-29): đợt 3, Part 6 (8 đoạn, 32 câu) và Part 7 (12 bài, 42 câu) tự soạn, màn đọc hai cột. Thiết kế: `docs/SPEC-v1.31-part-6-7.md`.
 
 ## 7. Chưa làm (đã cân nhắc, để sau)
 

@@ -21,8 +21,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC, OUT = HERE / "practice_src", HERE / "assets" / "practice"
-TAGS = {5: {"form", "verb", "prep", "conj", "pron", "vocab"}, 2: {"who", "when", "why", "yesno", "tag", "state"}}
-N_OPT = {5: 4, 2: 3}
+TAGS = {6: {"form", "verb", "prep", "conj", "pron", "vocab", "sent"}, 7: {"main", "detail", "infer", "near", "cross"}, 5: {"form", "verb", "prep", "conj", "pron", "vocab"}, 2: {"who", "when", "why", "yesno", "tag", "state"}}
+N_OPT = {5: 4, 6: 4, 7: 4, 2: 3}
 
 
 def order(part: int, i: int) -> list[int]:
@@ -72,6 +72,30 @@ def build(part: int) -> tuple[list[dict], list[str]]:
     return out, errs
 
 
+def build_sets(part: int) -> tuple[list[dict], list[str]]:
+    """Part 6 / 7: bài đọc kèm câu hỏi. Mã câu = số bài × 10 + số câu (p6-032 = bài 3 câu 2)."""
+    out, errs, k = [], [], 0
+    for si, s in enumerate(json.loads((SRC / f"part{part}.json").read_text(encoding="utf-8"))):
+        name, items = f"part{part} bài {si + 1}", []
+        text = json.dumps(s["docs"], ensure_ascii=False)
+        gaps = re.findall(r"\[\[(\d)\]\]", text)
+        if gaps != ([str(i + 1) for i in range(len(s["items"]))] if part == 6 else []):
+            errs.append(f"{name}: chỗ trống không khớp số câu {gaps}")
+        if not s["title"] or not s["vi"] or not all(s["vi"]) or not 1 <= len(s["items"]) <= 9:
+            errs.append(f"{name}: thiếu tên, bản dịch hoặc sai số câu")
+        for i, r in enumerate(s["items"]):
+            tag, q, opts, vi, why, bad = (r[0], "", r[1], "", r[2], r[3]) if part == 6 else r
+            qid = f"p{part}-{(si + 1) * 10 + i + 1:03d}"
+            if tag not in TAGS[part] or len(opts) != 4 or len({x.lower() for x in opts}) != 4 or len(bad) != 3 or not all([why, *bad]) or (part == 7 and not (q and vi)):
+                errs.append(f"{qid}: câu lỗi")
+                continue
+            o = order(part, k)
+            k += 1
+            items.append({"id": qid, "tag": tag, "n": i + 1, "q": q, "vi": vi, "o": [opts[j] for j in o], "a": o.index(0), "x": [why if j == 0 else bad[j - 1] for j in o]})
+        out.append({"title": s["title"], "docs": s["docs"], "vi": s["vi"], "items": items})
+    return out, errs
+
+
 def build_grammar() -> tuple[list[dict], list[str]]:
     """Bài ngữ pháp: mỗi bài đúng 6 câu (mã g01-01…). Đáp án đúng trong nguồn đứng đầu như Part 5."""
     out, errs, seen = [], [], set()
@@ -117,6 +141,11 @@ def main() -> int:
         errs += e
         print(f"[PART {part}] {len(built[part])} câu | vị trí đáp án {dict(sorted(Counter(x['a'] for x in built[part]).items()))}"
               f" | dạng {dict(Counter(x['tag'] for x in built[part]))}")
+    for part in (6, 7):
+        built[part], e = build_sets(part)
+        errs += e
+        flat = [i for s in built[part] for i in s["items"]]
+        print(f"[PART {part}] {len(built[part])} bài, {len(flat)} câu | vị trí đáp án {dict(sorted(Counter(x['a'] for x in flat).items()))} | dạng {dict(Counter(x['tag'] for x in flat))}")
     for name, fn in (("grammar", build_grammar), ("road", build_road)):
         built[name], e = fn()
         errs += e
