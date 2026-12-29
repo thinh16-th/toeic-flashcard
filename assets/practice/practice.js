@@ -1,5 +1,5 @@
-// Luyện đề (v1.29) — giao diện Part 5 + Part 2. Tiến độ, giọng đọc, hũ đi qua window.FC (index.html).
-// Luật chấm và sổ lỗi: khối PRAC-CORE trong index.html. Thiết kế: docs/SPEC-v1.29-luyen-de.md
+// Luyện TOEIC (v1.30) — Lộ trình, Ngữ pháp, Luyện đề Part 5 + Part 2. Tiến độ, giọng đọc, hũ đi qua window.FC (index.html).
+// Luật chấm và sổ lỗi: khối PRAC-CORE trong index.html. Thiết kế: docs/SPEC-v1.29-luyen-de.md, SPEC-v1.30-ngu-phap-lo-trinh.md
 (() => {
   "use strict";
   const FC = window.FC, L = FC.L, esc = FC.esc, $ = (id) => document.getElementById(id), body = $("pr-body");
@@ -13,11 +13,13 @@
   };
   const COUNTS = [10, 20, 30], ABC = ["A", "B", "C", "D"];
   const bank = { 5: [], 2: [] }, opt = { mode: "step", n: 10 };
-  let S = null;         // lượt đang làm: { part, mode, wrong, list, i, pick[], t0, end, done }
+  let lessons = [], road = [], tab = "road", stage = 0, lesson = null;   // stage = chặng vừa mở (0 = chặng tiếp theo)
+  let S = null;         // lượt đang làm: { kind, part, mode, key, title, list, i, pick[], t0, end, done }
   let tick = 0, talk = 0, leaveAt = 0;
 
   async function load() {
-    for (const p of [5, 2]) { const r = await fetch(`assets/practice/part${p}.json?v=${FC.ver}`); if (!r.ok) throw new Error("HTTP " + r.status); bank[p] = await r.json(); }
+    const get = async (f) => { const r = await fetch(`assets/practice/${f}.json?v=${FC.ver}`); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
+    [bank[5], bank[2], lessons, road] = await Promise.all(["part5", "part2", "grammar", "road"].map(get));
   }
   const pct = (k, n) => (n ? Math.round((100 * k) / n) : 0);
   const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -30,9 +32,57 @@
   function seg(name, items, cur, label) {
     return `<div class="seg" role="radiogroup" aria-label="${esc(label)}">${items.map(([v, t]) => `<button type="button" role="radio" aria-checked="${v === cur}" data-set="${name}" data-v="${v}">${esc(t)}</button>`).join("")}</div>`;
   }
-  function home() {
-    S = null; clearInterval(tick); hush(); $("pr-clock").hidden = true; $("pr-bar").hidden = true; foot("");
-    head(L("Luyện đề", "TOEIC practice"));
+  /** đuôi từ (-ance, -ing): gạch nối không ngắt dòng */
+  const nb = (t) => esc(t).replace(/(^|[\s(])-(?=[a-z])/g, "$1\u2011");
+  const TABS = [["road", L("Lộ trình", "Path")], ["grammar", L("Ngữ pháp", "Grammar")], ["parts", L("Luyện đề", "Practice")]];
+  function home(t) {
+    if (TABS.some((x) => x[0] === t)) tab = t;
+    S = null; lesson = null; clearInterval(tick); hush(); $("pr-clock").hidden = true; $("pr-bar").hidden = true; foot("");
+    head(L("Luyện TOEIC", "TOEIC practice"));
+    body.innerHTML = `<div class="space-y-4"><div class="pr-tabs" role="tablist">${TABS.map(([v, x]) => `<button type="button" role="tab" aria-selected="${v === tab}" data-tab="${v}">${esc(x)}</button>`).join("")}</div>${{ road: roadHtml, grammar: grammarHtml, parts: partsHtml }[tab]()}</div>`;
+    top();
+    const cur = tab === "road" && body.querySelector("details[open]"); if (cur && cur.dataset.st !== "1") cur.scrollIntoView({ block: "center" });
+  }
+  const wrongBar = (w, attr) => (w ? `<div class="pr-wrong"><span>${L(`Sổ lỗi sai: ${w} câu`, `Mistake book: ${w}`)}</span><button type="button" class="btn" data-variant="outline" data-size="sm" ${attr}>${L("Ôn lỗi sai", "Review mistakes")}</button></div>` : "");
+
+  // ---- Lộ trình
+  function roadHtml() {
+    const st = road.map((s, i) => FC.stage(i + 1, s.w)), done = st.filter((x) => x.done).length, first = st.findIndex((x) => !x.done) + 1, open = stage || first;
+    const task = (ok, name, info, act, label, off) => `<li class="pr-task${ok ? " is-ok" : ""}"><div class="min-w-0 flex-1"><p class="font-medium">${esc(name)}</p><p class="text-muted-foreground text-sm">${info}</p></div>${label ? `<button type="button" class="btn" data-size="sm" ${ok || off ? 'data-variant="outline"' : ""} ${act}${off ? " disabled" : ""}>${label}</button>` : `<span class="gm-ok text-sm font-medium">${L("Xong", "Done")}</span>`}</li>`;
+    return `<div><p class="text-sm"><b data-num>${done}/${road.length}</b> ${L("chặng", "stages")} · <b data-num>${st.reduce((n, x) => n + x.learned, 0)}/${st.reduce((n, x) => n + x.total, 0)}</b> ${L("từ đã học", "words learned")}</p><div class="pr-meter mt-2" aria-hidden="true"><i style="width:${pct(done, road.length)}%"></i></div></div>
+      <div class="pr-road">${road.map((s, i) => {
+        const n = i + 1, x = st[i], mid = FC.roadMid(n), g = mid.g && lessons[mid.g - 1], ms = FC.prac().road[mid.key], ts = FC.prac().road[FC.roadKey(n, "t")];
+        const best = (v, p) => (v ? L(`Cao nhất ${v.s}%${v.s < p ? `, cần ${p}%` : ""}`, `Best ${v.s}%${v.s < p ? `, need ${p}%` : ""}`) : "");
+        return `<details name="pr-road" data-st="${n}"${n === open ? " open" : ""}><summary><img src="assets/p04/shuttle_lv${[1, 3, 5, 6][x.n]}.svg" alt="" width="34" height="40"><span class="min-w-0 flex-1"><span class="font-medium">${n}. ${esc(L(s.vi, s.en))}</span>${n === first ? ` <span class="badge" data-variant="secondary">${L("Tiếp theo", "Up next")}</span>` : ""}</span><span class="pr-row-n" data-num>${x.done ? L("Xong", "Done") : x.n + "/3"}</span></summary>
+          <ul class="pr-tasks">
+          ${task(x.w, L("Từ mới", "New words"), `<span data-num>${x.learned}/${x.total}</span> · ${esc(s.w.map(FC.word).join(", "))}`, `data-learn="${n}"`, x.w ? "" : L("Học", "Learn"))}
+          ${g ? task(x.m, L("Ngữ pháp", "Grammar"), esc(g.title) + (ms ? " · " + best(ms, FC.PASS) : ""), `data-lesson="${mid.g}"`, x.m ? L("Xem lại", "Review") : L("Vào bài", "Open"))
+            : task(x.m, `${L("Luyện", "Practice")} Part ${mid.part}`, L("10 câu", "10 questions") + (ms ? " · " + best(ms, 0) : ""), `data-mid="${n}"`, x.m ? L("Làm lại", "Again") : L("Làm bài", "Start"))}
+          ${task(x.t, L("Kiểm tra", "Check"), ts ? best(ts, FC.PASS) : x.w ? L(`Đạt từ ${FC.PASS}%`, `Pass at ${FC.PASS}%`) : L("Mở khi học hết từ của chặng", "Opens once you've learned all the words"), `data-test="${n}"`, x.t ? L("Làm lại", "Again") : L("Kiểm tra", "Check"), !x.w)}
+          </ul></details>`;
+      }).join("")}</div>`;
+  }
+
+  // ---- Ngữ pháp
+  function grammarHtml() {
+    const all = lessons.flatMap((g) => g.items), done = FC.prac().road; let grp = "";
+    return `${wrongBar(FC.stats(all, FC.prac().q).w, 'data-gwrong="1"')}<div>${lessons.map((g, i) => {
+      const d = done[g.id], h = g.group !== grp ? `<h2 class="pr-grp">${esc((grp = g.group))}</h2>` : "";
+      return `${h}<button type="button" class="pr-row is-lesson" data-lesson="${i + 1}"><span class="pr-row-t">${i + 1}. ${esc(g.title)}</span><span class="pr-row-n${d && d.s >= FC.PASS ? " gm-ok" : ""}" data-num>${d ? L(`Cao nhất ${d.s}%`, `Best ${d.s}%`) : L("Chưa làm", "Not started")}</span></button>`;
+    }).join("")}</div>`;
+  }
+  function openLesson(n) {
+    const g = lesson = lessons[n - 1]; S = null; hush(); $("pr-bar").hidden = true;
+    head(L(`Ngữ pháp ${n}`, `Grammar ${n}`), g.group);
+    body.innerHTML = `<article class="space-y-5"><h2 class="text-2xl font-semibold tracking-tight">${esc(g.title)}</h2><p class="pr-key">${nb(g.key)}</p>
+      ${g.points.map(([t, x, en, vi]) => `<section><h3 class="font-semibold">${esc(t)}</h3><p class="mt-1">${nb(x)}</p><p class="pr-ex"><span lang="en">${esc(en)}</span><span class="text-muted-foreground">${esc(vi)}</span></p></section>`).join("")}
+      <section><h3 class="font-semibold">${L("Dễ nhầm", "Watch out")}</h3><p class="mt-1">${nb(g.trap)}</p></section>
+      <button type="button" class="btn" data-variant="outline" data-go="5" data-tag="${g.tag}">${L("Luyện Part 5", "Part 5 practice")}: ${esc(TAGS[g.tag])}</button></article>`;
+    foot(L(`Làm ${g.items.length} câu`, `Try ${g.items.length} questions`)); top();
+  }
+
+  // ---- Luyện đề
+  function partsHtml() {
     const q = FC.prac().q;
     const part = (p) => {
       const st = FC.stats(bank[p], q);
@@ -43,27 +93,35 @@
       return `<section class="card" data-size="sm"><section class="space-y-3">
         <div class="flex flex-wrap items-center gap-3"><div class="min-w-0 flex-1"><h2 class="text-lg font-semibold">Part ${p}</h2><p class="text-muted-foreground text-sm">${esc(PARTS[p].name)} · <span data-num>${st.done}/${st.total}</span>${st.n ? ` · <span data-num>${pct(st.k, st.n)}%</span> ${L("đúng", "right")}` : ""}</p></div>
         <button type="button" class="btn" data-go="${p}">${L("Luyện", "Practice")} Part ${p}</button></div>
-        ${st.w ? `<div class="pr-wrong"><span>${L(`Sổ lỗi sai: ${st.w} câu`, `Mistake book: ${st.w}`)}</span><button type="button" class="btn" data-variant="outline" data-size="sm" data-go="${p}" data-wrong="1">${L("Ôn lỗi sai", "Review mistakes")}</button></div>` : ""}
+        ${wrongBar(st.w, `data-go="${p}" data-wrong="1"`)}
         <div>${rows}</div></section></section>`;
     };
     const runs = FC.prac().runs.slice(-5).reverse();
-    body.innerHTML = `<div class="space-y-4"><div class="flex flex-wrap items-center gap-3">
+    return `<div class="flex flex-wrap items-center gap-3">
       ${seg("mode", [["step", L("Từng câu", "Step by step")], ["timed", L("Bấm giờ", "Timed")]], opt.mode, L("Cách làm", "Mode"))}
       ${seg("n", COUNTS.map((n) => [n, L(`${n} câu`, `${n} questions`)]), opt.n, L("Số câu", "Number of questions"))}</div>
       ${part(5)}${part(2)}
-      ${runs.length ? `<section class="card" data-size="sm"><section><h2 class="mb-2 text-lg font-semibold">${L("Gần đây", "Recent")}</h2>${runs.map((r) => `<p class="pr-run"><span>Part ${r.part} · ${r.mode === "timed" ? L("Bấm giờ", "Timed") : L("Từng câu", "Step by step")}</span><span data-num>${r.k}/${r.n} · ${mmss(r.sec)}</span></p>`).join("")}</section></section>` : ""}</div>`;
-    top();
+      ${runs.length ? `<section class="card" data-size="sm"><section><h2 class="mb-2 text-lg font-semibold">${L("Gần đây", "Recent")}</h2>${runs.map((r) => `<p class="pr-run"><span>Part ${r.part} · ${r.mode === "timed" ? L("Bấm giờ", "Timed") : L("Từng câu", "Step by step")}</span><span data-num>${r.k}/${r.n} · ${mmss(r.sec)}</span></p>`).join("")}</section></section>` : ""}`;
   }
 
-  // ---- Làm bài
+  // ---- Làm bài. kind: "part" (Luyện đề) · "gram" (ngữ pháp) · "word" (kiểm tra chặng, không ghi vào sổ lỗi). key = việc của lộ trình cần ghi điểm
   function start(part, o) {
-    const list = FC.pick(bank[part], FC.prac().q, opt.n, o);
-    if (!list.length) { home(); return; }
-    const mode = o.wrong ? "step" : opt.mode;   // ôn lỗi sai luôn xem lời giải ngay
-    S = { part, mode, o, list, i: 0, pick: [], t0: Date.now(), end: 0, done: false };
+    const mode = o.wrong || o.key ? "step" : opt.mode;   // ôn lỗi sai và bài của chặng luôn xem lời giải ngay
+    begin({ kind: "part", part, mode, key: o.key, title: `Part ${part} · ${o.wrong ? L("Ôn lỗi sai", "Mistakes") : o.tag ? TAGS[o.tag] : PARTS[part].name}`, list: FC.pick(bank[part], FC.prac().q, o.key ? 10 : opt.n, o) });
+  }
+  function startGrammar() { const g = lesson; begin({ kind: "gram", mode: "step", key: g.id, title: g.title, list: g.items.slice() }); }
+  async function startTest(n) {
+    const list = await FC.wordQuiz(road[n - 1].w, 10);
+    if (!list.length) { FC.ui.toast(L("Chưa tải được bài học", "Couldn't load lessons"), L("Kiểm tra mạng rồi thử lại.", "Check your connection and try again."), "warning"); return; }
+    if (S || $("scr-prac").hidden) return;
+    begin({ kind: "word", mode: "step", key: FC.roadKey(n, "t"), title: L(`Kiểm tra chặng ${n}`, `Stage ${n} check`), list });
+  }
+  function begin(s) {
+    if (!s.list.length) { home(); return; }
+    S = Object.assign({ i: 0, pick: [], t0: Date.now(), end: 0, done: false }, s); lesson = null;
     clearInterval(tick);
-    if (mode === "timed") { S.end = Date.now() + list.length * PARTS[part].sec * 1000; clock(); tick = setInterval(clock, 500); }
-    $("pr-clock").hidden = mode !== "timed"; $("pr-bar").hidden = false;
+    if (S.mode === "timed") { S.end = Date.now() + S.list.length * PARTS[S.part].sec * 1000; clock(); tick = setInterval(clock, 500); }
+    $("pr-clock").hidden = S.mode !== "timed"; $("pr-bar").hidden = false;
     question();
   }
   function clock() {
@@ -74,11 +132,11 @@
   function bar(v) { const b = $("pr-bar"); b.setAttribute("aria-valuenow", v); b.setAttribute("aria-label", L("Tiến độ bài làm", "Progress")); b.firstElementChild.style.width = v + "%"; }
   function question() {
     hush(); const it = S.list[S.i], p2 = S.part === 2, timed = S.mode === "timed";
-    head(`Part ${S.part} · ${S.o.wrong ? L("Ôn lỗi sai", "Mistakes") : S.o.tag ? TAGS[S.o.tag] : PARTS[S.part].name}`, L(`Câu ${S.i + 1}/${S.list.length}`, `Question ${S.i + 1}/${S.list.length}`));
+    head(S.title, L(`Câu ${S.i + 1}/${S.list.length}`, `Question ${S.i + 1}/${S.list.length}`));
     bar(pct(S.i, S.list.length));
     body.innerHTML = `<div class="space-y-4">
       ${p2 ? `<div class="pr-listen"><p class="text-lg font-medium" id="pr-q">${L("Nghe câu hỏi, chọn câu trả lời", "Listen and choose the best response")}</p>${timed ? "" : `<button type="button" class="btn" data-variant="outline" id="pr-again">${L("Nghe lại", "Play again")}</button>`}</div>`
-        : `<p class="pr-q" id="pr-q">${esc(it.q).replace("___", '<span class="pr-gap" aria-label="' + L("chỗ trống", "blank") + '"></span>')}</p>`}
+        : S.kind === "word" ? `<div><p class="text-3xl font-semibold tracking-tight" id="pr-q" lang="en">${esc(it.q)}</p><p class="text-muted-foreground">${esc(it.sub)}</p></div>` : `<p class="pr-q" id="pr-q">${esc(it.q).replace("___", '<span class="pr-gap" aria-label="' + L("chỗ trống", "blank") + '"></span>')}</p>`}
       <div class="grid gap-2" id="pr-opts">${it.o.map((o, i) => `<button type="button" class="btn qz-opt w-full" data-variant="outline" data-opt="${i}"><kbd class="kbd me-2 shrink-0">${ABC[i]}</kbd><span>${p2 ? "" : esc(o)}</span></button>`).join("")}</div>
       <div id="pr-fb" aria-live="polite"></div></div>`;
     foot(timed ? (S.i === S.list.length - 1 ? L("Nộp bài", "Submit") : L("Câu tiếp", "Next")) : "");
@@ -106,23 +164,25 @@
     }
     if (S.pick[S.i] != null) return;
     const it = S.list[S.i], ok = i === it.a; S.pick[S.i] = i; hush();
-    const was = FC.prac().q[it.id], inBook = !!(was && was.w);
-    FC.record([{ id: it.id, ok }]);
+    const word = S.kind === "word", was = FC.prac().q[it.id], inBook = !word && !!(was && was.w);
+    if (!word) FC.record([{ id: it.id, ok }]);
     const now = FC.prac().q[it.id];
     body.querySelectorAll("[data-opt]").forEach((b, j) => { b.disabled = true; if (j === it.a) b.dataset.state = "correct"; else if (j === i) b.dataset.state = "wrong"; if (S.part === 2) b.lastElementChild.textContent = it.o[j]; });
     if (S.part === 2) $("pr-q").textContent = it.q;
-    else { const g = body.querySelector(".pr-gap"); g.textContent = it.o[it.a]; g.classList.add("is-filled"); g.removeAttribute("aria-label"); }
-    const book = !ok ? L("Đã vào sổ lỗi sai.", "Added to your mistake book.") : inBook ? (now.w ? L("Đúng thêm 1 lần nữa là ra khỏi sổ lỗi.", "One more correct answer clears it from your mistake book.") : L("Đã ra khỏi sổ lỗi sai.", "Cleared from your mistake book.")) : "";
+    else if (!word) { const g = body.querySelector(".pr-gap"); g.textContent = it.o[it.a]; g.classList.add("is-filled"); g.removeAttribute("aria-label"); }
+    const book = word ? "" : !ok ? L("Đã vào sổ lỗi sai.", "Added to your mistake book.") : inBook ? (now.w ? L("Đúng thêm 1 lần nữa là ra khỏi sổ lỗi.", "One more correct answer clears it from your mistake book.") : L("Đã ra khỏi sổ lỗi sai.", "Cleared from your mistake book.")) : "";
     $("pr-fb").innerHTML = `<p class="${ok ? "gm-ok" : "gm-bad"} font-medium">${ok ? L("Đúng.", "Correct.") : L("Chưa đúng.", "Not quite.")} <span class="text-muted-foreground font-normal">${book}</span></p>` + explain(it, i);
     foot(S.i === S.list.length - 1 ? L("Xem kết quả", "See results") : L("Câu tiếp", "Next")); $("pr-next").focus({ preventScroll: true });
   }
   function explain(it, pick) {
+    if (!it.x) return `<p class="q-sub">${esc(it.q)}: ${esc(it.o[it.a])}</p>`;   // kiểm tra chặng
     const order = [it.a, ...it.o.map((_, i) => i).filter((i) => i !== it.a)];
     const words = FC.words(it.q.replace("___", it.o[it.a]) + " " + (it.ov ? it.o[it.a] : "")).slice(0, 5);
-    return `<p class="q-sub">${esc(it.vi)}</p><ul class="pr-why">${order.map((i) => `<li class="${i === it.a ? "is-right" : i === pick ? "is-wrong" : ""}"><b>${ABC[i]}. ${esc(it.o[i])}</b>${it.ov ? ` <span class="text-muted-foreground">(${esc(it.ov[i])})</span>` : ""}<br>${esc(it.x[i])}</li>`).join("")}</ul>`
+    return `<p class="q-sub">${esc(it.vi)}</p><ul class="pr-why">${order.map((i) => `<li class="${i === it.a ? "is-right" : i === pick ? "is-wrong" : ""}"><b>${ABC[i]}. ${esc(it.o[i])}</b>${it.ov ? ` <span class="text-muted-foreground">(${esc(it.ov[i])})</span>` : ""}<br>${nb(it.x[i])}</li>`).join("")}</ul>`
       + (words.length ? `<div class="pr-words"><span class="q-sub">${L("Thêm vào hũ", "Add to jar")}</span>${words.map((w) => `<button type="button" class="btn" data-variant="outline" data-size="sm" data-add="${esc(w.id)}" aria-label="${esc(L(`Thêm ${w.word} vào hũ`, `Add ${w.word} to a jar`))}">+ ${esc(w.word)}</button>`).join("")}</div>` : "");
   }
   function next() {
+    if (lesson) { startGrammar(); return; }
     if (!S) return;
     if (S.done) { home(); return; }
     if (S.mode === "step" && S.pick[S.i] == null) return;
@@ -136,24 +196,32 @@
     S.done = true; clearInterval(tick); hush(); $("pr-clock").hidden = true; bar(100);
     const sec = Math.round((Math.min(Date.now(), S.end || Infinity) - S.t0) / 1000), k = S.list.filter((it, i) => S.pick[i] === it.a).length, n = S.list.length;
     const ans = S.mode === "timed" ? S.list.map((it, i) => ({ id: it.id, ok: S.pick[i] === it.a, i })).filter((a) => S.pick[a.i] != null) : [];
-    FC.record(ans, { part: S.part, mode: S.mode, n, k, sec });
-    head(`Part ${S.part} · ${L("Kết quả", "Results")}`);
+    if (S.kind === "part") FC.record(ans, { part: S.part, mode: S.mode, n, k, sec });
+    const pass = S.key && (S.kind === "part" || pct(k, n) >= FC.PASS); if (S.key) FC.mark(S.key, pct(k, n));
+    head(S.title, L("Kết quả", "Results"));
     const blank = S.list.filter((_, i) => S.pick[i] == null).length;
     const face = pct(k, n) >= 80 ? "happy" : pct(k, n) >= 50 ? "idle" : "surprised";
-    body.innerHTML = `<div class="space-y-4"><div class="pr-score"><img src="assets/choco_${face}.svg" alt="" width="88" height="88"><div><p class="text-3xl font-semibold" data-num>${k}/${n}</p><p class="text-muted-foreground text-sm"><span data-num>${mmss(sec)}</span>${blank ? ` · ${L(`${blank} câu bỏ trống`, `${blank} left blank`)}` : ""}</p></div></div>
+    body.innerHTML = `<div class="space-y-4"><div class="pr-score"><img src="assets/choco_${face}.svg" alt="" width="88" height="88"><div><p class="text-3xl font-semibold" data-num>${k}/${n}</p><p class="text-muted-foreground text-sm"><span data-num>${mmss(sec)}</span>${blank ? ` · ${L(`${blank} câu bỏ trống`, `${blank} left blank`)}` : ""}</p>${S.key ? `<p class="mt-1 font-medium ${pass ? "gm-ok" : "gm-bad"}">${pass ? (S.kind === "part" ? L("Đã xong", "Done") : L("Đạt", "Passed")) : L(`Chưa đạt, cần ${FC.PASS}%`, `Not yet, ${FC.PASS}% needed`)}</p>` : ""}</div></div>
       <div>${S.list.map((it, i) => { const ok = S.pick[i] === it.a, no = S.pick[i] == null; return `<details class="pr-item"><summary><span class="${ok ? "gm-ok" : no ? "text-muted-foreground" : "gm-bad"} pr-mark">${ok ? L("Đúng", "Right") : no ? L("Bỏ trống", "Blank") : L("Sai", "Wrong")}</span><span>${esc(it.q.replace("___", "____"))}</span></summary><div class="pr-item-b">${explain(it, S.pick[i])}</div></details>`; }).join("")}</div></div>`;
-    foot(L("Về Luyện đề", "Back to practice")); top();
+    foot(tab === "road" ? L("Về Lộ trình", "Back to path") : tab === "grammar" ? L("Về Ngữ pháp", "Back to grammar") : L("Về Luyện đề", "Back to practice")); top();
   }
   function back() {
-    if (!S) { hush(); clearInterval(tick); FC.exit(); return; }
+    if (!S && !lesson) { hush(); clearInterval(tick); stage = 0; FC.exit(); return; }
     // bấm giờ chỉ lưu khi nộp: đang dở thì hỏi lại một lần
-    if (S.mode === "timed" && !S.done && Date.now() - leaveAt > 4000) { leaveAt = Date.now(); FC.ui.toast(L("Bài chưa nộp", "Not submitted yet"), L("Bấm quay lại lần nữa để thoát, bài này sẽ không lưu.", "Press back again to leave. This attempt won't be saved."), "warning"); return; }
+    if (S && S.mode === "timed" && !S.done && Date.now() - leaveAt > 4000) { leaveAt = Date.now(); FC.ui.toast(L("Bài chưa nộp", "Not submitted yet"), L("Bấm quay lại lần nữa để thoát, bài này sẽ không lưu.", "Press back again to leave. This attempt won't be saved."), "warning"); return; }
     leaveAt = 0; home();
   }
 
   body.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-    if (d.set) { opt[d.set] = d.set === "n" ? Number(d.v) : d.v; body.querySelectorAll(`[data-set="${d.set}"]`).forEach((x) => x.setAttribute("aria-checked", x === b)); }
+    const b = e.target.closest("button"); if (!b) return; const d = b.dataset, det = b.closest("details[data-st]");
+    if (det) stage = Number(det.dataset.st);
+    if (d.tab) { stage = 0; home(d.tab); body.querySelector('[aria-selected="true"]').focus(); }
+    else if (d.learn) FC.learn(road[Number(d.learn) - 1].w);
+    else if (d.lesson) openLesson(Number(d.lesson));
+    else if (d.mid) { const m = FC.roadMid(Number(d.mid)); start(m.part, { key: m.key }); }
+    else if (d.test) startTest(Number(d.test));
+    else if (d.gwrong) begin({ kind: "gram", mode: "step", title: L("Ngữ pháp · Ôn lỗi sai", "Grammar · Mistakes"), list: FC.pick(lessons.flatMap((g) => g.items), FC.prac().q, 10, { wrong: true }) });
+    else if (d.set) { opt[d.set] = d.set === "n" ? Number(d.v) : d.v; body.querySelectorAll(`[data-set="${d.set}"]`).forEach((x) => x.setAttribute("aria-checked", x === b)); }
     else if (d.go) start(Number(d.go), { tag: d.tag || "", wrong: !!d.wrong });
     else if (d.opt != null) answer(Number(d.opt));
     else if (d.add) { FC.addWord(d.add); b.disabled = true; b.textContent = L("Đã thêm ", "Added ") + b.textContent.replace(/^\+ /, ""); }

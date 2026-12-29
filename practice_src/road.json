@@ -1,0 +1,474 @@
+[
+{
+"vi": "Văn phòng 1",
+"en": "Office 1",
+"w": [
+"submit",
+"contact (v.)",
+"review (v.)",
+"appointment",
+"colleague",
+"complete (v.)",
+"look forward to",
+"schedule (v.)",
+"notify",
+"reschedule",
+"respond",
+"arrange",
+"attach",
+"conference (room)"
+]
+},
+{
+"vi": "Từ dùng chung 1",
+"en": "General 1",
+"w": [
+"ensure",
+"recommend",
+"assistance",
+"appreciate",
+"despite",
+"promptly",
+"option",
+"provide",
+"rather than",
+"thrilled",
+"annual",
+"cancel",
+"concern (n.)"
+]
+},
+{
+"vi": "Sự kiện, truyền thông 1",
+"en": "Events and media 1",
+"w": [
+"announce",
+"feature (v.)",
+"highlight (v.)",
+"host (v.)",
+"attend",
+"crew",
+"exhibit (n.)",
+"post (v.)",
+"upcoming",
+"attendee",
+"audience",
+"award (v.)",
+"celebrate",
+"participant"
+]
+},
+{
+"vi": "Kinh doanh 1",
+"en": "Business 1",
+"w": [
+"contract",
+"expand",
+"oversee",
+"conduct (v.)",
+"department",
+"determine",
+"feedback",
+"finalize",
+"headquarters",
+"obtain",
+"perform",
+"performance"
+]
+},
+{
+"vi": "Sản xuất, vận chuyển 1",
+"en": "Production and logistics 1",
+"w": [
+"deliver",
+"supplier",
+"warehouse",
+"equipment",
+"inspection",
+"supply (v.)",
+"technician",
+"distribute",
+"inventory",
+"manufacturer"
+]
+},
+{
+"vi": "Tiếp thị, bán hàng 1",
+"en": "Marketing and sales 1",
+"w": [
+"launch (v.)",
+"newsletter",
+"offer (v.)",
+"offering",
+"promote",
+"survey",
+"logo",
+"questionnaire",
+"representative",
+"attract"
+]
+},
+{
+"vi": "Nhân sự 1",
+"en": "HR 1",
+"w": [
+"benefit (v.)",
+"applicant",
+"candidate",
+"interview (v.)",
+"praise (v.)",
+"promotion",
+"application",
+"appoint",
+"hire (v.)",
+"mentor",
+"professional",
+"retire",
+"résumé",
+"certification"
+]
+},
+{
+"vi": "Bán lẻ, khách hàng 1",
+"en": "Retail and service 1",
+"w": [
+"purchase (n.)",
+"available",
+"apply (a discount)",
+"guarantee",
+"inquiry",
+"receipt",
+"refund (v.)",
+"retailer",
+"selection",
+"affordable"
+]
+},
+{
+"vi": "Công nghệ",
+"en": "Technology",
+"w": [
+"access (v.)",
+"install",
+"update (v.)",
+"automatically",
+"functional",
+"electronically",
+"profile (online)",
+"state-of-the-art",
+"upload"
+]
+},
+{
+"vi": "Nhà hàng, khách sạn",
+"en": "Hospitality",
+"w": [
+"accommodate",
+"complimentary",
+"reservation",
+"welcome (v.)",
+"develop (a recipe)",
+"ingredient",
+"lobby",
+"delicious",
+"inviting",
+"party (in dining)",
+"snack"
+]
+},
+{
+"vi": "Nhà đất, xây dựng",
+"en": "Property and building",
+"w": [
+"repair (n.)",
+"location",
+"renovation",
+"resident",
+"construction",
+"exterior",
+"facility",
+"furnace",
+"landscaping",
+"neighborhood",
+"real estate",
+"refurbished"
+]
+},
+{
+"vi": "Đi lại, tài chính",
+"en": "Travel and finance",
+"w": [
+"fee",
+"budget",
+"charge (n.)",
+"delay (n.)",
+"downtown",
+"transfer",
+"transportation",
+"vacation",
+"asset",
+"nonstop",
+"rate (v.)",
+"reduce",
+"route"
+]
+},
+{
+"vi": "Kinh doanh 2",
+"en": "Business 2",
+"w": [
+"proposal",
+"take advantage of",
+"address (v.)",
+"challenge (n.)",
+"competitor",
+"consultation",
+"director",
+"executive",
+"expire",
+"fast-paced",
+"lead (v.)",
+"merger",
+"opportunity"
+]
+},
+{
+"vi": "Từ dùng chung 2",
+"en": "General 2",
+"w": [
+"consistently",
+"eager",
+"encourage",
+"extensive",
+"imply",
+"indicate",
+"limit (n.)",
+"previous",
+"unique",
+"accept",
+"alternatively",
+"border",
+"close (v.)"
+]
+},
+{
+"vi": "Văn phòng 2",
+"en": "Office 2",
+"w": [
+"draft (n.)",
+"memo",
+"presentation",
+"reach (a person)",
+"reminder",
+"assist",
+"conference room",
+"ergonomic",
+"extension (phone)",
+"notice (n.)",
+"request (v.)",
+"response",
+"scheduled"
+]
+},
+{
+"vi": "Sự kiện, truyền thông 2",
+"en": "Events and media 2",
+"w": [
+"present (v.)",
+"seminar",
+"venue",
+"admission",
+"award-winning",
+"edit (v.)",
+"invite",
+"photograph",
+"register (v.)",
+"reveal",
+"showcase (v.)",
+"sketch (v.)",
+"take place",
+"volunteer (v.)"
+]
+},
+{
+"vi": "Sản xuất, vận chuyển 2",
+"en": "Production and logistics 2",
+"w": [
+"packaging",
+"component",
+"delivery",
+"design",
+"expedite",
+"maintain",
+"maintenance",
+"prototype",
+"quality (n.)",
+"recycle",
+"ship (v.)"
+]
+},
+{
+"vi": "Nhân sự 2",
+"en": "HR 2",
+"w": [
+"expert",
+"expertise",
+"full-time",
+"instructor",
+"overtime",
+"position",
+"qualified",
+"recommendation",
+"relocate",
+"retirement",
+"seek",
+"tenure",
+"workplace",
+"workshop"
+]
+},
+{
+"vi": "Bán lẻ, khách hàng 2",
+"en": "Retail and service 2",
+"w": [
+"client",
+"collection",
+"convenience",
+"coupon",
+"exchange (v.)",
+"grand opening",
+"inconvenience",
+"on hand",
+"unavailable",
+"warranty"
+]
+},
+{
+"vi": "Tiếp thị, bán hàng 2",
+"en": "Marketing and sales 2",
+"w": [
+"brochure",
+"demand (n.)",
+"introduction",
+"popular",
+"range",
+"redesign",
+"redesigned",
+"sample",
+"subscriber",
+"subscription",
+"trend"
+]
+},
+{
+"vi": "Kinh doanh 3",
+"en": "Business 3",
+"w": [
+"replace",
+"reputation",
+"supervisor",
+"achievement",
+"acquire",
+"advancement",
+"approach (n.)",
+"approval",
+"approve",
+"board of directors",
+"business day",
+"challenging"
+]
+},
+{
+"vi": "Từ dùng chung 3",
+"en": "General 3",
+"w": [
+"collect",
+"complicated",
+"convenient",
+"donate",
+"gratitude",
+"in-person",
+"instead",
+"join",
+"limited",
+"match (v.)",
+"nearly",
+"ongoing",
+"previously"
+]
+},
+{
+"vi": "Kinh doanh 4",
+"en": "Business 4",
+"w": [
+"city council",
+"commence",
+"commitment",
+"coordinate",
+"direct (v.)",
+"division",
+"effective",
+"enhance",
+"explore",
+"focus on",
+"found (v.)",
+"guidance"
+]
+},
+{
+"vi": "Từ dùng chung 4",
+"en": "General 4",
+"w": [
+"proceed",
+"receive",
+"reflect",
+"rely on",
+"remove",
+"setting",
+"sign up",
+"significant",
+"significantly",
+"smooth",
+"technique",
+"undergo",
+"variety"
+]
+},
+{
+"vi": "Kinh doanh 5",
+"en": "Business 5",
+"w": [
+"head (n.)",
+"initiative",
+"innovation",
+"insight",
+"leadership",
+"milestone",
+"objective",
+"operation",
+"operational",
+"policy",
+"postpone",
+"priority",
+"privilege"
+]
+},
+{
+"vi": "Kinh doanh 6",
+"en": "Business 6",
+"w": [
+"regional",
+"reliable",
+"renew",
+"represent",
+"satisfy (meet)",
+"secure",
+"share (v.)",
+"specialize in",
+"start-up",
+"sustainable",
+"transition (v.)",
+"vision"
+]
+}
+]

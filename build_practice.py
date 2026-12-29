@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-build_practice.py — kiểm và dựng câu Luyện đề: practice_src/part{5,2}.json → assets/practice/part{5,2}.json.
+build_practice.py — kiểm và dựng câu Luyện đề, bài Ngữ pháp, danh sách chặng: practice_src/*.json → assets/practice/*.json.
 
 Trong file nguồn, đáp án đúng LUÔN đứng đầu. Script xếp lại vị trí A/B/C/D: cố định theo số thứ tự câu
 (thêm câu ở cuối không làm đổi câu cũ) và chia đều.
@@ -72,6 +72,40 @@ def build(part: int) -> tuple[list[dict], list[str]]:
     return out, errs
 
 
+def build_grammar() -> tuple[list[dict], list[str]]:
+    """Bài ngữ pháp: mỗi bài đúng 6 câu (mã g01-01…). Đáp án đúng trong nguồn đứng đầu như Part 5."""
+    out, errs, seen = [], [], set()
+    for li, g in enumerate(json.loads((SRC / "grammar.json").read_text(encoding="utf-8"))):
+        if g["id"] != f"g{li + 1:02d}" or g["tag"] not in TAGS[5] or len(g["points"]) != 3 or len(g["items"]) != 6:
+            errs.append(f"{g['id']}: sai mã, dạng, số ý (3) hoặc số câu (6)")
+            continue
+        if any(len(p) != 4 or not all(p) for p in g["points"]) or not all(g[k] for k in ("group", "title", "key", "trap")):
+            errs.append(f"{g['id']}: có ô trống trong phần bài giảng")
+        items = []
+        for k, r in enumerate(g["items"]):
+            qid = f"{g['id']}-{k + 1:02d}"
+            q, opts, vi, why, bad = r
+            if q.count("___") != 1 or len({o.lower() for o in opts}) != 4 or len(opts) != 4 or len(bad) != 3 or not all([vi, why, *bad]) or q in seen:
+                errs.append(f"{qid}: câu lỗi hoặc trùng")
+                continue
+            seen.add(q)
+            o = order(5, li * 6 + k)
+            items.append({"id": qid, "tag": g["tag"], "q": q, "o": [opts[j] for j in o], "a": o.index(0), "vi": vi, "x": [why if j == 0 else bad[j - 1] for j in o]})
+        out.append({**{k: g[k] for k in ("id", "group", "tag", "title", "key", "points", "trap")}, "items": items})
+    return out, errs
+
+
+def build_road() -> tuple[list[dict], list[str]]:
+    """Danh sách chặng cố định: mỗi từ có bài học phải nằm trong đúng một chặng."""
+    road = json.loads((SRC / "road.json").read_text(encoding="utf-8"))
+    learn = {k for k, v in json.loads((HERE / "assets" / "learn.json").read_text(encoding="utf-8"))["w"].items() if v.get("vi")}
+    cnt = Counter(w for s in road for w in s["w"])
+    errs = [f"road: từ lặp {w}" for w, n in cnt.items() if n > 1] + [f"road: từ không có bài học {w}" for w in cnt.keys() - learn]
+    if learn - cnt.keys():
+        print(f"[ROAD] Chưa xếp vào chặng: {sorted(learn - cnt.keys())[:10]} (thêm chặng mới ở CUỐI road.json)")
+    return road, errs
+
+
 def main() -> int:
     """Chạy từ dòng lệnh; trả 1 nếu nguồn có lỗi (khi đó không ghi gì)."""
     ap = argparse.ArgumentParser(description="Dựng câu Luyện đề")
@@ -83,6 +117,10 @@ def main() -> int:
         errs += e
         print(f"[PART {part}] {len(built[part])} câu | vị trí đáp án {dict(sorted(Counter(x['a'] for x in built[part]).items()))}"
               f" | dạng {dict(Counter(x['tag'] for x in built[part]))}")
+    for name, fn in (("grammar", build_grammar), ("road", build_road)):
+        built[name], e = fn()
+        errs += e
+        print(f"[{name.upper()}] {len(built[name])} mục")
     for e in errs:
         print("  LOI", e)
     if errs:
@@ -92,7 +130,7 @@ def main() -> int:
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
     for part, items in built.items():
-        (OUT / f"part{part}.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        (OUT / (f"part{part}.json" if isinstance(part, int) else f"{part}.json")).write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"[OUTPUT] {OUT}")
     return 0
 

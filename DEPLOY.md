@@ -25,7 +25,7 @@ Folder `02_Tu_Vung_ETS/flashcard/` chính là bản clone của repo (có `.git`
 1. Sửa code / chạy `python build_vocab.py` (khi đổi tài liệu) ngay trong folder này.
 2. `git add -A && git commit -m "..."` — Claude làm bước này trên máy anh sau mỗi lần sửa.
    Đổi từ, nghĩa, câu ví dụ hoặc cụm từ của bộ High-frequency 316: chạy thêm `python build_tts.py` (chỉ tạo mp3 còn thiếu; cần `edge-tts`, `ffmpeg`).
-   Thêm câu Luyện đề: viết vào CUỐI `practice_src/part5.json` hoặc `part2.json` → `python build_practice.py` → (Part 2) `python build_tts.py` → `node docs/test/prac_core.test.js index.html`.
+   Thêm câu Luyện đề: viết vào CUỐI `practice_src/part5.json` hoặc `part2.json` → `python build_practice.py` → (Part 2) `python build_tts.py` → `node docs/test/prac_core.test.js index.html`. Bài ngữ pháp: `practice_src/grammar.json`; danh sách chặng: `practice_src/road.json` (từ mới có bài học thì thêm chặng ở CUỐI, không đổi chặng cũ).
 3. `git push` — anh làm, bằng GitHub Desktop (File → Add local repository → chọn folder này) hoặc mở terminal trong folder rồi gõ `git push`.
 4. Đợi ~1 phút, Pages tự cập nhật. iPhone thấy bản cũ thì đóng app khỏi đa nhiệm rồi mở lại.
 

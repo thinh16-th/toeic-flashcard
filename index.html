@@ -2471,7 +2471,7 @@
     // ================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwBiNwckLC-9o_m0X0TBDE-vjazUJMWD4UlIsySwcsFuUjMyBGBo3mfVQGEhWl47CJ7DA/exec";
     const SCHEMA = 1;
-    const APP_VER = "1.29.0";
+    const APP_VER = "1.30.0";
     // P4: hiệu ứng dùng chung 2 app (keyframe ring-close, flame-flicker, chest-wobble, lid-spring, badge-stamp…); thiếu file thì chỉ mất chuyển động
     try { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/daily/daily-fx.css?v=" + APP_VER; document.head.appendChild(l); } catch (e) {}
     const VERSION_URL = "version.json";       // cùng repo; build_vocab.py tự đồng bộ số phiên bản vào file này
@@ -2486,14 +2486,16 @@
     const LS_PREFIX = "ets-fc:";
     // <PRAC-CORE> Luyện đề: hàm thuần, không đụng DOM (test: docs/test/prac_core.test.js). Spec: docs/SPEC-v1.29-luyen-de.md
     // q[id] = { n: số lần làm, k: số lần đúng, w: 1 = đang ở sổ lỗi, s: số lần đúng liên tiếp từ khi vào sổ, t: lần cuối (ISO) }
-    const PRAC_OUT = 2, PRAC_RUNS = 20;
+    const PRAC_OUT = 2, PRAC_RUNS = 20, ROAD_PASS = 80, ROAD_G = 12;
     function pracNorm(o) {
-      const out = { q: {}, runs: [] }; if (!o || typeof o !== "object" || Array.isArray(o)) return out;
+      const out = { q: {}, runs: [], road: {} }; if (!o || typeof o !== "object" || Array.isArray(o)) return out;
       const num = (v) => Math.max(0, Math.floor(Number(v) || 0));
       for (const [id, v] of Object.entries(o.q && typeof o.q === "object" ? o.q : {})) {
-        if (!/^p\d-\d{3,}$/.test(id) || !v || typeof v !== "object" || !num(v.n)) continue;
+        if (!/^(p\d-\d{3,}|g\d\d-\d\d)$/.test(id) || !v || typeof v !== "object" || !num(v.n)) continue;
         out.q[id] = { n: num(v.n), k: Math.min(num(v.k), num(v.n)), w: v.w ? 1 : 0, s: num(v.s), t: typeof v.t === "string" ? v.t : "" };
       }
+      for (const [k, v] of Object.entries(o.road && typeof o.road === "object" ? o.road : {}))
+        if (/^(g\d\d|s\d\d[mt])$/.test(k) && v && typeof v === "object") out.road[k] = { s: Math.min(100, num(v.s)), t: typeof v.t === "string" ? v.t : "" };
       const seen = new Map();
       for (const r of Array.isArray(o.runs) ? o.runs : []) if (r && typeof r.t === "string" && r.t) seen.set(r.t + "|" + num(r.part), { t: r.t, part: num(r.part), mode: r.mode === "timed" ? "timed" : "step", n: num(r.n), k: num(r.k), sec: num(r.sec) });
       out.runs = [...seen.values()].sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0)).slice(-PRAC_RUNS);
@@ -2509,7 +2511,23 @@
     function pracMerge(a, b) {
       const x = pracNorm(a), y = pracNorm(b), q = Object.assign({}, x.q);
       for (const [id, v] of Object.entries(y.q)) { const u = q[id]; if (!u || v.t > u.t || (v.t === u.t && v.n > u.n)) q[id] = v; }
-      return pracNorm({ q, runs: [...x.runs, ...y.runs] });
+      const road = Object.assign({}, x.road); for (const [k, v] of Object.entries(y.road)) roadMark(road, k, v.s, v.t);
+      return pracNorm({ q, runs: [...x.runs, ...y.runs], road });
+    }
+    // ---- Lộ trình (v1.30): road[k] = { s: % cao nhất, t }. k = g01 (bài ngữ pháp), s05m (luyện đề của chặng 5), s05t (kiểm tra chặng 5)
+    const roadKey = (n, k) => (k === "g" ? "g" : "s") + String(n).padStart(2, "0") + (k === "g" ? "" : k);
+    /** ghi điểm, chỉ giữ mức cao nhất; bằng nhau giữ lần đạt sớm hơn */
+    function roadMark(road, k, s, t) { const c = road[k]; if (!c || s > c.s || (s === c.s && t < c.t)) road[k] = { s, t }; return road; }
+    /** việc giữa của chặng n (từ 1): chặng lẻ 1…23 là ngữ pháp bài 1…12, còn lại luyện Part 5 / Part 2 xen kẽ */
+    function roadMid(n) {
+      if (n % 2 && n < ROAD_G * 2) return { g: (n + 1) / 2, key: roadKey((n + 1) / 2, "g") };
+      const k = n <= ROAD_G * 2 ? n / 2 : n - ROAD_G; return { part: k % 2 ? 5 : 2, key: roadKey(n, "m") };
+    }
+    /** tình trạng chặng n: words = mã từ, has(id) = đã học. Luyện đề chỉ cần làm xong, ngữ pháp và kiểm tra cần ROAD_PASS */
+    function roadStage(n, words, has, road) {
+      const mid = roadMid(n), learned = words.filter(has).length, m = road[mid.key], t = road[roadKey(n, "t")];
+      const r = { learned, total: words.length, w: learned === words.length, m: !!m && (!mid.g || m.s >= ROAD_PASS), t: !!t && t.s >= ROAD_PASS };
+      r.n = r.w + r.m + r.t; r.done = r.n === 3; return r;
     }
     /** chọn n câu: chưa làm trước, rồi câu làm lâu nhất; opt.tag lọc dạng, opt.wrong chỉ lấy sổ lỗi. Trộn thứ tự bằng rnd */
     function pracPick(items, q, n, opt, rnd) {
@@ -6346,7 +6364,7 @@
     // từ bảng kết quả sang Loop: chọn sẵn các từ cần ôn, người dùng chỉnh kiểu loop rồi bấm Bắt đầu
     function loopFromResult(ids) {
       ids = ids.filter((id) => BY_ID.has(id)); if (!ids.length) return;
-      exitStudy(); mm.words = ids; if (mmMode() === "pair") state.progress.settings.loopMode = "words"; mmOpen();   // từ cần ôn là danh sách từ, không phải cặp
+      roadWords = null; exitStudy(); mm.words = ids; if (mmMode() === "pair") state.progress.settings.loopMode = "words"; mmOpen();   // từ cần ôn là danh sách từ, không phải cặp
     }
     $("lvl-list").addEventListener("click", (ev) => { const b = ev.target.closest("[data-loop]"); if (b) loopFromResult([b.dataset.loop]); });
     $("lvl-loop-all").addEventListener("click", () => loopFromResult(lvlMiss.slice()));
@@ -6360,6 +6378,7 @@
       clearInterval(mtTick); $("match-panel").hidden = true;
       if (studyHist) { studyHist = false; try { history.back(); } catch (e) {} }
       show("home"); renderAll();
+      if (roadWords) { roadWords = null; pracOpen("road"); }
     }
 
     $("btn-flip").addEventListener("click", flip);
@@ -6767,10 +6786,25 @@
     // ================================================================
     // LUYỆN ĐỀ (v1.29): màn ở assets/practice/practice.js, chỉ tải khi mở. window.FC = cầu nối tới tiến độ, giọng đọc, hũ
     // ================================================================
-    const pracGet = () => { const p = state.progress; if (!p.prac || !p.prac.q || !p.prac.runs) p.prac = pracNorm(p.prac); return p.prac; };
+    const pracGet = () => { const p = state.progress; if (!p.prac || !p.prac.q || !p.prac.runs || !p.prac.road) p.prac = pracNorm(p.prac); return p.prac; };
     let vocabIx = null;
     window.FC = {
-      L, ui, esc: escapeHtml, ver: APP_VER, prac: pracGet, pick: pracPick, stats: pracStats, muteHint, stop: () => ttsStop(),
+      L, ui, esc: escapeHtml, ver: APP_VER, prac: pracGet, pick: pracPick, stats: pracStats, muteHint, stop: () => ttsStop(), roadMid, roadKey, PASS: ROAD_PASS,
+      stage: (n, words) => roadStage(n, words, (id) => !BY_ID.has(id) || !!cardState(id) || isHidden(id), pracGet().road),
+      mark(k, s) { roadMark(pracGet().road, k, s, nowIso()); markDirty(); },
+      word: (id) => (BY_ID.has(id) ? stripParen(BY_ID.get(id).word) : id),
+      /** học từ mới của một chặng bằng màn Học từ */
+      async learn(ids) { roadWords = ids.slice(); if (!LEARN) await learnLoad(); if (!LEARN || !roadLeft().length) { const bad = !LEARN; roadWords = null; if (bad) ui.toast(L("Chưa tải được bài học", "Couldn't load lessons"), L("Kiểm tra mạng rồi thử lại.", "Check your connection and try again."), "warning"); return; } ttsStop(); $("scr-prac").hidden = true; learnStart("hf"); },
+      /** n câu từ → nghĩa Việt; đáp án nhiễu cùng loại từ nếu đủ, không trùng nghĩa, không đồng nghĩa */
+      async wordQuiz(ids, n) {
+        if (!LEARN) await learnLoad(); if (!LEARN) return [];
+        const pool = VOCAB.filter(learnable), pos = (e) => learnOf(e).vi[0].pos;
+        return shuffle(ids.filter((id) => BY_ID.has(id) && learnable(BY_ID.get(id)))).slice(0, n).map((id) => {
+          const e = BY_ID.get(id), right = viMain(e), used = new Set([right]), bad = [], cand = shuffle(pool.filter((c) => c !== e && !synRelated(c, e)));
+          for (const c of [...cand.filter((c) => ids.includes(c.id) && pos(c) === pos(e)), ...cand.filter((c) => pos(c) === pos(e)), ...cand]) { const v = viMain(c); if (bad.length === 3) break; if (!used.has(v)) { used.add(v); bad.push(v); } }
+          const o = shuffle([right, ...bad]); return { id, q: stripParen(e.word), sub: e.ipa || "", o, a: o.indexOf(right) };
+        });
+      },
       /** ghi các câu đã trả lời [{ id, ok }] và (nếu có) kết quả cả lượt */
       record(ans, run) {
         const d = pracGet(), t = nowIso();
@@ -6796,22 +6830,22 @@
     };
     function pracCard() {
       const n = Object.values(pracGet().q), w = n.filter((c) => c.w).length;
-      $("prc-t").textContent = L("Luyện đề", "TOEIC practice");
-      $("prc-d").textContent = w ? L(`Part 2, Part 5 · ${w} câu trong sổ lỗi`, `Parts 2 and 5 · ${w} in your mistake book`) : n.length ? L(`Part 2, Part 5 · đã làm ${n.length} câu`, `Parts 2 and 5 · ${n.length} questions done`) : "Part 2, Part 5";
+      $("prc-t").textContent = L("Luyện TOEIC", "TOEIC practice");
+      $("prc-d").textContent = w ? L(`Lộ trình 26 chặng · ngữ pháp · luyện đề · ${w} câu trong sổ lỗi`, `26-stage path · grammar · practice · ${w} in your mistake book`) : L("Lộ trình 26 chặng · ngữ pháp · luyện đề", "26-stage path · grammar · practice");
       $("prc-go").textContent = L("Vào luyện", "Start");
     }
     let pracLoad = null;
-    function pracOpen() {
+    function pracOpen(tab) {
       if (!pracLoad) pracLoad = new Promise((ok, bad) => {
         const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "assets/practice/practice.css?v=" + APP_VER; document.head.appendChild(l);
         const s = document.createElement("script"); s.src = "assets/practice/practice.js?v=" + APP_VER; s.onload = ok; s.onerror = bad; document.head.appendChild(s);
       }).then(() => window.PRAC.load());
       $("prc-go").disabled = true;
-      pracLoad.then(() => { $("shell").hidden = true; $("scr-prac").hidden = false; window.scrollTo(0, 0); window.PRAC.open(); })
+      pracLoad.then(() => { $("shell").hidden = true; $("scr-prac").hidden = false; window.scrollTo(0, 0); window.PRAC.open(tab); })
         .catch(() => { pracLoad = null; ui.toast(L("Chưa tải được câu hỏi", "Couldn't load the questions"), L("Kiểm tra mạng rồi thử lại.", "Check your connection and try again."), "warning"); })
         .finally(() => { $("prc-go").disabled = false; });
     }
-    $("prc-go").addEventListener("click", pracOpen);
+    $("prc-go").addEventListener("click", () => pracOpen("road"));
 
     // ================================================================
     // LOOP TỪ VỰNG: đọc các từ đã tick theo thứ tự. Kiểu "Từ": mỗi từ lặp N giây; kiểu "Từ đồng nghĩa": từ + từng đồng nghĩa, 2 lượt.
@@ -7938,11 +7972,13 @@
       return st;
     }
     const LN_ROUNDS = ["b1", "b2", "b3", "b4"];
+    let roadWords = null;   // v1.30: đang học từ của một chặng → bài chỉ lấy từ trong chặng, thoát thì về Lộ trình
+    const roadLeft = () => (roadWords || []).filter((id) => { const c = BY_ID.get(id); return c && !cardState(id) && learnable(c) && !isHidden(id); });
     async function learnStart(deckId) {
       if (!LEARN) await learnLoad();
       if (!LEARN) { ui.toast(L("Chưa tải được bài học", "Couldn't load lessons"), L("Kiểm tra mạng rồi thử lại.", "Check your connection and try again."), "warning"); return; }
       ensureDaily(); tsStop();
-      const ids = lessonPick(deckId, lessonSize());
+      const ids = roadWords ? roadLeft().slice(0, lessonSize()) : lessonPick(deckId, lessonSize());
       if (!ids.length) { ui.toast(L("Hết từ có bài học", "No lesson words left"), L("Bộ này không còn từ mới có bài học.", "This deck has no new words with a lesson left."), "info"); return; }
       state.session = { deckId, queue: ids.slice(), idx: 0, known: 0, forgot: 0, history: [], again: new Set(), flipped: false, mode: "learn", quiz: null, extraNew: false, game: null, gameLog: [],
         learn: { ids: ids.slice(), phase: "A", steps: learnSteps(ids), i: 0, round: 0, q: [], qi: 0, miss: new Set(), cur: null, ans: false } };
@@ -8206,7 +8242,7 @@
       const tom = Object.entries(p.cards).filter(([id, c]) => c && c.box !== GOLD && c.due === dAdd(t, 1) && !isHidden(id)).length;   // khớp tmrLine: bỏ Hũ vàng + từ đã bỏ khỏi bộ ôn
       $("done-desc").textContent = L(`Học xong ${ui.fmt(s.known + s.forgot)} từ: ${ui.fmt(s.known)} từ không sai lần nào, ${ui.fmt(s.forgot)} từ phải gỡ lại. Sáng mai ôn ${ui.fmt(tom)} từ. Chơi game ngay bây giờ chỉ tính là luyện, điểm nhớ tăng khi bạn nhớ lại sau một giấc ngủ.`,
         `Learned ${ui.fmt(s.known + s.forgot)} words: ${ui.fmt(s.known)} with no mistakes, ${ui.fmt(s.forgot)} needed a second try. ${ui.fmt(tom)} words to review tomorrow morning. Games right now count as practice; memory points grow when you recall after a night's sleep.`);
-      const more = learnLeft(s.deckId).length; $("btn-done-more").hidden = !more;
+      const more = roadWords ? roadLeft().length : learnLeft(s.deckId).length; $("btn-done-more").hidden = !more;
       $("btn-done-more").textContent = L(`Học tiếp ${ui.fmt(Math.min(lessonSize(), more))} từ`, `Learn ${ui.fmt(Math.min(lessonSize(), more))} more words`);
     }
     function learnSpeech() {

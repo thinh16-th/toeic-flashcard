@@ -1,0 +1,133 @@
+[
+{"id":"g01","group":"Nhìn chỗ trống","tag":"form","title":"Danh từ đứng ở đâu","key":"Sau a, the, my, this hoặc sau tính từ mà chưa có danh từ thì chỗ trống là danh từ.",
+"points":[["Sau từ hạn định","Thấy mạo từ hoặc từ sở hữu, hãy tìm danh từ đi kèm nó.","Our decision was final.","Quyết định của chúng tôi là cuối cùng."],["Trước \"of\"","Cụm \"the ___ of\" gần như luôn cần danh từ.","The opening of the store went well.","Lễ khai trương cửa hàng diễn ra tốt đẹp."],["Người hay việc","Đuôi -er, -or, -ant thường chỉ người; -tion, -ment, -ance thường chỉ việc.","The assistant asked for assistance.","Người trợ lý đã nhờ giúp đỡ."]],
+"trap":"Danh từ đếm được số ít không đứng một mình: phải có a, the, my… phía trước.",
+"items":[
+["The ___ of the new parking garage took eleven months.",["construction","construct","constructive","constructed"],"Việc xây bãi đỗ xe mới mất mười một tháng.","Giữa \"The\" và \"of\" cần danh từ.",["Động từ.","Tính từ.","Dạng quá khứ của động từ."]],
+["Ms. Varga thanked the volunteers for their ___.",["generosity","generous","generously","more generous"],"Cô Varga cảm ơn các tình nguyện viên vì sự hào phóng của họ.","Sau \"their\" cần danh từ.",["Tính từ, thiếu danh từ đi kèm.","Trạng từ.","Tính từ so sánh, thiếu danh từ."]],
+["Every ___ must sign in before the interview.",["applicant","application","apply","applicable"],"Mỗi ứng viên phải ký tên trước buổi phỏng vấn.","Người ký tên phải là người: \"applicant\".",["Danh từ chỉ đơn, đơn không tự ký tên.","Động từ.","Tính từ."]],
+["The report gives a brief ___ of last year's sales.",["description","describe","descriptive","describes"],"Báo cáo mô tả ngắn gọn doanh số năm ngoái.","Sau \"a brief\" cần danh từ.",["Động từ.","Tính từ.","Động từ chia số ít."]],
+["We appreciate your ___ during the road repairs.",["patience","patient","patiently","patients"],"Chúng tôi cảm ơn sự kiên nhẫn của bạn trong thời gian sửa đường.","Sau \"your\" cần danh từ chỉ đức tính: \"patience\".",["Nếu là danh từ thì nghĩa là bệnh nhân; nếu là tính từ thì sai vị trí.","Trạng từ.","Nghĩa là các bệnh nhân."]],
+["The ___ between the two offices has improved greatly.",["communication","communicate","communicative","communicated"],"Việc trao đổi giữa hai văn phòng đã cải thiện nhiều.","Chủ ngữ của \"has improved\" phải là danh từ.",["Động từ.","Tính từ.","Dạng quá khứ của động từ."]]]},
+
+{"id":"g02","group":"Nhìn chỗ trống","tag":"form","title":"Tính từ hay trạng từ","key":"Bổ nghĩa cho danh từ thì dùng tính từ; bổ nghĩa cho mọi thứ còn lại thì dùng trạng từ.",
+"points":[["Trước danh từ","Đứng ngay trước danh từ là tính từ.","a careful driver","một tài xế cẩn thận"],["Sau động từ nối","Sau be, become, seem, remain dùng tính từ vì nó mô tả chủ ngữ.","The room remained quiet.","Căn phòng vẫn yên tĩnh."],["Câu đã đủ ý","Bỏ chỗ trống đi mà câu vẫn trọn vẹn thì chỗ đó là trạng từ.","She (quietly) closed the door.","Cô ấy (khẽ) đóng cửa."]],
+"trap":"friendly, costly, timely có đuôi -ly nhưng là tính từ.",
+"items":[
+["The guide explained the museum rules ___.",["clearly","clear","clarity","clearer"],"Hướng dẫn viên giải thích nội quy bảo tàng rõ ràng.","Câu đã đủ ý, cần trạng từ bổ nghĩa cho \"explained\".",["Tính từ.","Danh từ.","Tính từ so sánh."]],
+["Parking downtown has become ___ in recent years.",["expensive","expensively","expense","expenses"],"Đỗ xe ở trung tâm những năm gần đây trở nên đắt đỏ.","Sau \"become\" dùng tính từ mô tả chủ ngữ.",["Trạng từ.","Danh từ, sai nghĩa ở đây.","Danh từ số nhiều, sai nghĩa ở đây."]],
+["The two machines are ___ different in size.",["slightly","slight","slightest","slightness"],"Hai cái máy hơi khác nhau về kích cỡ.","Bổ nghĩa cho tính từ \"different\" nên dùng trạng từ.",["Tính từ.","Tính từ so sánh nhất.","Danh từ."]],
+["Thank you for your ___ reply to our question.",["timely","time","timing","timer"],"Cảm ơn bạn đã trả lời câu hỏi của chúng tôi kịp thời.","\"timely\" là tính từ dù có đuôi -ly.",["Danh từ, \"time reply\" không có nghĩa.","Danh từ chỉ việc chọn thời điểm.","Danh từ chỉ đồng hồ hẹn giờ."]],
+["The elevator doors close ___ after ten seconds.",["automatically","automatic","automation","automate"],"Cửa thang máy tự động đóng sau mười giây.","Bổ nghĩa cho động từ \"close\".",["Tính từ.","Danh từ.","Động từ."]],
+["The staff at the front desk were extremely ___.",["helpful","helpfully","help","helps"],"Nhân viên lễ tân cực kỳ nhiệt tình giúp đỡ.","Sau \"were\" dùng tính từ mô tả nhân viên.",["Trạng từ.","Động từ hoặc danh từ, không đi với \"extremely\".","Động từ chia số ít."]]]},
+
+{"id":"g03","group":"Nhìn chỗ trống","tag":"pron","title":"Chọn đúng dạng đại từ","key":"Xem chỗ trống đứng trước động từ, sau động từ hay trước danh từ.",
+"points":[["Trước danh từ","Dùng my, your, his, her, its, our, their.","their new address","địa chỉ mới của họ"],["Đứng một mình","Dùng mine, yours, his, hers, ours, theirs.","This umbrella is mine.","Cây dù này là của tôi."],["Tự mình","Dùng -self khi chủ ngữ và tân ngữ là một, hoặc để nhấn mạnh.","He fixed it himself.","Anh ấy tự sửa nó."]],
+"trap":"its là của nó; it's là viết tắt của it is.",
+"items":[
+["The company moved ___ headquarters to Denver.",["its","it","it's","itself"],"Công ty chuyển trụ sở của mình đến Denver.","Trước danh từ \"headquarters\" cần từ sở hữu.",["Đại từ, không đứng trước danh từ.","Nghĩa là \"it is\".","Đại từ phản thân."]],
+["Mr. Adeyemi introduced ___ to the new clients.",["himself","he","his","itself"],"Ông Adeyemi tự giới thiệu với khách hàng mới.","Người giới thiệu và người được giới thiệu là một.",["Đại từ chủ ngữ, không đứng sau động từ.","Từ sở hữu, thiếu danh từ.","Dùng cho vật."]],
+["Your presentation was longer than ___.",["mine","my","me the","myself"],"Bài thuyết trình của bạn dài hơn của tôi.","Thay cho \"my presentation\".",["Phải có danh từ theo sau.","Sai ngữ pháp.","Đại từ phản thân, sai nghĩa."]],
+["The receptionist gave ___ directions to the station.",["us","we","our","ours"],"Lễ tân chỉ đường ra ga cho chúng tôi.","Sau động từ \"gave\" cần tân ngữ chỉ người nhận.",["Đại từ chủ ngữ.","Thành \"chỉ dẫn của chúng tôi\", sai nghĩa.","Đại từ sở hữu, không đứng trước danh từ."]],
+["Both sisters opened ___ own bakeries.",["their","her","theirs","them"],"Cả hai chị em đều mở tiệm bánh của riêng mình.","\"Both sisters\" số nhiều, trước \"own\" dùng \"their\".",["Số ít.","Không đứng trước \"own\" và danh từ.","Tân ngữ."]],
+["The interns completed the survey by ___.",["themselves","them","their","they"],"Các thực tập sinh tự hoàn thành bản khảo sát.","\"by themselves\" nghĩa là tự làm.",["Chỉ nhóm người khác.","Thiếu danh từ.","Đại từ chủ ngữ."]]]},
+
+{"id":"g04","group":"Nhìn động từ","tag":"verb","title":"Chủ ngữ thật và động từ","key":"Gạch bỏ phần chen giữa, tìm chủ ngữ thật rồi mới chia động từ.",
+"points":[["Bỏ cụm giới từ","Danh từ đứng sau of, in, with không phải chủ ngữ.","The box of tools is heavy.","Hộp dụng cụ rất nặng."],["Luôn số ít","each, every, everyone, one of đi với động từ số ít.","One of the lamps is broken.","Một trong các đèn bị hỏng."],["Hai vế với or","either … or, neither … nor: chia theo danh từ gần động từ.","Either the chef or the waiters are wrong.","Hoặc đầu bếp hoặc các phục vụ đã nhầm."]],
+"trap":"news, economics có -s nhưng là số ít.",
+"items":[
+["The list of approved vendors ___ on the shared drive.",["is","are","were","have been"],"Danh sách nhà cung cấp được duyệt nằm trên ổ dùng chung.","Chủ ngữ là \"The list\", số ít.",["Chia nhầm theo \"vendors\".","Số nhiều.","Số nhiều."]],
+["Everyone in the two departments ___ invited to the picnic.",["was","were","are","have"],"Mọi người ở hai phòng ban đều được mời đi dã ngoại.","\"Everyone\" luôn chia số ít.",["Số nhiều.","Số nhiều.","Số nhiều, và thiếu \"been\"."]],
+["The windows in the main hall ___ to be replaced.",["need","needs","needing","is needed"],"Các cửa sổ ở sảnh chính cần được thay.","Chủ ngữ là \"The windows\", số nhiều.",["Chia nhầm theo \"hall\".","Thiếu động từ chia theo chủ ngữ.","Số ít."]],
+["Neither the manager nor the assistants ___ available today.",["are","is","was","has been"],"Hôm nay cả quản lý lẫn các trợ lý đều không rảnh.","Chia theo danh từ gần nhất: \"assistants\".",["Chia nhầm theo \"manager\".","Số ít và sai thì.","Số ít."]],
+["One of the delivery trucks ___ a new battery.",["needs","need","are needing","have needed"],"Một trong các xe giao hàng cần ắc quy mới.","\"One of\" đi với động từ số ít.",["Chia nhầm theo \"trucks\".","Số nhiều.","Số nhiều."]],
+["The news about the merger ___ everyone.",["has surprised","have surprised","surprise","are surprising"],"Tin sáp nhập làm mọi người ngạc nhiên.","\"news\" là danh từ số ít.",["Số nhiều.","Số nhiều.","Số nhiều."]]]},
+
+{"id":"g05","group":"Nhìn động từ","tag":"verb","title":"Chọn thì theo dấu hiệu","key":"Tìm từ chỉ thời gian trong câu trước khi nhìn đáp án.",
+"points":[["Mốc đã qua","yesterday, last week, in 2019, ago đi với quá khứ đơn.","We moved here two years ago.","Chúng tôi chuyển đến đây hai năm trước."],["Kéo đến nay","since, for the past, so far đi với hiện tại hoàn thành.","Sales have grown since May.","Doanh số tăng từ tháng Năm đến nay."],["Mốc sắp tới","tomorrow, next, soon đi với tương lai; sau when, if, before vẫn dùng hiện tại.","I will call you when he arrives.","Tôi sẽ gọi bạn khi anh ấy đến."]],
+"trap":"\"by + mốc quá khứ\" thường đi với had + phân từ.",
+"items":[
+["The bakery ___ a second location last spring.",["opened","has opened","opens","will open"],"Tiệm bánh mở địa điểm thứ hai vào mùa xuân năm ngoái.","\"last spring\" là mốc đã qua.",["Không đi với mốc đã kết thúc.","Hiện tại đơn, lệch với \"last spring\".","Tương lai, lệch với \"last spring\"."]],
+["So far this year, we ___ more than ninety applications.",["have received","received","receive","will receive"],"Từ đầu năm đến nay chúng tôi đã nhận hơn chín mươi đơn.","\"So far this year\" kéo đến hiện tại.",["Quá khứ đơn không diễn tả việc kéo đến nay.","Chỉ thói quen.","Tương lai."]],
+["Please lock the cabinet before you ___ tonight.",["leave","will leave","left","leaving"],"Vui lòng khóa tủ trước khi bạn về tối nay.","Sau \"before\" chỉ tương lai vẫn dùng hiện tại đơn.",["Không dùng \"will\" sau \"before\".","Quá khứ.","Sau \"you\" cần động từ chia thì."]],
+["Mr. Moreau ___ the results at next week's meeting.",["will present","presented","has presented","presenting"],"Ông Moreau sẽ trình bày kết quả trong cuộc họp tuần sau.","\"next week\" chỉ tương lai.",["Quá khứ.","Việc đã xong.","Thiếu trợ động từ."]],
+["By the time the taxi came, the rain ___.",["had stopped","stops","will stop","has stopped"],"Khi taxi đến thì mưa đã tạnh.","Mưa tạnh trước một việc trong quá khứ.",["Hiện tại.","Tương lai.","Tính đến hiện tại, lệch với \"came\"."]],
+["The cafeteria usually ___ at 7:30 on weekdays.",["opens","is opening","had opened","opening"],"Căng tin thường mở lúc 7 giờ 30 các ngày trong tuần.","\"usually\" chỉ thói quen, dùng hiện tại đơn.",["Chỉ việc đang diễn ra.","Chỉ việc trước một mốc quá khứ.","Thiếu động từ chia thì."]]]},
+
+{"id":"g06","group":"Nhìn động từ","tag":"verb","title":"Chủ động hay bị động","key":"Sau chỗ trống có tân ngữ thì thường là chủ động; không có thì nghĩ đến bị động.",
+"points":[["Khung bị động","be + phân từ quá khứ, người làm đi sau by.","The menu was updated by the chef.","Thực đơn được đầu bếp cập nhật."],["Sau trợ động từ","must, can, will + be + phân từ.","Tickets can be bought online.","Vé có thể mua trên mạng."],["Không có bị động","happen, arrive, occur, remain không có tân ngữ nên không dùng bị động.","The accident occurred at noon.","Tai nạn xảy ra lúc trưa."]],
+"trap":"-ing tả thứ gây cảm giác, -ed tả người cảm thấy: a boring talk, bored listeners.",
+"items":[
+["All packages must ___ at the security desk.",["be inspected","inspect","be inspecting","inspected"],"Mọi kiện hàng phải được kiểm tra ở quầy an ninh.","Kiện hàng được kiểm tra, và \"must\" đi với \"be\" + phân từ.",["Chủ động, kiện hàng không tự kiểm tra.","Chủ động.","Thiếu \"be\" sau \"must\"."]],
+["The gardener ___ the roses twice a week.",["waters","is watered","was watered","be watered"],"Người làm vườn tưới hoa hồng hai lần một tuần.","Có tân ngữ \"the roses\" nên dùng chủ động.",["Bị động.","Bị động.","Thiếu động từ chia theo chủ ngữ."]],
+["A small fire ___ in the storage room last night.",["occurred","was occurred","is occurring","has been occurred"],"Tối qua có một đám cháy nhỏ ở phòng kho.","\"occur\" không có dạng bị động.",["\"occur\" không dùng bị động.","Sai thì với \"last night\".","\"occur\" không dùng bị động."]],
+["The audience was ___ by the magician's final trick.",["amazed","amazing","amaze","amazement"],"Khán giả kinh ngạc trước màn ảo thuật cuối cùng.","Người cảm thấy dùng đuôi -ed.",["Tả thứ gây kinh ngạc.","Động từ nguyên mẫu.","Danh từ."]],
+["The new timetable ___ to all drivers this morning.",["was distributed","distributed","distributes","is distributing"],"Lịch chạy mới được phát cho mọi tài xế sáng nay.","Lịch được phát, sau chỗ trống không có tân ngữ.",["Chủ động, thiếu tân ngữ.","Chủ động.","Chủ động."]],
+["Lunch will ___ on the terrace if the weather is nice.",["be served","serve","serving","have served"],"Bữa trưa sẽ được phục vụ ngoài sân nếu trời đẹp.","Bữa trưa được phục vụ: \"will be\" + phân từ.",["Chủ động.","Không đứng sau \"will\".","Chủ động."]]]},
+
+{"id":"g07","group":"Nhìn động từ","tag":"verb","title":"to + động từ hay V-ing","key":"Động từ đứng trước quyết định dạng của động từ đứng sau.",
+"points":[["Đi với to","plan, decide, agree, hope, offer, fail + to + động từ.","They agreed to wait.","Họ đồng ý chờ."],["Đi với V-ing","enjoy, avoid, finish, consider, recommend + V-ing.","We finished packing.","Chúng tôi đóng gói xong."],["Sau giới từ","Sau mọi giới từ dùng V-ing.","before signing the form","trước khi ký mẫu đơn"]],
+"trap":"look forward to, be used to: \"to\" ở đây là giới từ nên đi với V-ing.",
+"items":[
+["The owners have decided ___ the restaurant in June.",["to renovate","renovating","renovate","renovated"],"Chủ nhà hàng đã quyết định cải tạo nhà hàng vào tháng Sáu.","\"decide\" đi với \"to\" + động từ.",["\"decide\" không đi với V-ing.","Thiếu \"to\".","Dạng quá khứ."]],
+["Please avoid ___ the freshly painted walls.",["touching","to touch","touch","touched"],"Vui lòng tránh chạm vào tường mới sơn.","\"avoid\" đi với V-ing.",["\"avoid\" không đi với \"to\".","Hai động từ đứng liền nhau.","Dạng quá khứ."]],
+["We look forward to ___ you at the opening.",["seeing","see","seen","saw"],"Chúng tôi mong được gặp bạn tại lễ khai trương.","\"to\" trong \"look forward to\" là giới từ.",["Bẫy: tưởng \"to\" + động từ nguyên mẫu.","Phân từ quá khứ.","Quá khứ đơn."]],
+["Ms. Lund offered ___ the visitors around the factory.",["to show","showing","shown","shows"],"Cô Lund đề nghị dẫn khách tham quan nhà máy.","\"offer\" đi với \"to\" + động từ.",["\"offer\" không đi với V-ing.","Phân từ quá khứ.","Động từ chia số ít."]],
+["After ___ the contract, the lawyer requested two changes.",["reading","read","to read","reads"],"Sau khi đọc hợp đồng, luật sư yêu cầu hai chỗ sửa.","Sau \"After\" không có chủ ngữ thì dùng V-ing.",["Thiếu chủ ngữ.","Không đi sau \"After\".","Thiếu chủ ngữ."]],
+["The board is considering ___ a branch in Oslo.",["opening","to open","open","opened"],"Hội đồng đang cân nhắc mở chi nhánh ở Oslo.","\"consider\" đi với V-ing.",["\"consider\" không đi với \"to\" + động từ ở nghĩa này.","Hai động từ đứng liền nhau.","Dạng quá khứ."]]]},
+
+{"id":"g08","group":"Nhìn hai vế","tag":"conj","title":"Liên từ hay giới từ","key":"Sau chỗ trống là mệnh đề thì chọn liên từ; là cụm danh từ thì chọn giới từ.",
+"points":[["Nguyên nhân","because + mệnh đề; because of, due to + danh từ.","because of the storm","vì cơn bão"],["Tương phản","although + mệnh đề; despite, in spite of + danh từ.","despite the high price","dù giá cao"],["Thời gian","while + mệnh đề; during + danh từ.","during the tour","trong chuyến tham quan"]],
+"trap":"however, therefore là trạng từ: không nối hai mệnh đề chỉ bằng dấu phẩy.",
+"items":[
+["The picnic was moved indoors ___ the strong wind.",["because of","because","although","while"],"Buổi dã ngoại chuyển vào trong nhà vì gió mạnh.","Sau chỗ trống là cụm danh từ, chỉ nguyên nhân.",["Liên từ, cần mệnh đề.","Liên từ, sai nghĩa.","Liên từ, cần mệnh đề."]],
+["___ the tickets were expensive, the concert sold out.",["Although","Despite","During","Due to"],"Dù vé đắt, buổi hòa nhạc vẫn bán hết vé.","Sau chỗ trống là mệnh đề, hai vế trái ngược.",["Giới từ, cần danh từ.","Giới từ chỉ thời gian.","Giới từ chỉ nguyên nhân."]],
+["Please silence your phones ___ the performance.",["during","while","when","because"],"Vui lòng tắt chuông điện thoại trong buổi diễn.","\"the performance\" là danh từ.",["Liên từ, cần mệnh đề.","Liên từ, cần mệnh đề.","Liên từ, sai nghĩa."]],
+["___ the long flight, Ms. Ito went straight to the meeting.",["Despite","Although","Because","Even"],"Dù bay đường dài, cô Ito vẫn đến thẳng cuộc họp.","Sau chỗ trống là cụm danh từ, hai ý trái ngược.",["Liên từ, cần mệnh đề.","Liên từ, sai nghĩa.","Trạng từ, không nối được hai ý."]],
+["The lights went out ___ the chef was plating the dessert.",["while","during","despite","because of"],"Đèn tắt trong lúc đầu bếp đang bày món tráng miệng.","Sau chỗ trống là mệnh đề đang diễn ra.",["Giới từ, cần danh từ.","Giới từ, cần danh từ.","Giới từ, cần danh từ."]],
+["The road is closed; ___, buses will use Hill Street.",["therefore","because","despite","so that"],"Đường bị chặn; vì vậy xe buýt sẽ đi đường Hill.","Giữa dấu chấm phẩy và dấu phẩy cần trạng từ nối chỉ kết quả.",["Liên từ, không đứng trước dấu phẩy kiểu này.","Giới từ.","Liên từ chỉ mục đích."]]]},
+
+{"id":"g09","group":"Nhìn hai vế","tag":"pron","title":"who, which, whose, where","key":"Xem từ đứng trước là người hay vật, rồi xem vế sau đang thiếu gì.",
+"points":[["Thiếu chủ ngữ","Người dùng who, vật dùng which; that dùng cho cả hai.","the man who called","người đàn ông đã gọi"],["Thiếu sở hữu","Sau chỗ trống là danh từ không có the, my: dùng whose.","a writer whose books sell well","một tác giả có sách bán chạy"],["Đã đủ thành phần","Vế sau đủ ý thì dùng where, when.","the city where we met","thành phố nơi chúng tôi gặp nhau"]],
+"trap":"Không dùng that sau dấu phẩy.",
+"items":[
+["The technician ___ installed the alarm left his card.",["who","which","whose","where"],"Kỹ thuật viên lắp chuông báo đã để lại danh thiếp.","Chỉ người, vế sau thiếu chủ ngữ.",["Chỉ vật.","Chỉ sở hữu.","Chỉ nơi chốn."]],
+["We hired a designer ___ portfolio impressed us.",["whose","who","that","which"],"Chúng tôi thuê một nhà thiết kế có hồ sơ gây ấn tượng.","Hồ sơ là của nhà thiết kế, cần từ sở hữu.",["Vế sau đã có chủ ngữ \"portfolio\".","Không chỉ sở hữu.","Chỉ vật, không chỉ sở hữu."]],
+["The old theater, ___ was built in 1920, is now a library.",["which","that","who","where"],"Nhà hát cũ, xây năm 1920, nay là thư viện.","Chỉ vật, sau dấu phẩy, thiếu chủ ngữ.",["Không đứng sau dấu phẩy.","Chỉ người.","Vế sau thiếu chủ ngữ, không thiếu nơi chốn."]],
+["This is the studio ___ the interviews are recorded.",["where","which","who","whose"],"Đây là phòng thu nơi các cuộc phỏng vấn được ghi lại.","Vế sau đã đủ ý, chỉ thiếu nơi chốn.",["Cần thêm \"in\".","Chỉ người.","Cần danh từ thuộc về phòng thu ngay sau."]],
+["Customers ___ order online receive a small gift.",["who","which","whom","whose"],"Khách đặt hàng trên mạng được nhận một món quà nhỏ.","Chỉ người, làm chủ ngữ của \"order\".",["Chỉ vật.","Làm tân ngữ, trong khi thiếu chủ ngữ.","Chỉ sở hữu."]],
+["The date ___ the lease ends is printed on page two.",["when","where","who","whose"],"Ngày hợp đồng thuê kết thúc được in ở trang hai.","\"The date\" chỉ thời gian và vế sau đã đủ ý.",["Chỉ nơi chốn.","Chỉ người.","Chỉ sở hữu."]]]},
+
+{"id":"g10","group":"Nhìn hai vế","tag":"conj","title":"Câu điều kiện","key":"Nhìn động từ ở vế không có chỗ trống để biết đang là loại nào.",
+"points":[["Có thể xảy ra","if + hiện tại, vế kia will / can / câu mệnh lệnh.","If it rains, we will stay in.","Nếu mưa, chúng tôi sẽ ở trong nhà."],["Khó xảy ra","if + quá khứ, vế kia would + động từ.","If I had time, I would help.","Nếu có thời gian, tôi sẽ giúp."],["Đã qua rồi","if + had + phân từ, vế kia would have + phân từ.","If we had left early, we would have caught the bus.","Nếu đi sớm thì chúng tôi đã kịp xe buýt."]],
+"trap":"unless = if … not, nên vế đó không thêm not nữa.",
+"items":[
+["If the printer jams, ___ the green button.",["press","pressed","would press","pressing"],"Nếu máy in kẹt giấy, hãy bấm nút màu xanh lá.","Điều có thể xảy ra, vế kia dùng câu mệnh lệnh.",["Quá khứ.","Thiếu chủ ngữ.","Không tạo thành câu mệnh lệnh."]],
+["If we had a larger kitchen, we ___ cooking classes.",["would offer","will offer","offered","had offered"],"Nếu có bếp rộng hơn, chúng tôi sẽ mở lớp nấu ăn.","\"had\" ở quá khứ đơn, điều không có thật ở hiện tại.",["Đi với hiện tại đơn.","Thiếu \"would\".","Thiếu \"would\"."]],
+["The show will begin on time ___ the speaker is delayed.",["unless","if not","despite","so"],"Chương trình sẽ bắt đầu đúng giờ trừ khi diễn giả đến trễ.","\"unless\" nghĩa là trừ khi, đi với mệnh đề.",["Không đứng trước chủ ngữ theo cách này.","Giới từ.","Chỉ kết quả, sai nghĩa."]],
+["If Mr. Pham had checked the date, he ___ the deadline.",["would not have missed","will not miss","does not miss","had not missed"],"Nếu ông Phạm xem lại ngày thì đã không lỡ hạn.","\"had checked\" là điều đã qua, vế kia dùng \"would have\".",["Đi với hiện tại đơn.","Hiện tại đơn, sai loại.","Thiếu \"would\"."]],
+["You may borrow the projector ___ you return it by five.",["as long as","in spite of","as well as","even so"],"Bạn có thể mượn máy chiếu miễn là trả trước năm giờ.","\"as long as\" nêu điều kiện, đi với mệnh đề.",["Giới từ chỉ tương phản.","Nghĩa là cũng như.","Trạng từ, không nối hai mệnh đề."]],
+["If a guest ___ an allergy, please inform the kitchen.",["has","will have","had had","having"],"Nếu khách bị dị ứng, vui lòng báo cho bếp.","Vế \"if\" chỉ điều có thể xảy ra dùng hiện tại đơn.",["Không dùng \"will\" trong vế \"if\" này.","Chỉ điều đã qua.","Thiếu động từ chia thì."]]]},
+
+{"id":"g11","group":"Nhìn cả câu","tag":"prep","title":"Giới từ hay gặp","key":"Giới từ thường đi theo cụm: học cả cụm nhanh hơn học từng từ.",
+"points":[["Thời gian","at + giờ, on + ngày, in + tháng hoặc năm; by là hạn chót, until là kéo dài đến.","Stay until noon, reply by Friday.","Ở lại đến trưa, trả lời trước thứ Sáu."],["Đi với tính từ","familiar with, eligible for, aware of, similar to.","aware of the risk","biết rõ rủi ro"],["Đi với động từ","comply with, apply for, depend on, participate in.","participate in a survey","tham gia một khảo sát"]],
+"trap":"discuss, contact, attend đi thẳng với tân ngữ, không cần giới từ.",
+"items":[
+["Part-time workers are also eligible ___ paid leave.",["for","of","with","on"],"Nhân viên bán thời gian cũng được hưởng phép có lương.","Cụm \"eligible for\".",["Không đi với \"eligible\".","Không đi với \"eligible\".","Không đi với \"eligible\"."]],
+["The final exam will take place ___ October 14.",["on","in","at","by"],"Kỳ thi cuối diễn ra vào ngày 14 tháng 10.","Ngày cụ thể dùng \"on\".",["Dùng cho tháng hoặc năm.","Dùng cho giờ.","Chỉ hạn chót."]],
+["All kitchens must comply ___ the safety code.",["with","to","for","from"],"Mọi nhà bếp phải tuân thủ quy định an toàn.","Cụm \"comply with\".",["Bẫy từ cách nói \"tuân theo\", nhưng \"comply\" không đi với \"to\".","Không đi với \"comply\".","Không đi với \"comply\"."]],
+["The front office stays open ___ 8 P.M. on Thursdays.",["until","by","since","within"],"Văn phòng tiếp tân mở đến 8 giờ tối các ngày thứ Năm.","Việc mở cửa kéo dài đến 8 giờ.",["Chỉ hạn chót, không chỉ việc kéo dài.","Chỉ mốc bắt đầu.","Đi với khoảng thời gian."]],
+["Are you familiar ___ the new booking system?",["with","about","of","in"],"Bạn có quen với hệ thống đặt chỗ mới không?","Cụm \"familiar with\".",["Không đi với \"familiar\".","Không đi với \"familiar\".","Không đi với \"familiar\"."]],
+["The cost of the trip depends ___ the season.",["on","from","to","by"],"Chi phí chuyến đi phụ thuộc vào mùa.","Cụm \"depend on\".",["Bẫy dịch từng chữ.","Không đi với \"depend\".","Không đi với \"depend\"."]]]},
+
+{"id":"g12","group":"Nhìn cả câu","tag":"pron","title":"So sánh và từ chỉ lượng","key":"Thấy than thì dùng so sánh hơn; thấy the … of / in thì dùng so sánh nhất.",
+"points":[["Hơn và nhất","Từ ngắn thêm -er, -est; từ dài dùng more, most.","cheaper than, the most useful","rẻ hơn, hữu ích nhất"],["Bằng nhau","as + tính từ hoặc trạng từ nguyên dạng + as.","as fast as the old one","nhanh bằng cái cũ"],["Đếm được hay không","many, few, several + đếm được; much, little + không đếm được.","few chairs, little time","ít ghế, ít thời gian"]],
+"trap":"much, far, even đứng trước so sánh hơn để nhấn mạnh; very thì không.",
+"items":[
+["The express train is ___ than the regular one.",["faster","fast","fastest","as fast"],"Tàu nhanh chạy nhanh hơn tàu thường.","Có \"than\" nên dùng so sánh hơn.",["Nguyên dạng.","So sánh nhất.","Phải đi với \"as\" phía sau."]],
+["This is the ___ building in the entire district.",["tallest","taller","tall","more tall"],"Đây là tòa nhà cao nhất cả quận.","\"the … in the entire district\" là so sánh nhất.",["So sánh hơn.","Nguyên dạng, không hợp nghĩa cả quận.","Sai dạng."]],
+["The new packaging is as ___ as the old one.",["durable","more durable","most durable","durably"],"Bao bì mới bền ngang bao bì cũ.","Giữa \"as … as\" dùng nguyên dạng tính từ.",["So sánh hơn.","So sánh nhất.","Trạng từ, sau \"is\" cần tính từ."]],
+["There is ___ space left in the storage closet.",["little","few","many","several"],"Tủ kho còn rất ít chỗ.","\"space\" ở đây không đếm được.",["Đi với danh từ đếm được.","Đi với danh từ đếm được.","Đi với danh từ đếm được."]],
+["The second draft was ___ better than the first.",["much","very","more","most"],"Bản nháp thứ hai tốt hơn nhiều so với bản đầu.","\"much\" nhấn mạnh cho so sánh hơn.",["Không đứng trước so sánh hơn.","\"better\" đã là so sánh hơn.","Dùng cho so sánh nhất."]],
+["___ employees have already completed the training.",["Several","Much","Every","A little"],"Một số nhân viên đã hoàn thành khóa đào tạo.","\"employees\" đếm được, số nhiều.",["Đi với danh từ không đếm được.","Đi với danh từ số ít.","Đi với danh từ không đếm được."]]]}
+]

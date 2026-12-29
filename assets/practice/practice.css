@@ -27,3 +27,20 @@
 .pr-item summary::-webkit-details-marker { display: none; }
 .pr-mark { flex: 0 0 4.25rem; font-weight: 500; }
 .pr-item-b { padding: 0 0 1rem; }
+/* v1.30: thẻ, lộ trình, ngữ pháp */
+.pr-tabs { display: flex; gap: 1.25rem; border-bottom: 1px solid var(--border); }
+.pr-tabs button { min-height: 2.75rem; padding: 0 .1rem; font-weight: 500; color: var(--muted-foreground); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.pr-tabs button[aria-selected="true"] { color: var(--foreground); border-color: var(--primary); }
+.pr-road details { border-bottom: 1px solid var(--border); }
+.pr-road summary { display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: .35rem 0; cursor: pointer; list-style: none; }
+.pr-road summary::-webkit-details-marker { display: none; }
+.pr-road summary img { width: 34px; height: 40px; object-fit: contain; flex-shrink: 0; }
+.pr-tasks { list-style: none; margin: 0; padding: 0 0 .75rem calc(34px + .75rem); }
+.pr-task { display: flex; align-items: center; gap: .75rem; padding: .6rem 0; }
+.pr-task + .pr-task { border-top: 1px solid var(--border); }
+.pr-grp { margin: 1.1rem 0 .25rem; font-size: 1.0625rem; font-weight: 600; }
+.pr-row.is-lesson { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 0; border-radius: 0; border-bottom: 1px solid var(--border); }
+.pr-key { padding: .9rem 1rem; border-radius: var(--radius); font-size: 1.0625rem; line-height: 1.6; background: color-mix(in oklab, var(--p04-sun) 20%, var(--card)); }
+.pr-ex { display: flex; flex-direction: column; margin-top: .5rem; }
+.pr-ex span:first-child { font-size: 1.0625rem; }
+@media (max-width: 480px) { .pr-tasks { padding-left: 0; } }

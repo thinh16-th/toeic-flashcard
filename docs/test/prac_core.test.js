@@ -2,7 +2,7 @@
 const fs = require("fs"), assert = require("assert");
 const m = fs.readFileSync(process.argv[2] || "index.html", "utf8").match(/\/\/ <PRAC-CORE>([\s\S]*?)\/\/ <\/PRAC-CORE>/);
 assert(m, "PRAC-CORE block not found");
-const { pracNorm, pracRec, pracMerge, pracPick, pracStats } = new Function("//" + m[1] + "\nreturn { pracNorm, pracRec, pracMerge, pracPick, pracStats };")();
+const { pracNorm, pracRec, pracMerge, pracPick, pracStats, roadMark, roadMid, roadStage } = new Function("//" + m[1] + "\nreturn { pracNorm, pracRec, pracMerge, pracPick, pracStats, roadMark, roadMid, roadStage };")();
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok -", name); };
 const run = (seq) => seq.reduce((c, ok, i) => pracRec(c, ok, "2026-12-29T10:00:0" + i), null);
 const items = [1, 2, 3, 4].map((i) => ({ id: "p5-00" + i, tag: i < 3 ? "form" : "verb" }));
@@ -13,7 +13,7 @@ t("đúng 2 lần liên tiếp thì ra sổ", () => { const c = run([false, true
 t("đúng rồi sai lại thì đếm từ đầu", () => { const c = run([false, true, false, true]); assert.deepStrictEqual([c.w, c.s], [1, 1]); });
 t("pracRec không sửa bản cũ", () => { const a = run([false]); pracRec(a, true, "z"); assert.strictEqual(a.n, 1); });
 t("dữ liệu hỏng hoặc thiếu", () => {
-  for (const v of [undefined, null, 5, [], "x", { q: 1, runs: {} }]) assert.deepStrictEqual(pracNorm(v), { q: {}, runs: [] });
+  for (const v of [undefined, null, 5, [], "x", { q: 1, runs: {} }]) assert.deepStrictEqual(pracNorm(v), { q: {}, runs: [], road: {} });
   assert.deepStrictEqual(pracNorm({ q: { bad: { n: 1 }, "p5-001": { n: 2, k: 9, w: true } } }).q, { "p5-001": { n: 2, k: 2, w: 1, s: 0, t: "" } });
 });
 t("gộp: câu mới hơn thắng, câu riêng mỗi máy đều giữ, đổi chiều không đổi kết quả", () => {
@@ -35,6 +35,26 @@ t("lọc theo dạng và sổ lỗi", () => {
 t("thống kê", () => assert.deepStrictEqual(pracStats(items, { "p5-001": { n: 4, k: 3, w: 1 } }), { total: 4, done: 1, n: 4, k: 3, w: 1 }));
 t("120 câu: đáp án nằm trong danh sách, mã không trùng", () => {
   for (const [p, o] of [[5, 4], [2, 3]]) { const d = JSON.parse(fs.readFileSync(`assets/practice/part${p}.json`, "utf8")); assert.strictEqual(new Set(d.map((x) => x.id)).size, 60); for (const x of d) assert.ok(x.o.length === o && x.x.length === o && x.o[x.a], x.id); }
+});
+t("tiến độ v1.29 (chưa có road) vẫn đọc và gộp được", () => {
+  const old = { q: { "p5-001": { n: 1, k: 1, w: 0, s: 0, t: "1" } }, runs: [] }, neu = { q: { "g01-02": { n: 1, k: 0, w: 1, s: 0, t: "1" } }, runs: [], road: { g01: { s: 83, t: "2" } } };
+  for (const r of [pracMerge(old, neu), pracMerge(neu, old)]) { assert.strictEqual(r.road.g01.s, 83); assert.deepStrictEqual(Object.keys(r.q).sort(), ["g01-02", "p5-001"]); }
+});
+t("road: giữ điểm cao nhất, bỏ khoá lạ", () => {
+  const r = roadMark(roadMark(roadMark({}, "s01t", 60, "1"), "s01t", 90, "2"), "s01t", 70, "3"); assert.deepStrictEqual(r.s01t, { s: 90, t: "2" });
+  assert.deepStrictEqual(pracNorm({ road: { x: { s: 1 }, s1t: { s: 1 }, s02m: { s: 999 }, g03: null } }).road, { s02m: { s: 100, t: "" } });
+});
+t("26 chặng: đủ 12 bài ngữ pháp mỗi bài một lần, 7 lượt mỗi Part, khoá không trùng", () => {
+  const m = Array.from({ length: 26 }, (_, i) => roadMid(i + 1));
+  assert.deepStrictEqual(m.filter((x) => x.g).map((x) => x.g), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepStrictEqual([m.filter((x) => x.part === 5).length, m.filter((x) => x.part === 2).length, new Set(m.map((x) => x.key)).size], [7, 7, 26]);
+});
+t("chặng xong khi đủ 3 việc; ngữ pháp và kiểm tra cần 80%", () => {
+  const all = () => true, st = (n, road, has = all) => roadStage(n, ["a", "b"], has, road);
+  assert.strictEqual(st(1, { g01: { s: 83 }, s01t: { s: 80 } }).done, true);
+  assert.strictEqual(st(1, { g01: { s: 67 }, s01t: { s: 80 } }).done, false);
+  assert.strictEqual(st(2, { s02m: { s: 10 }, s02t: { s: 80 } }).done, true);
+  const r = st(1, {}, (id) => id === "a"); assert.deepStrictEqual([r.learned, r.w, r.n], [1, false, 0]);
 });
 t("index.html không có id trùng nhau", () => {
   const html = fs.readFileSync(process.argv[2] || "index.html", "utf8").replace(/<script[\s\S]*?<\/script>/g, ""), seen = new Set(), dup = [];
