@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-draw_p1.py — vẽ 8 tranh Part 1 (SVG phẳng, tự thiết kế) → assets/practice/p1/01.svg … 08.svg.
+draw_p1.py — vẽ 12 tranh Part 1 (SVG phẳng, tự thiết kế) → assets/practice/p1/01.svg … 12.svg.
 
 Chạy:
     python practice_src/draw_p1.py
@@ -137,6 +137,31 @@ def scenes() -> list[str]:
     s += person(270, 190, "#6B8E5A", "#4A4F63", "#E9B58F", "#C9C4BC", [[(10, 30), (24, 78), (66, 62)], [(-10, 32), (10, 84), (60, 72)]], [[(-10, 110), (-12, 226)], [(12, 110), (14, 226)]])
     s += path("M318 246 q18 -10 34 -2 q16 -8 34 2 v-40 q-18 -10 -34 -2 q-16 -8 -34 2z", "#FFFDF6", f'stroke="{INK}" stroke-width="4" stroke-linejoin="round"') + line([(352, 206), (352, 244)], INK, 3)
     s += circ(261, 162, 8, "none", f'stroke="{INK}" stroke-width="3"') + circ(282, 162, 8, "none", f'stroke="{INK}" stroke-width="3"')
+    out.append(s)
+    # 9. đầu bếp khuấy nồi
+    s = rect(0, 0, 800, 520, "#E4F1EC") + rect(0, 430, 800, 90, "#B7CFC5") + rect(430, 60, 290, 110, "#F7E3BF", 6) + rect(572, 60, 6, 110, "#D9B981") + circ(556, 118, 6, INK) + circ(594, 118, 6, INK)
+    s += rect(400, 300, 340, 132, "#5C6478", 6) + rect(388, 288, 364, 16, INK, 4) + rect(430, 330, 130, 80, "#2B3145", 6) + "".join(circ(610 + i * 40, 330, 9, "#FFF6E6") for i in range(3))
+    s += rect(438, 226, 120, 62, "#E8705A", 8) + line([(430, 244), (438, 244)], INK, 10) + line([(558, 244), (570, 244)], INK, 10) + "".join(path(f"M{466 + i * 30} 208 q-10 -16 0 -30 q10 -14 0 -28", "none", 'stroke="#fff" stroke-width="5" stroke-linecap="round"') for i in range(3))
+    s += person(320, 190, "#FFFDF6", "#3F4A66", "#C98F66", "#2B2B33", [[(10, 30), (46, 66), (112, 8)]], [[(-10, 110), (-12, 226)], [(12, 110), (14, 226)]], True)
+    s += line([(432, 196), (470, 244)], "#9A6B43", 8) + rect(294, 118, 58, 22, "#fff", 6, 'stroke="#C9D3E0" stroke-width="3"') + circ(306, 112, 17, "#fff") + circ(324, 104, 19, "#fff") + circ(342, 112, 17, "#fff")
+    out.append(s)
+    # 10. hai người khiêng ghế sofa
+    s = rect(0, 0, 800, 520, "#FBE6DF") + rect(0, 430, 800, 90, "#D9B8A8") + rect(560, 70, 130, 150, "#BFE0F2", 6, 'stroke="#fff" stroke-width="10"')
+    s += rect(250, 246, 300, 72, "#4E8FC7", 18) + rect(236, 272, 44, 82, "#3E7DB4", 14) + rect(520, 272, 44, 82, "#3E7DB4", 14) + rect(270, 306, 260, 46, "#6BA8DB", 10) + rect(262, 352, 14, 18, INK) + rect(524, 352, 14, 18, INK)
+    s += person(180, 210, "#E0A83A", "#4A4F63", "#E9B58F", "#7A4A2A", [[(10, 32), (30, 90), (66, 138)]], [[(-8, 108), (-30, 206)], [(10, 108), (34, 160), (22, 210)]])
+    s += person(620, 210, "#4C9F70", "#3F5A8A", "#A86F4B", "#1F1F27", [[(-10, 32), (-30, 90), (-66, 138)]], [[(8, 108), (30, 206)], [(-10, 108), (-34, 160), (-22, 210)]], False, -1)
+    out.append(s)
+    # 11. tàu dừng ở sân ga vắng
+    s = rect(0, 0, 800, 520, "#D8E9F3") + rect(0, 40, 800, 26, "#6C7C99") + "".join(rect(x, 66, 14, 324, "#8796B0") for x in (60, 740)) + rect(0, 330, 800, 60, "#7B7468") + rect(0, 316, 800, 10, "#5B554B")
+    s += path("M0 130 h640 q90 0 120 100 v86 h-760z", "#3CA7A0") + rect(0, 250, 758, 16, "#FFC93C") + path("M652 152 q50 8 74 72 h-74z", "#BFE0F2")
+    s += "".join(rect(20 + i * 160, 152, 84, 66, "#BFE0F2", 8) for i in range(4)) + "".join(rect(112 + i * 160, 150, 50, 160, "#2F8780", 4) + rect(136 + i * 160, 150, 3, 160, "#1F615C") for i in range(3)) + "".join(circ(x, 318, 15, INK) for x in (60, 200, 340, 480, 640))
+    s += rect(0, 390, 800, 130, "#D9D2C5") + rect(0, 390, 800, 12, "#FFC93C") + rect(300, 440, 200, 14, "#9A6B43", 4) + rect(300, 412, 200, 12, "#9A6B43", 4) + "".join(rect(x, 412, 10, 74, INK) for x in (318, 472))
+    out.append(s)
+    # 12. người phụ nữ nghe điện thoại ở bàn làm việc
+    s = rect(0, 0, 800, 520, "#E9E4F5") + rect(0, 430, 800, 90, "#BDB1D6") + rect(80, 60, 170, 130, "#fff", 6, 'stroke="#8B7BB0" stroke-width="6"') + "".join(rect(100 + i * 46, 82 + j * 46, 32, 30, c, 3) for i, j, c in ((0, 0, "#FFC93C"), (1, 0, "#FF6B6B"), (2, 0, "#4EA8F5"), (0, 1, "#3CCB9A"), (2, 1, "#FFC93C")))
+    s += chair(282, 356, "#6C7C99") + person(330, 232, "#8C6CF2", "#3F4A66", "#E9B58F", "#3A2A20", [[(8, 30), (44, 68), (36, 4)], [(6, 34), (46, 78), (104, 66)]], [[(-2, 112), (72, 116), (72, 200)]], True)
+    s += rect(357, 190, 13, 36, INK, 4) + rect(400, 306, 330, 14, "#9A6B43", 4) + rect(706, 320, 14, 112, "#9A6B43") + rect(450, 320, 14, 112, "#9A6B43")
+    s += rect(446, 296, 80, 10, "#fff", 2, 'stroke="#B9C2CF" stroke-width="2"') + rect(566, 270, 30, 36, "#FF6B6B", 5) + line([(660, 304), (676, 240), (640, 206)], INK, 7) + path("M612 214 l22 -28 l24 22 l-16 26z", "#FFC93C") + rect(636, 298, 48, 8, INK, 4)
     out.append(s)
     return out
 

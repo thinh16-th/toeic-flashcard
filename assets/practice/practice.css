@@ -81,3 +81,15 @@ div.pr-row { cursor: default; }
 div.pr-row:hover { background: none; }
 @media (max-width: 480px) { .pr-tabs { gap: 1rem; } .pr-row { grid-template-columns: minmax(0, 1fr) 3.5rem 5rem; } }
 .pr-qs > #pr-setvi { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+/* v1.33: chọn nhiều dạng, chính tả, shadowing */
+.pr-tabs { overflow-x: auto; scrollbar-width: none; }
+.pr-tabs button { flex-shrink: 0; white-space: nowrap; }
+.pr-row.is-pick .pr-row-t { display: flex; align-items: center; gap: .6rem; }
+.pr-tick { flex: 0 0 1.15rem; height: 1.15rem; border: 1.5px solid var(--muted-foreground); border-radius: .3rem; }
+.pr-row[aria-pressed="true"] .pr-tick { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--card); }
+.pr-row[aria-pressed="true"] { background: color-mix(in oklab, var(--p04-sky) 12%, var(--card)); }
+.pr-type { width: 100%; font-size: 1.125rem; line-height: 1.6; }
+.pr-dict { font-size: 1.125rem; line-height: 1.8; }
+.pr-dict mark { padding: 0 .2rem; border-radius: .25rem; color: inherit; background: color-mix(in oklab, var(--p04-coral) 32%, var(--card)); }
+.pr-doneline { display: flex; flex-direction: column; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+@media (max-width: 480px) { .pr-tabs { gap: .25rem; justify-content: space-between; } .pr-tabs button { font-size: .875rem; } }

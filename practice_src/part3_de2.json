@@ -1,0 +1,143 @@
+[
+{"title":"Conference badges","voices":{"M":"AM","W":"BF"},"lines":[
+["M","Paula, the badges for the conference arrived, but fifteen names are misspelled.","Paula, thẻ tên cho hội nghị đến rồi, nhưng có mười lăm tên bị viết sai."],
+["W","Oh no. The first guests check in tomorrow at eight.","Ôi không. Những khách đầu tiên làm thủ tục lúc tám giờ sáng mai."],
+["M","The print shop can't redo them before noon. Should we write them by hand?","Tiệm in không làm lại kịp trước buổi trưa. Mình viết tay nhé?"],
+["W","There's a label printer in the mail room. We can cover the mistakes with stickers.","Phòng thư có máy in nhãn. Mình có thể dán nhãn đè lên chỗ sai."],
+["M","Smart. I'll get the correct list from the registration desk.","Hay đấy. Tôi sẽ lấy danh sách đúng ở bàn đăng ký."]],
+"items":[["detail","What is wrong with the badges?",["Some names are incorrect.","They are the wrong color.","They were sent to another city.","There are too few of them."],"Thẻ tên bị lỗi gì?","Mười lăm tên bị viết sai.",["Không nhắc đến màu.","Thẻ đã đến nơi.","Không nói thiếu thẻ."]],
+["detail","What does the woman suggest?",["Using stickers","Delaying an event","Writing by hand","Calling the guests"],"Người phụ nữ gợi ý gì?","In nhãn dán đè lên chỗ sai.",["Hội nghị vẫn bắt đầu ngày mai.","Viết tay là ý của người đàn ông.","Không nhắc đến gọi khách."]],
+["next","What will the man do next?",["Get a list","Visit a print shop","Greet some guests","Repair a printer"],"Người đàn ông sẽ làm gì tiếp theo?","Anh ấy đi lấy danh sách đúng.",["Tiệm in không kịp làm.","Khách đến vào ngày mai.","Máy in nhãn không hỏng."]]]},
+
+{"title":"Piano lessons","voices":{"W":"AF","M":"BM"},"lines":[
+["W","Hello, I'm calling about piano lessons for my son. He's nine and has never played.","Xin chào, tôi gọi hỏi về lớp piano cho con trai. Cháu chín tuổi và chưa từng chơi."],
+["M","Lovely. For new students, we offer one free trial lesson.","Tuyệt. Với học viên mới, chúng tôi có một buổi học thử miễn phí."],
+["W","That's good to hear. We don't have a piano at home yet, though.","Hay quá. Nhưng nhà tôi chưa có đàn piano."],
+["M","That's fine. Many families rent a keyboard from us for the first few months.","Không sao. Nhiều gia đình thuê đàn phím của chúng tôi trong vài tháng đầu."],
+["W","I might do that. Do you have anything after four on Mondays?","Có thể tôi sẽ làm vậy. Thứ Hai có buổi nào sau bốn giờ không?"],
+["M","Four thirty is open. Let me take down your son's name.","Bốn giờ rưỡi còn trống. Để tôi ghi tên cháu."]],
+"items":[["main","Why is the woman calling?",["To ask about lessons","To sell a piano","To book a concert","To cancel a class"],"Vì sao người phụ nữ gọi điện?","Hỏi lớp piano cho con trai.",["Nhà cô ấy chưa có đàn.","Không nhắc đến buổi hòa nhạc.","Cô ấy chưa đăng ký lớp nào."]],
+["detail","What does the man say many families do?",["Rent an instrument","Share a lesson","Practice at the school","Record their children"],"Người đàn ông nói nhiều gia đình làm gì?","Thuê đàn phím vài tháng đầu.",["Không nhắc đến học chung.","Không nhắc đến tập ở trường.","Không nhắc đến ghi hình."]],
+["detail","When will the lesson most likely be?",["On Monday at 4:30","On Monday at 4:00","On Friday at 9:00","On Sunday at 4:30"],"Buổi học có khả năng diễn ra khi nào?","Thứ Hai, bốn giờ rưỡi còn trống.",["Cô ấy cần sau bốn giờ, giờ trống là bốn rưỡi.","Chín là tuổi của cậu bé.","Không nhắc đến Chủ nhật."]]]},
+
+{"title":"Paint delivery","voices":{"M":"UM","W":"UF"},"lines":[
+["M","Hi, I'm at your building with twenty cans of paint, but the gate is locked.","Chào chị, tôi đang ở tòa nhà với hai mươi thùng sơn, nhưng cổng khóa."],
+["W","Sorry, the guard is at lunch. I'm coming down from the fifth floor now.","Xin lỗi, bảo vệ đang đi ăn trưa. Tôi đang từ tầng năm xuống đây."],
+["M","No rush. Where should I leave everything?","Không vội đâu. Tôi để hàng ở đâu?"],
+["W","In the hallway by the loading door. The painters don't start until tomorrow.","Ở hành lang cạnh cửa bốc hàng. Mai thợ sơn mới bắt đầu."],
+["M","Okay. I'll also need someone to sign for the order.","Vâng. Tôi cũng cần người ký nhận đơn."],
+["W","I can do that. Did you bring the brushes too?","Tôi ký được. Anh có mang cọ luôn không?"]],
+"items":[["infer","Who most likely is the man?",["A delivery driver","A security guard","A painter","A building owner"],"Người đàn ông có khả năng là ai?","Anh ấy chở hai mươi thùng sơn đến và cần chữ ký.",["Bảo vệ đang đi ăn trưa.","Thợ sơn mai mới đến.","Anh ấy đang đợi ngoài cổng."]],
+["detail","Why is the gate locked?",["The guard is on a break.","It is a holiday.","The lock is broken.","Painting has started."],"Vì sao cổng khóa?","Bảo vệ đang đi ăn trưa.",["Không nhắc đến ngày nghỉ.","Ổ khóa không hỏng.","Mai mới bắt đầu sơn."]],
+["next","What does the woman agree to do?",["Sign for an order","Move the paint","Call the painters","Pay in cash"],"Người phụ nữ đồng ý làm gì?","Cô ấy nhận ký đơn.",["Người đàn ông sẽ đặt hàng ở hành lang.","Không nhắc đến gọi thợ.","Không nhắc đến trả tiền."]]]},
+
+{"title":"Seating plan","voices":{"W":"BF","M":"AM"},"graphic":[{"type":"Seating plan","head":[],"body":[[["Table","Location"],["1","Near the stage"],["2","By the window"],["3","Beside the kitchen"],["4","Next to the entrance"]]]}],"lines":[
+["W","Everything is almost ready for the retirement dinner. Which table should we give Mr. Doyle's family?","Mọi thứ gần xong cho bữa tối chia tay. Mình xếp gia đình ông Doyle ở bàn nào?"],
+["M","I'd put them close to the stage so they can hear the speeches.","Tôi sẽ xếp gần sân khấu để họ nghe được các bài phát biểu."],
+["W","His mother uses a wheelchair, and there are steps on that side.","Mẹ ông ấy dùng xe lăn, mà phía đó có bậc thang."],
+["M","You're right. What about the one by the window? There's plenty of space around it.","Đúng rồi. Còn bàn cạnh cửa sổ thì sao? Quanh đó rất rộng."],
+["W","That's better. I'll move the flowers there now.","Vậy tốt hơn. Tôi chuyển hoa sang đó ngay."],
+["M","And I'll check that the microphone reaches that far.","Còn tôi sẽ kiểm tra xem micro có kéo tới đó không."]],
+"items":[["main","What are the speakers preparing for?",["A retirement party","A wedding","A job fair","A cooking contest"],"Hai người đang chuẩn bị cho việc gì?","Bữa tối chia tay người nghỉ hưu.",["Không nhắc đến đám cưới.","Không nhắc đến tuyển dụng.","Không nhắc đến thi nấu ăn."]],
+["graph","Look at the graphic. Which table will Mr. Doyle's family use?",["Table 2","Table 1","Table 3","Table 4"],"Nhìn bảng. Gia đình ông Doyle sẽ ngồi bàn nào?","Họ chọn bàn cạnh cửa sổ, bảng ghi là bàn 2.",["Bàn này gần sân khấu, phía có bậc thang.","Bàn này cạnh bếp.","Bàn này cạnh lối vào."]],
+["next","What will the woman do next?",["Move some flowers","Test a microphone","Give a speech","Call a relative"],"Người phụ nữ sẽ làm gì tiếp theo?","Cô ấy chuyển hoa sang bàn mới.",["Người đàn ông kiểm tra micro.","Không nói cô ấy phát biểu.","Không nhắc đến gọi người nhà."]]]},
+
+{"title":"Laptop repair","voices":{"M":"BM","W":"AF"},"lines":[
+["M","I dropped off a laptop on Monday. The name is Whitlock.","Tôi gửi máy tính xách tay hôm thứ Hai. Tên là Whitlock."],
+["W","Let me see. The new screen is in, but we found another issue. The battery is swelling.","Để tôi xem. Màn hình mới đã lắp, nhưng chúng tôi thấy lỗi khác. Pin đang bị phồng."],
+["M","Is that dangerous?","Có nguy hiểm không?"],
+["W","It can be. I'd replace it before you use the computer again.","Có thể. Tôi khuyên nên thay trước khi anh dùng lại máy."],
+["M","All right. How much longer will that take?","Được rồi. Mất thêm bao lâu nữa?"],
+["W","We have one in stock, so about an hour. There's a coffee shop next door if you'd like to wait.","Chúng tôi có sẵn một cục pin nên khoảng một tiếng. Bên cạnh có quán cà phê nếu anh muốn đợi."]],
+"items":[["detail","What has already been replaced?",["A screen","A battery","A keyboard","A cable"],"Bộ phận nào đã được thay?","Màn hình mới đã lắp.",["Pin chưa thay.","Không nhắc đến bàn phím.","Không nhắc đến dây cáp."]],
+["detail","What does the woman recommend?",["Doing an additional repair","Buying a new computer","Coming back on Monday","Saving some files"],"Người phụ nữ khuyên gì?","Thay pin trước khi dùng lại máy.",["Không khuyên mua máy mới.","Thứ Hai là ngày gửi máy.","Không nhắc đến sao lưu."]],
+["infer","What does the woman imply about the battery?",["It is available now.","It must be ordered.","It is free of charge.","It was made this week."],"Người phụ nữ ngụ ý gì về pin?","\"We have one in stock\" nghĩa là có sẵn.",["Không cần đặt hàng.","Không nói miễn phí.","Không nhắc đến ngày sản xuất."]]]},
+
+{"title":"Radio advertisement","voices":{"W":"UF","M":"UM"},"lines":[
+["W","I listened to the radio ad this morning. The music is great, but they say our address too fast.","Sáng nay tôi nghe quảng cáo trên đài. Nhạc hay, nhưng họ đọc địa chỉ của mình quá nhanh."],
+["M","I noticed that too. Two customers called to ask where we are.","Tôi cũng thấy vậy. Có hai khách gọi hỏi mình ở đâu."],
+["W","Can the station record it again?","Đài có thu lại được không?"],
+["M","They can, but we'd lose two days. What if we leave out the list of brands?","Được, nhưng mình mất hai ngày. Hay là bỏ danh sách nhãn hàng đi?"],
+["W","Then there'd be time to repeat the address. I like it.","Vậy sẽ có thời gian nhắc lại địa chỉ. Tôi thích ý đó."],
+["M","I'll rewrite the script tonight and send it to you.","Tối nay tôi viết lại lời và gửi cho cô."]],
+"items":[["detail","What problem do the speakers discuss?",["Some information is hard to follow.","The music is too loud.","A customer was rude.","A station closed."],"Hai người bàn về vấn đề gì?","Địa chỉ được đọc quá nhanh.",["Cô ấy khen nhạc hay.","Khách chỉ hỏi địa chỉ.","Đài vẫn hoạt động."]],
+["detail","What does the man suggest removing?",["Names of brands","The background music","A telephone number","A discount offer"],"Người đàn ông gợi ý bỏ gì?","Bỏ danh sách nhãn hàng.",["Nhạc được khen.","Không nhắc đến số điện thoại.","Không nhắc đến giảm giá."]],
+["next","What will the man do tonight?",["Revise a script","Visit the station","Record a song","Call two customers"],"Tối nay người đàn ông sẽ làm gì?","Viết lại lời quảng cáo.",["Chưa cần đến đài.","Không thu bài hát.","Hai khách đã tự gọi đến."]]]},
+
+{"title":"Hiking trip","voices":{"M":"AM","W":"BF"},"lines":[
+["M","Are you coming on the staff hike this Saturday?","Thứ Bảy này cô có đi bộ đường dài với công ty không?"],
+["W","I'd love to, but my boots fell apart last month.","Tôi muốn lắm, nhưng tháng trước đôi giày của tôi hỏng mất rồi."],
+["M","The trail is flat this time. Regular sports shoes will do.","Lần này đường bằng phẳng. Giày thể thao thường là được."],
+["W","Really? Then count me in. How are people getting there?","Vậy à? Thế cho tôi tham gia. Mọi người đi bằng gì?"],
+["M","I'm driving, and I have two seats left. I leave from the library at seven.","Tôi lái xe và còn hai chỗ. Tôi xuất phát từ thư viện lúc bảy giờ."],
+["W","I'll be there. I'll bring sandwiches for the car.","Tôi sẽ đến. Tôi mang bánh mì kẹp ăn trên xe."]],
+"items":[["detail","Why did the woman hesitate to join?",["She needs new boots.","She has to work.","She does not like walking.","She has no money."],"Vì sao người phụ nữ do dự?","Giày đi bộ của cô ấy bị hỏng.",["Không nhắc đến công việc.","Cô ấy rất muốn đi.","Không nhắc đến tiền."]],
+["detail","What does the man say about the trail?",["It is easy to walk on.","It is closed on Saturday.","It is near the library.","It is longer than usual."],"Người đàn ông nói gì về đường đi?","Đường bằng phẳng, giày thể thao là đủ.",["Chuyến đi diễn ra thứ Bảy.","Thư viện là điểm xuất phát.","Không nhắc đến độ dài."]],
+["next","What does the woman offer to bring?",["Food","A map","Extra shoes","A first-aid kit"],"Người phụ nữ sẽ mang gì?","Bánh mì kẹp.",["Không nhắc đến bản đồ.","Không nhắc đến giày dự phòng.","Không nhắc đến túi sơ cứu."]]]},
+
+{"title":"Invoice question","voices":{"W":"AF","M":"UM"},"graphic":[{"type":"Invoice","head":[],"body":[[["Service","Amount"],["Window cleaning","$80"],["Carpet cleaning","$150"],["Trash removal","$40"],["Supplies","$25"]]]}],"lines":[
+["W","Hi, this is Jo from Fenwick Travel. I have a question about this month's cleaning invoice.","Chào anh, tôi là Jo ở Fenwick Travel. Tôi có câu hỏi về hóa đơn vệ sinh tháng này."],
+["M","Sure, I have it on my screen.","Vâng, tôi đang mở nó đây."],
+["W","You charged us for carpets, but we took ours out in the spring. We have wooden floors now.","Anh tính tiền giặt thảm, nhưng chúng tôi đã bỏ thảm từ mùa xuân. Giờ là sàn gỗ."],
+["M","You're absolutely right. That line shouldn't be there. I'll send a corrected copy today.","Chị nói đúng. Dòng đó không nên có. Hôm nay tôi sẽ gửi bản đã sửa."],
+["W","Thank you. Also, could the crew come an hour later on Fridays? We've started closing at seven.","Cảm ơn anh. Ngoài ra, thứ Sáu nhóm có thể đến trễ hơn một tiếng không? Chúng tôi bắt đầu đóng cửa lúc bảy giờ."],
+["M","I'll ask the supervisor and let you know.","Tôi sẽ hỏi người giám sát rồi báo lại."]],
+"items":[["graph","Look at the graphic. Which amount will be removed?",["$150","$80","$40","$25"],"Nhìn bảng. Khoản nào sẽ được bỏ?","Tiền giặt thảm là 150 đô la.",["Đây là tiền lau cửa sổ.","Đây là tiền dọn rác.","Đây là tiền vật dụng."]],
+["infer","What is suggested about Fenwick Travel?",["Its floors were changed.","It moved to a new office.","It has hired more cleaners.","It is closed on Fridays."],"Có thể suy ra điều gì về Fenwick Travel?","Họ bỏ thảm và chuyển sang sàn gỗ.",["Không nhắc đến chuyển chỗ.","Nhóm vệ sinh là của bên khác.","Thứ Sáu họ đóng cửa lúc bảy giờ, vẫn làm việc."]],
+["detail","What does the woman ask for?",["A different arrival time","A lower price","A new supervisor","An extra service"],"Người phụ nữ xin điều gì?","Nhóm vệ sinh đến trễ hơn một tiếng vào thứ Sáu.",["Cô ấy chỉ báo lỗi hóa đơn.","Người giám sát chỉ được hỏi ý kiến.","Không xin thêm dịch vụ."]]]},
+
+{"title":"Book signing","voices":{"M":"BM","W":"UF"},"lines":[
+["M","The author's publisher called. She can stay until nine instead of eight.","Nhà xuất bản của tác giả vừa gọi. Cô ấy ở lại được đến chín giờ thay vì tám giờ."],
+["W","Wonderful. We've already sold three hundred tickets, and the line will be long.","Tuyệt. Mình đã bán ba trăm vé, hàng sẽ dài lắm."],
+["M","Do we have enough copies of the book?","Mình có đủ sách không?"],
+["W","Two hundred on the shelf, and another box should be here tomorrow morning.","Hai trăm cuốn trên kệ, và sáng mai sẽ có thêm một thùng."],
+["M","If it's late, we could take orders and mail them for free.","Nếu hàng đến trễ, mình có thể nhận đặt rồi gửi miễn phí."],
+["W","Good backup. I'll print some order forms just in case.","Phương án dự phòng tốt. Tôi in vài mẫu đặt hàng phòng khi cần."]],
+"items":[["infer","Where do the speakers most likely work?",["At a bookstore","At a print shop","At a post office","At a school"],"Hai người có khả năng làm ở đâu?","Họ bán sách và tổ chức buổi ký tặng.",["Họ chỉ in vài mẫu đơn.","Gửi sách chỉ là phương án dự phòng.","Không nhắc đến trường học."]],
+["detail","What did the publisher say?",["The author can stay longer.","The author is sick.","The book will be delayed.","The event is too expensive."],"Nhà xuất bản nói gì?","Tác giả ở lại đến chín giờ.",["Không nhắc đến ốm.","Lô sách dự kiến đến sáng mai.","Không nhắc đến chi phí."]],
+["next","What will the woman prepare?",["Order forms","Extra chairs","A welcome speech","More tickets"],"Người phụ nữ sẽ chuẩn bị gì?","In mẫu đặt hàng phòng khi thiếu sách.",["Không nhắc đến ghế.","Không nhắc đến bài phát biểu.","Vé đã bán xong."]]]},
+
+{"title":"New uniforms","voices":{"W":"BF","M":"BM"},"lines":[
+["W","Did you try on the sample uniform for the front desk?","Anh thử đồng phục mẫu cho lễ tân chưa?"],
+["M","I did. It looks smart, but the jacket is too warm for summer.","Rồi. Trông lịch sự, nhưng áo khoác quá nóng cho mùa hè."],
+["W","Others said the same. The supplier has a lighter fabric for about five dollars more.","Người khác cũng nói vậy. Nhà cung cấp có loại vải mỏng hơn, đắt hơn khoảng năm đô la."],
+["M","That's worth it. Can we keep the dark green?","Đáng mà. Mình giữ màu xanh đậm được không?"],
+["W","Yes, all the colors are the same. I just need everyone's size by Wednesday.","Được, màu sắc vẫn như cũ. Tôi chỉ cần số đo của mọi người trước thứ Tư."],
+["M","I'll pass a sheet around at tonight's shift.","Tôi sẽ chuyền tờ giấy để ghi trong ca tối nay."]],
+"items":[["detail","What does the man dislike about the uniform?",["It is too hot.","It is too tight.","It looks old.","It is the wrong color."],"Người đàn ông không thích điểm nào của đồng phục?","Áo khoác quá nóng cho mùa hè.",["Không nhắc đến chật.","Anh ấy khen trông lịch sự.","Anh ấy muốn giữ màu xanh đậm."]],
+["detail","What is mentioned about the other fabric?",["It costs more.","It comes in fewer colors.","It is sold out.","It is easy to wash."],"Điều gì được nhắc đến về loại vải kia?","Đắt hơn khoảng năm đô la.",["Màu sắc vẫn như cũ.","Vẫn đặt được.","Không nhắc đến giặt."]],
+["next","What will the man do tonight?",["Collect some sizes","Return a jacket","Meet a supplier","Work alone"],"Tối nay người đàn ông sẽ làm gì?","Chuyền giấy để mọi người ghi số đo.",["Không nhắc đến trả áo.","Không có hẹn với nhà cung cấp.","Ca tối có nhiều người."]]]},
+
+{"title":"Bus route change","voices":{"M":"UM","W":"AF"},"lines":[
+["M","Excuse me, does the number twelve still stop here? I've been waiting for half an hour.","Xin lỗi, xe số mười hai còn dừng ở đây không? Tôi đợi nửa tiếng rồi."],
+["W","Not this week. The street ahead is being repaved, so it turns at the bank.","Tuần này thì không. Đường phía trước đang trải nhựa lại nên xe rẽ ở chỗ ngân hàng."],
+["M","I didn't see any sign about that.","Tôi không thấy biển báo nào."],
+["W","The wind must have blown it down. The temporary stop is two blocks that way.","Chắc gió thổi đổ rồi. Trạm tạm cách đây hai dãy nhà về phía kia."],
+["M","Thanks. I'm supposed to be at the hospital by ten.","Cảm ơn. Tôi phải có mặt ở bệnh viện trước mười giờ."],
+["W","You'll make it. The next one comes in twelve minutes.","Kịp mà. Chuyến tới mười hai phút nữa sẽ đến."]],
+"items":[["detail","Why has the bus route changed?",["A road is being repaired.","A bank has moved.","A bus broke down.","A storm is coming."],"Vì sao tuyến xe buýt thay đổi?","Đường phía trước đang trải nhựa lại.",["Ngân hàng chỉ là chỗ xe rẽ.","Không nhắc đến xe hỏng.","Gió chỉ làm đổ biển báo."]],
+["infer","What most likely happened to the sign?",["It fell over.","It was painted.","It was stolen.","It was never made."],"Biển báo có khả năng đã bị gì?","\"The wind must have blown it down.\"",["Không nhắc đến sơn.","Không nhắc đến mất trộm.","Cô ấy cho rằng biển từng có ở đó."]],
+["infer","What does the woman mean when she says, \"You'll make it\"?",["The man will arrive on time.","The man will build something.","The man should take a taxi.","The man must buy a ticket."],"Người phụ nữ có ý gì khi nói \"You'll make it\"?","Chuyến tới sắp đến nên anh ấy sẽ kịp giờ.",["Hiểu \"make\" theo nghĩa đen.","Không nhắc đến taxi.","Không nhắc đến vé."]]]},
+
+{"title":"Sales report","voices":{"W":"UF","M":"AM"},"lines":[
+["W","Grant, I'm reading your sales report. The numbers for the north region look low.","Grant, tôi đang đọc báo cáo doanh số của anh. Số liệu khu vực phía bắc có vẻ thấp."],
+["M","They're incomplete. Two stores haven't sent me their December figures.","Số đó chưa đủ. Hai cửa hàng chưa gửi tôi số liệu tháng Mười Hai."],
+["W","The board meets on Thursday. Can you call them today?","Thứ Năm hội đồng họp rồi. Hôm nay anh gọi họ được không?"],
+["M","I left messages this morning. One manager is on leave until tomorrow.","Sáng nay tôi đã để lại lời nhắn. Một quản lý nghỉ phép đến ngày mai."],
+["W","Then add a note explaining the gap, and we'll update it when the figures arrive.","Vậy anh thêm ghi chú giải thích chỗ thiếu, khi có số liệu mình cập nhật."],
+["M","Will do. You'll have a new version by the end of the day.","Vâng. Cuối ngày chị sẽ có bản mới."]],
+"items":[["detail","Why are some numbers low?",["Data is missing.","Two stores closed.","Prices were reduced.","A report was lost."],"Vì sao một số con số thấp?","Hai cửa hàng chưa gửi số liệu.",["Cửa hàng vẫn hoạt động.","Không nhắc đến giảm giá.","Báo cáo không bị mất."]],
+["detail","What will happen on Thursday?",["A board meeting","A store opening","A training session","A manager's return"],"Điều gì diễn ra vào thứ Năm?","Hội đồng họp.",["Không nhắc đến khai trương.","Không nhắc đến đào tạo.","Quản lý đi làm lại sau ngày mai, không nói thứ Năm."]],
+["next","What does the woman ask the man to do?",["Add an explanation","Visit the north region","Delete a page","Cancel a meeting"],"Người phụ nữ yêu cầu người đàn ông làm gì?","Thêm ghi chú giải thích chỗ thiếu.",["Anh ấy chỉ cần gọi điện.","Không nhắc đến xóa trang.","Cuộc họp vẫn diễn ra."]]]},
+
+{"title":"Gym membership","voices":{"M":"BM","W":"BF"},"lines":[
+["M","Good morning. I'd like to pause my membership. I'll be working overseas for three months.","Chào cô. Tôi muốn tạm dừng thẻ hội viên. Tôi sẽ làm việc ở nước ngoài ba tháng."],
+["W","We can do that. There's a small fee of four pounds a month to hold your place.","Được ạ. Có một khoản phí nhỏ bốn bảng mỗi tháng để giữ chỗ."],
+["M","That's reasonable. Can I still use the online classes while I'm away?","Hợp lý đấy. Trong lúc đi vắng tôi có dùng được lớp học trực tuyến không?"],
+["W","Yes, those stay open to you. When do you leave?","Có, anh vẫn dùng được. Khi nào anh đi?"],
+["M","On the eighteenth, but I've left some things in my locker.","Ngày mười tám, nhưng tôi còn để đồ trong tủ."],
+["W","Please empty it before then. We give the lockers to other members.","Anh dọn tủ trước lúc đó nhé. Chúng tôi sẽ giao tủ cho hội viên khác."]],
+"items":[["main","What does the man want to do?",["Stop his membership temporarily","Join a gym","Hire a trainer","Change his password"],"Người đàn ông muốn làm gì?","Tạm dừng thẻ ba tháng.",["Anh ấy đã là hội viên.","Không nhắc đến huấn luyện viên.","Không nhắc đến mật khẩu."]],
+["detail","What can the man use while he is away?",["Online classes","A partner gym","His locker","A parking space"],"Người đàn ông dùng được gì khi đi vắng?","Lớp học trực tuyến vẫn mở.",["Không nhắc đến phòng tập khác.","Tủ sẽ giao cho người khác.","Không nhắc đến chỗ đỗ xe."]],
+["next","What is the man asked to do before the eighteenth?",["Remove his belongings","Pay for a year","Return a key card","Sign up a friend"],"Người đàn ông được yêu cầu làm gì trước ngày mười tám?","Dọn đồ khỏi tủ.",["Chỉ có phí giữ chỗ hằng tháng.","Không nhắc đến thẻ khóa.","Không nhắc đến rủ bạn."]]]}
+]

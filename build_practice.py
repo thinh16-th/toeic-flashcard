@@ -28,6 +28,36 @@ VOICES = {"AF": "en-US-AvaNeural", "AM": "en-US-AndrewNeural", "BF": "en-GB-Holl
           "UF": "en-AU-NatashaNeural", "UM": "en-AU-WilliamMultilingualNeural"}
 
 
+def load(part: int) -> list:
+    """Nguồn của một Part: part3.json rồi part3_de2.json, part3_de3.json… nối tiếp (mã câu cũ không đổi)."""
+    out = []
+    for f in [SRC / f"part{part}.json", *sorted(SRC.glob(f"part{part}_de*.json"))]:
+        out += json.loads(f.read_text(encoding="utf-8"))
+    return out
+
+
+def build_tests(built: dict) -> tuple[list[dict], list[str]]:
+    """Đề 1, Đề 2 cố định, không trùng câu. Part 2, 5 chia đều theo dạng; các Part khác cắt theo thứ tự nguồn."""
+    need, forms = {1: 6, 2: 25, 3: 39, 4: 30, 5: 30, 6: 16, 7: 54}, [{}, {}]
+    for part, n in need.items():
+        rows = built[part]
+        if part in (2, 5):
+            half: list[list] = [[], []]
+            for tag in sorted(TAGS[part]):
+                for i, x in enumerate(r for r in rows if r["tag"] == tag):
+                    half[i % 2].append(x["id"])
+            for f in (0, 1):
+                random.Random(f"de-{part}-{f}").shuffle(half[f])
+                forms[f][part] = half[f][:n]
+            continue
+        size = {1: 6, 3: 13, 4: 10, 6: 4, 7: 16}[part]
+        for f in (0, 1):
+            forms[f][part] = [i["id"] for r in rows[f * size:(f + 1) * size] for i in r.get("items", [r])]
+    errs = [f"đề {f + 1} Part {p}: {len(forms[f].get(p, []))} câu, cần {n}" for f in (0, 1) for p, n in need.items() if len(forms[f][p]) != n]
+    flat = [i for f in forms for ids in f.values() for i in ids]
+    return forms, errs + ([] if len(flat) == len(set(flat)) else ["hai đề trùng câu"])
+
+
 def order(part: int, i: int) -> list[int]:
     """Thứ tự lựa chọn của câu i. Mỗi khối N câu liên tiếp dùng đủ N vị trí cho đáp án đúng."""
     n = N_OPT[part]
@@ -41,7 +71,7 @@ def order(part: int, i: int) -> list[int]:
 
 def build(part: int) -> tuple[list[dict], list[str]]:
     """Đọc nguồn, trả (câu đã dựng, danh sách lỗi)."""
-    rows, out, errs, seen = json.loads((SRC / f"part{part}.json").read_text(encoding="utf-8")), [], [], set()
+    rows, out, errs, seen = load(part), [], [], set()
     n = N_OPT[part]
     for i, r in enumerate(rows):
         pid = f"p{part}-{i + 1:03d}"
@@ -78,7 +108,7 @@ def build(part: int) -> tuple[list[dict], list[str]]:
 def build_part1() -> tuple[list[dict], list[str]]:
     """Part 1: tranh + 4 câu mô tả. x của đáp án đúng = mô tả tranh."""
     out, errs = [], []
-    for i, (img, opts, tag, scene, ovi, bad) in enumerate(json.loads((SRC / "part1.json").read_text(encoding="utf-8"))):
+    for i, (img, opts, tag, scene, ovi, bad) in enumerate(load(1)):
         qid = f"p1-{i + 1:03d}"
         if tag not in TAGS[1] or len({o.lower() for o in opts}) != 4 or len(ovi) != 4 or len(bad) != 3 or not (OUT / "p1" / img).exists():
             errs.append(f"{qid}: câu lỗi hoặc thiếu tranh {img}")
@@ -92,7 +122,7 @@ def build_part1() -> tuple[list[dict], list[str]]:
 def build_sets(part: int) -> tuple[list[dict], list[str]]:
     """Part 3, 4 (lời thoại) và Part 6, 7 (bài đọc) kèm câu hỏi. Mã câu = số bài × 10 + số câu (p6-032 = bài 3 câu 2)."""
     out, errs, k = [], [], 0
-    for si, s in enumerate(json.loads((SRC / f"part{part}.json").read_text(encoding="utf-8"))):
+    for si, s in enumerate(load(part)):
         name, items = f"part{part} bài {si + 1}", []
         audio = part in (3, 4)
         if audio:
@@ -178,6 +208,9 @@ def main() -> int:
         built[name], e = fn()
         errs += e
         print(f"[{name.upper()}] {len(built[name])} mục")
+    if not errs:
+        built["tests"], errs = build_tests(built)
+        print("[TESTS] Đề 1, Đề 2")
     for e in errs:
         print("  LOI", e)
     if errs:

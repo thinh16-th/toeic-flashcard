@@ -1,0 +1,101 @@
+[
+{"title":"Garden center message","voices":{"M":"UM"},"lines":[
+["M","Hello, Ms. Pereira. This is Dean from Greenway Garden Center.","Xin chào cô Pereira. Tôi là Dean ở trung tâm cây cảnh Greenway."],
+["M","The apple trees you ordered have come in, and they look very healthy.","Những cây táo cô đặt đã về, và trông rất khỏe."],
+["M","However, one of the four is a different variety from the one you chose. It ripens in October instead of August.","Tuy nhiên, một trong bốn cây khác giống cô chọn. Cây đó chín vào tháng Mười thay vì tháng Tám."],
+["M","You can keep it at half price, or we can order the right one. That would take ten days.","Cô có thể giữ cây đó với nửa giá, hoặc chúng tôi đặt lại cây đúng giống, mất mười ngày."],
+["M","Let me know what you'd like to do. We're open until six.","Cô muốn thế nào thì báo tôi nhé. Chúng tôi mở cửa đến sáu giờ."]],
+"items":[["main","Why is the man calling?",["To explain a problem with an order","To advertise a sale","To ask for directions","To cancel a delivery"],"Vì sao người đàn ông gọi điện?","Một cây trong đơn không đúng giống.",["Giảm giá chỉ áp dụng cho cây sai giống.","Không hỏi đường.","Không hủy giao hàng."]],
+["detail","What is different about one tree?",["When its fruit is ready","How tall it is","Where it was grown","How much water it needs"],"Một cây khác ở điểm nào?","Cây đó chín vào tháng Mười thay vì tháng Tám.",["Không nhắc đến chiều cao.","Không nhắc đến nơi trồng.","Không nhắc đến nước."]],
+["detail","What does the man offer?",["A lower price","A free pot","Same-day delivery","A gardening class"],"Người đàn ông đề nghị gì?","Giữ cây sai giống với nửa giá.",["Không nhắc đến chậu.","Đặt lại mất mười ngày.","Không nhắc đến lớp học."]]]},
+
+{"title":"Ferry announcement","voices":{"W":"BF"},"lines":[
+["W","Good morning, and welcome aboard the Saint Helier ferry. Our crossing will take about two hours.","Chào buổi sáng, chào mừng quý khách lên phà Saint Helier. Hành trình mất khoảng hai tiếng."],
+["W","The sea is a little rough today, so please hold the rails when you use the stairs.","Hôm nay biển hơi động, xin quý khách bám tay vịn khi đi cầu thang."],
+["W","Hot food is served on deck two. The outdoor deck will stay closed until the wind drops.","Đồ ăn nóng phục vụ ở tầng hai. Tầng ngoài trời đóng cho đến khi gió giảm."],
+["W","Drivers, please don't return to your cars until we make an announcement.","Các tài xế vui lòng không quay lại xe cho đến khi có thông báo."],
+["W","Thank you for traveling with us.","Cảm ơn quý khách đã đi cùng chúng tôi."]],
+"items":[["infer","Where is the announcement being made?",["On a ship","On an airplane","On a bus","In a parking garage"],"Thông báo được phát ở đâu?","Trên phà, trong lúc vượt biển.",["Không nhắc đến máy bay.","Xe là của khách đi phà.","Xe để dưới hầm phà."]],
+["detail","Why are listeners told to be careful?",["The water is not calm.","The floor was just washed.","The stairs are being repaired.","The lights are off."],"Vì sao người nghe được dặn cẩn thận?","Biển hơi động.",["Không nhắc đến lau sàn.","Cầu thang vẫn dùng được.","Không nhắc đến đèn."]],
+["detail","What is not available now?",["The outdoor deck","Hot meals","The stairs","Deck two"],"Hiện chưa dùng được gì?","Tầng ngoài trời đóng vì gió.",["Đồ ăn nóng vẫn phục vụ.","Cầu thang vẫn dùng được.","Tầng hai là nơi bán đồ ăn."]]]},
+
+{"title":"Training introduction","voices":{"M":"AM"},"graphic":[{"type":"Training week","head":[],"body":[[["Day","Topic"],["Monday","Safety rules"],["Tuesday","Phone skills"],["Wednesday","Booking software"],["Thursday","Handling complaints"]]]}],"lines":[
+["M","Good morning, and welcome to your first week at Halcyon Hotels.","Chào buổi sáng, chào mừng các bạn đến tuần đầu tiên ở Halcyon Hotels."],
+["M","You should each have a folder with the schedule. There's one correction to make.","Mỗi bạn có một bìa hồ sơ kèm lịch. Có một chỗ cần sửa."],
+["M","The computer room is being used on Wednesday, so we'll learn the booking software on Thursday, and switch the other topic to Wednesday.","Thứ Tư phòng máy có người dùng, nên thứ Năm chúng ta mới học phần mềm đặt phòng, và chuyển chủ đề kia sang thứ Tư."],
+["M","Lunch is provided every day in the staff dining room.","Bữa trưa được phục vụ mỗi ngày ở phòng ăn nhân viên."],
+["M","Before we begin, please turn to the person next to you and introduce yourself.","Trước khi bắt đầu, hãy quay sang người bên cạnh và tự giới thiệu."]],
+"items":[["infer","Who most likely are the listeners?",["New employees","Hotel guests","Software engineers","Travel writers"],"Người nghe có khả năng là ai?","\"your first week at Halcyon Hotels\".",["Họ sẽ phục vụ khách.","Họ chỉ học cách dùng phần mềm.","Không nhắc đến viết bài."]],
+["graph","Look at the graphic. What will be taught on Wednesday?",["Handling complaints","Booking software","Phone skills","Safety rules"],"Nhìn bảng. Thứ Tư sẽ học gì?","Thứ Tư và thứ Năm đổi chủ đề cho nhau.",["Chủ đề này chuyển sang thứ Năm.","Chủ đề này vào thứ Ba.","Chủ đề này vào thứ Hai."]],
+["next","What are listeners asked to do next?",["Meet a neighbor","Open a computer","Go to lunch","Sign a contract"],"Người nghe được yêu cầu làm gì tiếp theo?","Tự giới thiệu với người bên cạnh.",["Phòng máy dùng vào thứ Năm.","Chưa đến giờ trưa.","Không nhắc đến hợp đồng."]]]},
+
+{"title":"Weather report","voices":{"W":"AF"},"lines":[
+["W","It's six o'clock, and this is Tara Finch with your weekend weather.","Bây giờ là sáu giờ, tôi là Tara Finch với bản tin thời tiết cuối tuần."],
+["W","The rain that has been with us all week will finally move out tonight.","Cơn mưa kéo dài cả tuần cuối cùng sẽ dứt trong đêm nay."],
+["W","Saturday will be dry and sunny, which is good news for the harvest festival.","Thứ Bảy khô ráo và có nắng, tin vui cho lễ hội mùa gặt."],
+["W","On Sunday, temperatures drop sharply, so bring in any plants you've left outside.","Chủ nhật nhiệt độ giảm mạnh, hãy mang cây để ngoài trời vào nhà."],
+["W","We'd love to see your festival photographs. Send them to our website, and we'll show our favorites on Monday.","Chúng tôi rất muốn xem ảnh lễ hội của bạn. Gửi lên trang web, thứ Hai chúng tôi sẽ chiếu những tấm đẹp nhất."]],
+"items":[["detail","What will happen tonight?",["The rain will stop.","A festival will begin.","The temperature will rise.","A storm will arrive."],"Điều gì sẽ xảy ra tối nay?","Mưa sẽ dứt.",["Lễ hội vào thứ Bảy.","Không nói nhiệt độ tăng.","Thời tiết đang tốt lên."]],
+["detail","What does the speaker advise for Sunday?",["Protecting plants from the cold","Watering the garden","Staying off the roads","Wearing a raincoat"],"Người nói khuyên gì cho Chủ nhật?","Mang cây vào nhà vì trời lạnh đột ngột.",["Không nhắc đến tưới cây.","Không nhắc đến đường sá.","Mưa đã dứt."]],
+["next","What are listeners invited to send?",["Pictures","Recipes","Questions","Donations"],"Người nghe được mời gửi gì?","Ảnh chụp lễ hội.",["Không nhắc đến công thức.","Không nhắc đến câu hỏi.","Không nhắc đến quyên góp."]]]},
+
+{"title":"City council speech","voices":{"M":"BM"},"lines":[
+["M","Thank you all for coming out this evening.","Cảm ơn mọi người đã đến tối nay."],
+["M","For years, people have asked for a safer way to cross Dalton Street. Tonight, I'm glad to say the footbridge has been approved.","Nhiều năm qua, người dân xin có cách băng qua đường Dalton an toàn hơn. Tối nay tôi vui mừng báo rằng cầu đi bộ đã được duyệt."],
+["M","Work begins in March and should be finished before the new school year.","Công trình bắt đầu vào tháng Ba và dự kiến xong trước năm học mới."],
+["M","I know what some of you are thinking. We've heard promises before. This time, the money is already in the bank.","Tôi biết vài người đang nghĩ gì. Chúng ta từng nghe lời hứa rồi. Lần này, tiền đã có sẵn trong ngân hàng."],
+["M","The drawings are on the wall behind you. Please take a look and tell us what you think.","Bản vẽ treo trên tường phía sau. Mời mọi người xem và góp ý."]],
+"items":[["main","What is the speaker announcing?",["A construction project","A school closing","A new bank","A street festival"],"Người nói thông báo điều gì?","Cầu đi bộ đã được duyệt xây.",["Trường học chỉ là mốc thời gian.","Ngân hàng chỉ là nơi có tiền.","Không nhắc đến lễ hội."]],
+["infer","Why does the speaker say, \"the money is already in the bank\"?",["To show that the plan will really happen","To ask people for donations","To describe his own savings","To explain a price increase"],"Vì sao người nói bảo \"the money is already in the bank\"?","Để người dân tin rằng lần này sẽ làm thật.",["Không xin quyên góp.","Không nói về tiền riêng.","Không nhắc đến tăng giá."]],
+["next","What are the listeners invited to do?",["Look at some drawings","Cross the bridge","Vote by mail","Sign up their children"],"Người nghe được mời làm gì?","Xem bản vẽ trên tường và góp ý.",["Cầu chưa xây.","Không nhắc đến bỏ phiếu.","Không nhắc đến ghi danh."]]]},
+
+{"title":"Museum audio guide","voices":{"W":"UF"},"lines":[
+["W","You are now standing in front of The Glass Harvest, the largest work in our collection.","Bạn đang đứng trước The Glass Harvest, tác phẩm lớn nhất trong bộ sưu tập của chúng tôi."],
+["W","Artist Ilse Brandt made it from more than nine thousand broken bottles that she found on beaches.","Nghệ sĩ Ilse Brandt làm nó từ hơn chín nghìn mảnh chai vỡ nhặt trên bãi biển."],
+["W","It took her six years. She worked on it only in winter, when the beaches were empty.","Bà mất sáu năm. Bà chỉ làm vào mùa đông, khi bãi biển vắng người."],
+["W","For the best view, step back to the blue line on the floor and watch how the colors change.","Để ngắm đẹp nhất, hãy lùi về vạch xanh trên sàn và xem màu sắc thay đổi."],
+["W","When you're ready to continue, press the green button and walk to the next room.","Khi muốn đi tiếp, bấm nút xanh lá và sang phòng kế bên."]],
+"items":[["detail","What is the artwork made of?",["Glass","Wood","Shells","Paper"],"Tác phẩm được làm từ gì?","Hơn chín nghìn mảnh chai vỡ.",["Không nhắc đến gỗ.","Bãi biển là nơi nhặt chai.","Không nhắc đến giấy."]],
+["detail","What does the speaker say about Ms. Brandt?",["She worked during one season.","She sold the work quickly.","She lived in a museum.","She had many assistants."],"Người nói cho biết gì về bà Brandt?","Bà chỉ làm vào mùa đông.",["Không nhắc đến việc bán.","Không nói bà sống ở đó.","Không nhắc đến trợ lý."]],
+["next","What should listeners do to see the work best?",["Move farther away","Press a button","Turn off the lights","Sit on the floor"],"Người nghe nên làm gì để ngắm tác phẩm đẹp nhất?","Lùi về vạch xanh trên sàn.",["Nút bấm là để nghe phần tiếp.","Không nhắc đến đèn.","Vạch ở trên sàn, không phải ngồi xuống."]]]},
+
+{"title":"Company news","voices":{"M":"UM"},"lines":[
+["M","Hi, everyone. I have some good news about our delivery service.","Chào mọi người. Tôi có tin vui về dịch vụ giao hàng của chúng ta."],
+["M","Last month, ninety-six percent of packages arrived on time. That's our best result ever.","Tháng trước, chín mươi sáu phần trăm kiện hàng đến đúng giờ. Đó là kết quả tốt nhất từ trước đến nay."],
+["M","Much of the credit goes to the night team, who redesigned the sorting area.","Phần lớn công lao thuộc về nhóm ca đêm, những người đã sắp xếp lại khu phân loại."],
+["M","To say thank you, the company is giving everyone on that team an extra day off.","Để cảm ơn, công ty tặng mỗi người trong nhóm thêm một ngày nghỉ."],
+["M","Next, Lydia will tell us about the two electric vans that arrive in May.","Tiếp theo, Lydia sẽ nói về hai xe điện sẽ đến vào tháng Năm."]],
+"items":[["detail","What is the speaker pleased about?",["Punctual deliveries","Lower fuel costs","A new office","A larger budget"],"Người nói vui về điều gì?","96 phần trăm kiện hàng đến đúng giờ.",["Không nhắc đến nhiên liệu.","Không nhắc đến văn phòng.","Không nhắc đến ngân sách."]],
+["detail","What did the night team do?",["They changed a work area.","They bought new vans.","They hired a designer.","They trained drivers."],"Nhóm ca đêm đã làm gì?","Sắp xếp lại khu phân loại.",["Xe điện tháng Năm mới đến.","Họ tự làm, không thuê ai.","Không nhắc đến đào tạo."]],
+["next","What will Lydia talk about?",["New vehicles","Vacation rules","Night shifts","Package sizes"],"Lydia sẽ nói về điều gì?","Hai xe điện đến vào tháng Năm.",["Ngày nghỉ là phần thưởng vừa nói.","Không nói về ca đêm.","Không nhắc đến kích thước."]]]},
+
+{"title":"Cooking show","voices":{"W":"BF"},"lines":[
+["W","Welcome back to Weeknight Table. If you've just joined us, we're making a lentil stew for under ten pounds.","Chào mừng trở lại với Weeknight Table. Nếu bạn vừa xem, chúng tôi đang nấu món hầm đậu lăng dưới mười bảng."],
+["W","The onions have been cooking slowly for fifteen minutes, and they smell wonderful.","Hành đã nấu nhỏ lửa mười lăm phút, thơm tuyệt."],
+["W","Many people add the salt now. I'd wait, because salt can keep the lentils hard.","Nhiều người cho muối lúc này. Tôi thì đợi, vì muối có thể làm đậu bị cứng."],
+["W","While this cooks, I'll show you a quick bread that needs no oven.","Trong lúc nấu, tôi sẽ chỉ bạn một loại bánh mì nhanh không cần lò."],
+["W","The full recipe is free on our website, along with a shopping list.","Công thức đầy đủ có miễn phí trên trang web, kèm danh sách mua sắm."]],
+"items":[["infer","What is suggested about the stew?",["It is inexpensive.","It takes all day.","It contains fish.","It is served cold."],"Có thể suy ra điều gì về món hầm?","Nấu với dưới mười bảng.",["Không nói mất cả ngày.","Món này làm từ đậu lăng.","Không nhắc đến ăn lạnh."]],
+["detail","Why does the speaker wait to add salt?",["It could affect the texture.","It is too expensive.","It changes the color.","She has run out of it."],"Vì sao người nói đợi rồi mới cho muối?","Muối có thể làm đậu bị cứng.",["Không nhắc đến giá.","Không nhắc đến màu.","Không nói hết muối."]],
+["next","What will the speaker do next?",["Make some bread","Wash the dishes","Interview a farmer","Taste the stew"],"Người nói sẽ làm gì tiếp theo?","Hướng dẫn làm bánh mì nhanh.",["Không nhắc đến rửa bát.","Không có khách mời.","Món hầm vẫn đang nấu."]]]},
+
+{"title":"Bank recording","voices":{"M":"BM"},"graphic":[{"type":"Branch hours","head":[],"body":[[["Branch","Saturday hours"],["Hill Street","9:00 to 12:00"],["Market Square","10:00 to 2:00"],["Station Road","Closed"],["Lakeside","9:00 to 4:00"]]]}],"lines":[
+["M","Thank you for calling Merrow Bank. All of our agents are helping other customers.","Cảm ơn quý khách đã gọi ngân hàng Merrow. Mọi nhân viên đang hỗ trợ khách khác."],
+["M","The current waiting time is about eleven minutes.","Thời gian chờ hiện tại khoảng mười một phút."],
+["M","If you've lost your card, press nine to block it immediately.","Nếu quý khách mất thẻ, bấm phím chín để khóa ngay."],
+["M","Please note that our Lakeside branch will close two hours early this Saturday for staff training.","Xin lưu ý chi nhánh Lakeside sẽ đóng cửa sớm hai tiếng vào thứ Bảy này để đào tạo nhân viên."],
+["M","You can also check your balance at any time with our mobile app.","Quý khách cũng có thể xem số dư bất cứ lúc nào bằng ứng dụng di động."]],
+"items":[["next","Why should a listener press nine?",["To report a missing card","To open an account","To hear the balance","To speak with a manager"],"Vì sao người nghe nên bấm phím chín?","Khóa thẻ bị mất.",["Không nhắc đến mở tài khoản.","Xem số dư bằng ứng dụng.","Không nhắc đến quản lý."]],
+["graph","Look at the graphic. What time will the Lakeside branch close this Saturday?",["At 2:00","At 12:00","At 4:00","At 9:00"],"Nhìn bảng. Thứ Bảy này chi nhánh Lakeside đóng cửa lúc mấy giờ?","Bình thường 4:00, đóng sớm hai tiếng là 2:00.",["Đây là giờ của Hill Street.","Đây là giờ bình thường.","Đây là giờ mở cửa."]],
+["detail","What does the speaker say about the app?",["It shows account information.","It is being repaired.","It costs a small fee.","It replaces bank cards."],"Người nói cho biết gì về ứng dụng?","Xem được số dư bất cứ lúc nào.",["Không nhắc đến sửa chữa.","Không nhắc đến phí.","Không nói thay thẻ."]]]},
+
+{"title":"Award ceremony","voices":{"W":"AF"},"lines":[
+["W","Good evening. It's my honor to present this year's Community Builder Award.","Chào buổi tối. Tôi vinh dự trao giải Community Builder năm nay."],
+["W","Our winner drives a taxi by day. By night, he repairs old bicycles and gives them to children.","Người thắng giải ban ngày lái taxi. Ban đêm, anh sửa xe đạp cũ và tặng cho trẻ em."],
+["W","He began with a single bicycle for his neighbor's daughter. So far, he has given away more than four hundred.","Anh bắt đầu với một chiếc cho con gái hàng xóm. Đến nay anh đã tặng hơn bốn trăm chiếc."],
+["W","The prize includes a check, which he plans to spend on tools and a larger garage.","Giải thưởng gồm một tấm séc, anh định dùng để mua dụng cụ và thuê nhà xe rộng hơn."],
+["W","Please join me in welcoming Mr. Samir Odeh.","Xin cùng tôi chào đón anh Samir Odeh."]],
+"items":[["main","What is the purpose of the talk?",["To introduce a prize winner","To sell bicycles","To open a garage","To thank taxi drivers"],"Mục đích của bài nói là gì?","Giới thiệu người thắng giải.",["Xe đạp được tặng, không bán.","Nhà xe là dự định của anh ấy.","Chỉ nói về một người lái taxi."]],
+["detail","What does Mr. Odeh do at night?",["He fixes bicycles.","He drives a taxi.","He teaches children.","He paints houses."],"Ban đêm anh Odeh làm gì?","Sửa xe đạp cũ để tặng trẻ em.",["Lái taxi là việc ban ngày.","Anh ấy tặng xe, không dạy học.","Không nhắc đến sơn nhà."]],
+["detail","How does Mr. Odeh plan to use the money?",["To improve his workshop","To take a vacation","To buy a new taxi","To repay a neighbor"],"Anh Odeh định dùng tiền thế nào?","Mua dụng cụ và có nhà xe rộng hơn.",["Không nhắc đến kỳ nghỉ.","Không nhắc đến mua taxi.","Không nhắc đến trả nợ."]]]}
+]

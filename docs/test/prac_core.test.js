@@ -2,7 +2,7 @@
 const fs = require("fs"), assert = require("assert");
 const m = fs.readFileSync(process.argv[2] || "index.html", "utf8").match(/\/\/ <PRAC-CORE>([\s\S]*?)\/\/ <\/PRAC-CORE>/);
 assert(m, "PRAC-CORE block not found");
-const { pracNorm, pracRec, pracMerge, pracPick, pracStats, pracPickSets, roadMark, roadMid, roadStage } = new Function("//" + m[1] + "\nreturn { pracNorm, pracRec, pracMerge, pracPick, pracStats, pracPickSets, roadMark, roadMid, roadStage };")();
+const { pracNorm, pracRec, pracMerge, pracPick, pracStats, pracPickSets, dictDiff, roadMark, roadMid, roadStage } = new Function("//" + m[1] + "\nreturn { pracNorm, pracRec, pracMerge, pracPick, pracStats, pracPickSets, dictDiff, roadMark, roadMid, roadStage };")();
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok -", name); };
 const run = (seq) => seq.reduce((c, ok, i) => pracRec(c, ok, "2026-12-29T10:00:0" + i), null);
 const items = [1, 2, 3, 4].map((i) => ({ id: "p5-00" + i, tag: i < 3 ? "form" : "verb" }));
@@ -64,10 +64,29 @@ t("chọn bài đọc: đủ số câu, bài chưa làm trước, giữ thứ t�
   assert.strictEqual(pracPickSets(sets, q, 9, { tag: "sent" }).length, 2); assert.deepStrictEqual(pracPickSets(sets, {}, 9, { wrong: true }), []);
 });
 t("Part 3, 4, 6, 7: mã câu hợp lệ với sổ tiến độ, không trùng", () => {
-  for (const [p, sets, n] of [[3, 13, 39], [4, 10, 30], [6, 8, 32], [7, 16, 54]]) {
+  for (const [p, sets, n] of [[3, 26, 78], [4, 20, 60], [6, 8, 32], [7, 32, 108]]) {
     const d = JSON.parse(fs.readFileSync(`assets/practice/part${p}.json`, "utf8")), it = d.flatMap((s) => s.items); assert.deepStrictEqual([d.length, it.length], [sets, n]);
     const q = {}; for (const x of it) { q[x.id] = { n: 1, k: 1 }; assert.ok(x.o.length === 4 && x.x.length === 4 && x.o[x.a], x.id); } assert.strictEqual(Object.keys(pracNorm({ q }).q).length, n);
   }
+});
+t("lọc nhiều dạng cùng lúc", () => {
+  assert.strictEqual(pracPick(items, {}, 9, { tag: ["form", "verb"] }).length, 4); assert.strictEqual(pracPick(items, {}, 9, { tag: ["verb"] }).length, 2); assert.strictEqual(pracPick(items, {}, 9, { tag: [] }).length, 4);
+});
+t("chính tả: bỏ qua hoa thường, dấu câu, dấu nháy; nhận số", () => {
+  const f = (a, b) => { const r = dictDiff(a, b); return [r.k, r.n, r.extra.length]; };
+  assert.deepStrictEqual(f("Ninety-six percent, that's great!", "96 percent thats GREAT"), [5, 5, 0]); assert.deepStrictEqual(f("Send an e-mail.", "send an email"), [3, 3, 0]);
+  assert.deepStrictEqual(f("I'd replace it now.", ""), [0, 4, 0]);
+  const r = dictDiff("Please close the door.", "please closed door now"); assert.deepStrictEqual(r.words.map((w) => w.ok), [true, false, false, true]); assert.deepStrictEqual(r.extra, ["closed", "now"]);
+});
+t("tiến độ nghe nói và số đề được giữ", () => {
+  const r = pracNorm({ road: { "d3-01": { s: 90, t: "1" }, "h2-12": { s: 50, t: "1" }, "x3-01": { s: 1 } }, runs: [{ t: "1", part: 0, f: 2, n: 200, k: 9 }] });
+  assert.deepStrictEqual([Object.keys(r.road).sort(), r.runs[0].f], [["d3-01", "h2-12"], 2]);
+});
+t("Đề 1, Đề 2: đủ 200 câu đúng tỷ lệ, không trùng, mã có thật", () => {
+  const T = JSON.parse(fs.readFileSync("assets/practice/tests.json", "utf8")), all = new Set();
+  for (const p of [1, 2, 3, 4, 5, 6, 7]) for (const x of JSON.parse(fs.readFileSync(`assets/practice/part${p}.json`, "utf8"))) for (const i of x.items || [x]) all.add(i.id);
+  for (const f of T) { assert.deepStrictEqual([1, 2, 3, 4, 5, 6, 7].map((p) => f[p].length), [6, 25, 39, 30, 30, 16, 54]); for (const i of Object.values(f).flat()) assert.ok(all.has(i), i); }
+  assert.strictEqual(new Set(T.flatMap((f) => Object.values(f).flat())).size, 400);
 });
 t("mọi câu nghe đều có mp3 đúng giọng", () => {
   const key = (t) => { let h = 0x811c9dc5; for (const b of Buffer.from(t.normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase())) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
