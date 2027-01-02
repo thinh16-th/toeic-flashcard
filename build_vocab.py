@@ -367,7 +367,7 @@ def main(argv):
         else:
             e["hf"] = False
             e["count"] = len(e["tests"])
-        e["example"] = pick_example(cands.get(k, []), word_regex(e["word"]))
+        e["example"] = re.sub(r"([.?!]) — —\.$", r"\1", pick_example(cands.get(k, []), word_regex(e["word"])))
     n_fix = apply_example_fix(entries, cands)
 
     n_enrich, enrich_missing = apply_enrich(entries)
